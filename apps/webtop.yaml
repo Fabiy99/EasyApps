@@ -1,0 +1,33 @@
+schema: 2
+id: webtop
+name: Webtop
+category: tools
+description:
+  de: Ein ganzer Linux-Desktop im Browser.
+  en: webtop - Alpine, Ubuntu, Fedora, and Arch based containers containing full desktop environments in officially supported flavors accessible via any modern web browser.
+website: https://github.com/linuxserver/docker-webtop
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3060
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/webtop:bf936358-ls334
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: documents
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

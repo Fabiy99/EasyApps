@@ -1,0 +1,30 @@
+schema: 2
+id: lldap
+name: LLDAP
+category: security
+description:
+  de: Einfache Nutzerverwaltung (LDAP) für viele Dienste.
+  en: Simple LDAP user management for many services.
+website: https://github.com/lldap/lldap
+web:
+  port: 17170
+  public_port: 17170
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lldap/lldap:2026-12-05
+    lan_ports:
+    - container: 3890
+      host: 3890
+      protocol: tcp
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      LLDAP_JWT_SECRET: '{SECRET_JWT}'
+      LLDAP_KEY_SEED: '{SECRET_SEED}'
+      LLDAP_LDAP_USER_PASS: '{SECRET_PASSWORT}'
+      LLDAP_LDAP_BASE_DN: dc=home,dc=local
+      TZ: '{TZ}'

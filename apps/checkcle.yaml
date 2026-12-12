@@ -1,0 +1,17 @@
+schema: 2
+id: checkcle
+name: CheckCle
+category: monitoring
+description:
+  de: Server und Dienste überwachen, mit Statusseite.
+  en: Checkcle is a security and compliance tool by Operacle, providing insights into system configuration and runtime checks.
+website: https://operacle.com/
+web:
+  port: 8090
+  public_port: 8133
+services:
+  app:
+    image: operacle/checkcle:v1.6.0
+    volumes:
+    - container: /mnt/pb_data
+      appdata: data

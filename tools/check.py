@@ -14,6 +14,7 @@ Usage: tools/check.py --linux <path to a dahlia-linux checkout> [--images]
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -69,7 +70,8 @@ def main() -> int:
             # The web port is TCP behind nginx; a LAN TCP port on the same number clashes.
             key = (port, "tcp" if kind == "web" else kind)
             other = ports.get(key)
-            if other and other != t.id:
+            # DNS servers are alternatives: all of them need port 53.
+            if other and other != t.id and port != 53:
                 errors.append(f"port {port}/{key[1]} is used by {other} and {t.id}")
             ports[key] = t.id
 
@@ -86,6 +88,15 @@ def main() -> int:
         errors.append("catalog.json is out of date, run tools/build.py")
     if (ROOT / "index.json").exists():
         errors.append("index.json is not used any more, Dahlia reads catalog.json")
+
+    groups = json.loads((ROOT / "groups.json").read_text(encoding="utf-8"))
+    grouped = [i for g in groups["groups"] for i in g["apps"]]
+    for i in sorted(ids - set(grouped)):
+        errors.append(f"groups.json: {i} is in no group")
+    for i in sorted((set(grouped) | set(groups["popular"])) - ids):
+        errors.append(f"groups.json: no app with the id {i}")
+    for i in sorted({i for i in grouped if grouped.count(i) > 1}):
+        errors.append(f"groups.json: {i} is in more than one group")
 
     if args.images:
         seen = set()

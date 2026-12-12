@@ -1,0 +1,27 @@
+schema: 2
+id: surrealdb
+name: SurrealDB
+category: development
+description:
+  de: Moderne Datenbank für viele Arten von Daten.
+  en: SurrealDB is a native, open-source, multi-model database that lets you store and manage data across relational, document, graph, time-series, vector & search, and geospatial models all in one place.
+website: https://surrealdb.com
+web:
+  port: 8000
+  public_port: 8016
+login:
+  user: admin
+  password: '{SECRET_SURREALDB_PASSWORD}'
+services:
+  app:
+    image: surrealdb/surrealdb:v2.7.0
+    volumes:
+    - container: /db_data
+      appdata: data
+    environment:
+      SURREAL_USER: admin
+      SURREAL_PASS: '{SECRET_SURREALDB_PASSWORD}'
+    command:
+    - start
+    - rocksdb:/db_data/data.db
+    user: 0:0

@@ -1,0 +1,33 @@
+schema: 2
+id: ferdium
+name: Ferdium
+category: tools
+description:
+  de: Viele Chat-Dienste in einem Fenster.
+  en: '[Ferdium] is a desktop app that helps you organize how you use your favourite apps by combining them into one application.'
+website: https://ferdium.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3029
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/ferdium:v7.2.3-ls170
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: documents
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

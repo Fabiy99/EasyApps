@@ -1,0 +1,25 @@
+schema: 2
+id: czkawka
+name: Czkawka
+category: cloud
+description:
+  de: Doppelte Dateien, ähnliche Bilder und leere Ordner finden.
+  en: Find duplicate files, similar images and empty folders.
+website: https://github.com/qarmin/czkawka
+web:
+  port: 5800
+  public_port: 5805
+services:
+  app:
+    image: jlesage/czkawka:v26.12.1
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /trash
+      appdata: trash
+    - container: /storage
+      share: media
+    environment:
+      USER_ID: '{PUID}'
+      GROUP_ID: '{PGID}'
+      TZ: '{TZ}'

@@ -1,0 +1,21 @@
+schema: 2
+id: znc
+name: ZNC
+category: communication
+description:
+  de: Hält die Verbindung zum IRC-Chat, auch wenn du weg bist.
+  en: znc is an IRC network bouncer or BNC.
+website: https://wiki.znc.in/ZNC
+web:
+  port: 6501
+  public_port: 6502
+services:
+  app:
+    image: lscr.io/linuxserver/znc:znc-1.11.0-alpha1-ls192
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

@@ -1,0 +1,26 @@
+schema: 2
+id: cryptgeon
+name: cryptgeon
+category: security
+description:
+  de: Verschlüsselte Nachrichten und Dateien, die sich nach dem Lesen löschen.
+  en: 'Cryptgeon is a secure, end-to-end encrypted note and file sharing service inspired by PrivNote: notes are encrypted in the browser, self-destruct after being read, and the server never sees the ...'
+website: https://cryptgeon.org
+web:
+  port: 8000
+  public_port: 8009
+services:
+  app:
+    image: cupcakearmy/cryptgeon:2.9.3
+    depends_on:
+    - redis
+    environment:
+      SIZE_LIMIT: 4 MiB
+  redis:
+    image: redis:7.4.12-alpine
+    command:
+    - redis-server
+    - --save
+    - ''
+    - --appendonly
+    - 'no'

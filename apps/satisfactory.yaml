@@ -1,0 +1,29 @@
+schema: 2
+id: satisfactory
+name: Satisfactory
+category: other
+description:
+  de: Spiele-Server für Satisfactory. Braucht mindestens 8 GB Arbeitsspeicher.
+  en: Satisfactory game server.
+website: https://github.com/wolveix/satisfactory-server
+services:
+  app:
+    image: wolveix/satisfactory-server:v1.10.0
+    lan_ports:
+    - container: 7777
+      host: 7777
+      protocol: tcp
+    - container: 7777
+      host: 7777
+      protocol: udp
+    - container: 8888
+      host: 8888
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      MAXPLAYERS: '4'
+      STEAMBETA: 'false'

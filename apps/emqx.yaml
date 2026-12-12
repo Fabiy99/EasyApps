@@ -1,0 +1,21 @@
+schema: 2
+id: emqx
+name: EMQX
+category: home
+description:
+  de: MQTT-Server für sehr viele Geräte, mit Oberfläche.
+  en: A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles
+website: https://www.emqx.com
+web:
+  port: 18083
+  public_port: 18083
+services:
+  app:
+    image: emqx/emqx-enterprise:6.3.3
+    volumes:
+    - container: /opt/emqx/data
+      appdata: data
+    - container: /opt/emqx/log
+      appdata: log
+    environment:
+      EMQX_NODE_NAME: emqx@app

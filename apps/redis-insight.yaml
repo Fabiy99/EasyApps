@@ -1,0 +1,24 @@
+schema: 2
+id: redis-insight
+name: Redis Insight
+category: development
+description:
+  de: Oberfläche für Redis-Datenbanken.
+  en: Redis Insight lets you do both GUI- and CLI-based interactions in a fully-featured desktop GUI client.
+website: https://redis.io/docs/latest/operate/redisinsight/
+web:
+  port: 5540
+  public_port: 5540
+services:
+  app:
+    image: redis/redisinsight:2.70.1
+    volumes:
+    - container: /data
+      appdata: redis_insight_data
+    environment:
+      RI_APP_HOST: 0.0.0.0
+      RI_APP_PORT: '5540'
+      RI_ENCRYPTION_KEY: '{SECRET_RI_ENCRYPTION_KEY}'
+      RI_LOG_LEVEL: info
+      RI_FILES_LOGGER: 'true'
+      RI_STDOUT_LOGGER: 'true'

@@ -1,0 +1,24 @@
+schema: 2
+id: minecraft-bedrock
+name: Minecraft Bedrock
+category: other
+description:
+  de: Minecraft-Server für Handy, Konsole und Windows 10/11.
+  en: Minecraft server for phones, consoles and Windows.
+website: https://github.com/itzg/docker-minecraft-bedrock-server
+notes:
+  de: Im Spiel die IP des Servers mit Port 19132 eintragen. Mit der Installation stimmst du der EULA von Minecraft zu.
+  en: Enter the server's IP with port 19132 in the game. By installing you accept the Minecraft EULA.
+services:
+  app:
+    image: itzg/minecraft-bedrock-server:2026.12.0
+    lan_ports:
+    - container: 19132
+      host: 19132
+      protocol: udp
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      EULA: 'TRUE'
+      TZ: '{TZ}'

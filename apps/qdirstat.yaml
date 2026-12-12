@@ -1,0 +1,33 @@
+schema: 2
+id: qdirstat
+name: QDirStat
+category: tools
+description:
+  de: Zeigt, welche Ordner am meisten Platz brauchen.
+  en: '[QDirStat] Qt-based directory statistics: KDirStat without any KDE -- from the author of the original KDirStat.'
+website: https://github.com/shundhammer/qdirstat
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“.
+  en: The browser warns about the certificate on first start, this is expected.
+web:
+  port: 3000
+  public_port: 3051
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/qdirstat:2.0.1-ls253
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /data
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

@@ -1,0 +1,29 @@
+schema: 2
+id: airsonic-advanced
+name: Airsonic Advanced
+category: media
+description:
+  de: Musik vom Server streamen, passt zu vielen Subsonic-Apps.
+  en: airsonic-advanced is a free, web-based media streamer, providing ubiquitious access to your music.
+website: https://github.com/kagemomiji/airsonic-advanced
+web:
+  port: 4040
+  public_port: 4040
+services:
+  app:
+    image: lscr.io/linuxserver/airsonic-advanced:11.1.4-ls201
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /music
+      share: music
+    - container: /playlists
+      appdata: playlists
+    - container: /podcasts
+      share: podcasts
+    - container: /media
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

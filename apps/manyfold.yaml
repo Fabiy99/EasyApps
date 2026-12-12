@@ -1,0 +1,23 @@
+schema: 2
+id: manyfold
+name: Manyfold
+category: productivity
+description:
+  de: Sammlung für 3D-Druck-Dateien mit Vorschau.
+  en: Library for 3D printing files with preview.
+website: https://manyfold.app
+web:
+  port: 3214
+  public_port: 3214
+services:
+  app:
+    image: ghcr.io/manyfold3d/manyfold-solo:0.154.4
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /libraries
+      appdata: libraries
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      SECRET_KEY_BASE: '{SECRET_KEY_A}{SECRET_KEY_B}'

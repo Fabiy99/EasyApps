@@ -1,0 +1,31 @@
+schema: 2
+id: obsidian
+name: Obsidian
+category: productivity
+description:
+  de: Obsidian auf dem Server, im Browser bedient.
+  en: '[Obsidian] is a note-taking app that lets you create, link, and organize your notes on your device, with hundreds of plugins and themes to customize your workflow.'
+website: https://obsidian.md
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“.
+  en: The browser warns about the certificate on first start, this is expected.
+web:
+  port: 3000
+  public_port: 3046
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/obsidian:v1.15.1-ls156
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

@@ -1,0 +1,31 @@
+schema: 2
+id: hedgedoc
+name: HedgeDoc
+category: productivity
+description:
+  de: Gemeinsam in Echtzeit an Markdown-Texten schreiben.
+  en: HedgeDoc is a collaborative Markdown editor for teams that need real-time notes, documentation, and knowledge sharing.
+website: https://hedgedoc.org/
+web:
+  port: 3000
+  public_port: 3075
+services:
+  app:
+    image: quay.io/hedgedoc/hedgedoc:1.12.3
+    depends_on:
+    - database
+    volumes:
+    - container: /hedgedoc/public/uploads
+      appdata: uploads
+    environment:
+      CMD_DB_URL: postgres://hedgedoc:{SECRET_DATABASE_PASSWORD}@database:5432/hedgedoc
+      CMD_ALLOW_ORIGIN: '["{HOSTNAME}.local"]'
+  database:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: database
+    environment:
+      POSTGRES_USER: hedgedoc
+      POSTGRES_PASSWORD: '{SECRET_DATABASE_PASSWORD}'
+      POSTGRES_DB: hedgedoc

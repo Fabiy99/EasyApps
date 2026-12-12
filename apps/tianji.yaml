@@ -1,0 +1,29 @@
+schema: 2
+id: tianji
+name: Tianji
+category: monitoring
+description:
+  de: Besucherzahlen und Überwachung in einem.
+  en: Tianji is a lightweight web analytic service and uptime monitoring tool.
+website: https://tianji.dev/
+web:
+  port: 12345
+  public_port: 12345
+services:
+  app:
+    image: moonrailgun/tianji:2.2.2
+    depends_on:
+    - postgres
+    environment:
+      DATABASE_URL: postgresql://tianji:tianji@postgres:5432/tianji
+      ALLOW_REGISTER: 'false'
+      ALLOW_OPENAPI: 'true'
+  postgres:
+    image: postgres:15.20-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db-data
+    environment:
+      POSTGRES_DB: tianji
+      POSTGRES_USER: tianji
+      POSTGRES_PASSWORD: tianji

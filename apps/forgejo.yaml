@@ -1,0 +1,39 @@
+schema: 2
+id: forgejo
+name: Forgejo
+category: development
+description:
+  de: Eigenes GitHub in klein, entwickelt von einer Gemeinschaft.
+  en: Forgejo is a self-hosted lightweight software forge.
+website: https://forgejo.org/
+web:
+  port: 3000
+  public_port: 3072
+services:
+  app:
+    image: codeberg.org/forgejo/forgejo:16.0.7
+    depends_on:
+    - db
+    volumes:
+    - container: /data
+      appdata: server
+    environment:
+      USER_UID: '1000'
+      USER_GID: '1000'
+      FORGEJO__database__DB_TYPE: postgres
+      FORGEJO__database__HOST: db:5432
+      FORGEJO__database__NAME: forgejo
+      FORGEJO__database__USER: forgejo
+      FORGEJO__database__PASSWD: forgejo
+      FORGEJO__server__DOMAIN: '{HOSTNAME}.local'
+      FORGEJO__server__SSH_DOMAIN: '{HOSTNAME}.local'
+      FORGEJO__server__ROOT_URL: http://{HOSTNAME}.local:3072/
+  db:
+    image: postgres:17.12
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_USER: forgejo
+      POSTGRES_PASSWORD: forgejo
+      POSTGRES_DB: forgejo

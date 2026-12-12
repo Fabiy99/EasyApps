@@ -1,0 +1,25 @@
+schema: 2
+id: makemkv
+name: MakeMKV
+category: media
+description:
+  de: Eigene DVD- und Blu-ray-Abbilder in MKV umwandeln.
+  en: Convert your own DVD and Blu-ray images to MKV.
+website: https://github.com/jlesage/docker-makemkv
+web:
+  port: 5800
+  public_port: 5802
+services:
+  app:
+    image: jlesage/makemkv:v26.12.2
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /output
+      appdata: output
+    - container: /storage
+      share: media
+    environment:
+      USER_ID: '{PUID}'
+      GROUP_ID: '{PGID}'
+      TZ: '{TZ}'

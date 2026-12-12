@@ -1,0 +1,22 @@
+schema: 2
+id: dbgate
+name: DbGate
+category: development
+description:
+  de: Datenbanken im Browser ansehen und bearbeiten.
+  en: DbGate is a modern web-based database manager for MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more — browse data, run queries, import and export, all from one interface.
+website: https://www.dbgate.io
+web:
+  port: 3000
+  public_port: 3068
+login:
+  password: '{SECRET_DBGATE_PASSWORD}'
+services:
+  app:
+    image: dbgate/dbgate:7.3.7
+    volumes:
+    - container: /root/.dbgate
+      appdata: data
+    environment:
+      LOGIN: admin
+      PASSWORD: '{SECRET_DBGATE_PASSWORD}'

@@ -1,0 +1,33 @@
+schema: 2
+id: ppsspp
+name: PPSSPP
+category: other
+description:
+  de: Emulator für die PlayStation Portable.
+  en: '[PPSSPP] is a free and open-source PSP emulator for Windows, macOS, Linux, iOS, Android, Nintendo Wii U, Nintendo Switch, BlackBerry 10, MeeGo, Pandora, Xbox Series and Symbian with a focus on ...'
+website: https://www.ppsspp.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3050
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/ppsspp:1.20.4-4-ls52
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: games
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

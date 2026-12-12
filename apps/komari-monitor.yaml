@@ -1,0 +1,23 @@
+schema: 2
+id: komari-monitor
+name: Komari
+category: monitoring
+description:
+  de: Mehrere Server in einer leichten Übersicht überwachen.
+  en: A lightweight, self-hosted server monitoring tool for tracking server performance.
+website: https://github.com/komari-monitor/komari
+web:
+  port: 25774
+  public_port: 25774
+login:
+  user: admin
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: ghcr.io/komari-monitor/komari:1.6.2
+    volumes:
+    - container: /app/data
+      appdata: komari-data
+    environment:
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'

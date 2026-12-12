@@ -1,0 +1,17 @@
+schema: 2
+id: loki
+name: Grafana Loki
+category: monitoring
+description:
+  de: Sammelt Protokolle und zeigt sie in Grafana. Hat keine eigene Oberfläche.
+  en: Log storage for Grafana, without its own interface.
+website: https://grafana.com/oss/loki/
+web:
+  port: 3100
+  public_port: 3100
+services:
+  app:
+    image: grafana/loki:3.7.11
+    volumes:
+    - container: /loki
+      appdata: data

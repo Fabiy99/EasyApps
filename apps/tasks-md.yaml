@@ -1,0 +1,22 @@
+schema: 2
+id: tasks-md
+name: Tasks.md
+category: productivity
+description:
+  de: Aufgabentafel, die alles in einfachen Textdateien speichert.
+  en: Task board that stores everything in plain text files.
+website: https://github.com/BaldissaraMatheus/Tasks.md
+web:
+  port: 8080
+  public_port: 8115
+services:
+  app:
+    image: baldissaramatheus/tasks.md:3.3.0
+    volumes:
+    - container: /tasks
+      appdata: tasks
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'

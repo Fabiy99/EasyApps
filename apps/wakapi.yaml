@@ -1,0 +1,22 @@
+schema: 2
+id: wakapi
+name: Wakapi
+category: development
+description:
+  de: Zeigt, wie lange du an welchem Code arbeitest.
+  en: Wakapi is a self-hosted WakaTime-compatible backend for tracking coding activity and developer statistics.
+website: https://wakapi.dev/
+web:
+  port: 3000
+  public_port: 3085
+services:
+  app:
+    image: ghcr.io/muety/wakapi:2.19.0
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      WAKAPI_PASSWORD_SALT: '{SECRET_PASSWORD_SALT}{SECRET_PASSWORD_SALT_2}'
+      WAKAPI_DB_TYPE: sqlite3
+      WAKAPI_DB_NAME: /data/wakapi.db
+      WAKAPI_LISTEN_IPV4: 0.0.0.0

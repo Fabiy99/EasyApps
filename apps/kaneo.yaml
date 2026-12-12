@@ -1,0 +1,29 @@
+schema: 2
+id: kaneo
+name: Kaneo
+category: productivity
+description:
+  de: Schlichte Projektverwaltung mit Aufgabentafel.
+  en: Kaneo - an open source project management platform focused on simplicity and efficiency.
+website: https://kaneo.app/
+web:
+  port: 5173
+  public_port: 5174
+services:
+  app:
+    image: ghcr.io/usekaneo/kaneo:2.52.0
+    depends_on:
+    - postgres
+    environment:
+      KANEO_CLIENT_URL: http://{HOSTNAME}.local:5174
+      AUTH_SECRET: '{SECRET_AUTH_SECRET}{SECRET_AUTH_SECRET_2}'
+      DATABASE_URL: postgresql://kaneo:{SECRET_POSTGRES_PASSWORD}@postgres:5432/kaneo
+  postgres:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres_data
+    environment:
+      POSTGRES_DB: kaneo
+      POSTGRES_USER: kaneo
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'

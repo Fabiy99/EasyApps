@@ -1,0 +1,21 @@
+schema: 2
+id: typesense
+name: Typesense
+category: development
+description:
+  de: Schnelle Suchmaschine für eigene Apps.
+  en: Typesense is a fast, open-source search engine for building modern search experiences.
+website: https://typesense.org/
+web:
+  port: 8108
+  public_port: 8187
+services:
+  app:
+    image: typesense/typesense:29.1
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      TYPESENSE_API_KEY: '{SECRET_API_KEY}'
+      TYPESENSE_ENABLE_CORS: 'true'
+      TYPESENSE_DATA_DIR: /data

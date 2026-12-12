@@ -1,0 +1,52 @@
+schema: 2
+id: sparkyfitness
+name: SparkyFitness
+category: productivity
+description:
+  de: Essen, Training und Gewicht festhalten.
+  en: 'SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body measurements and water, set goals, and view reports and trends — a privacy-respecting alternative to ...'
+website: https://github.com/CodeWithCJ/SparkyFitness
+web:
+  port: 80
+  public_port: 8178
+services:
+  app:
+    image: codewithcj/sparkyfitness:v1.13.2
+    depends_on:
+    - server
+    environment:
+      SPARKY_FITNESS_FRONTEND_URL: http://{HOSTNAME}.local:8178
+      SPARKY_FITNESS_SERVER_HOST: server
+      SPARKY_FITNESS_SERVER_PORT: '3010'
+      NGINX_LISTEN_PORT: '80'
+  server:
+    image: codewithcj/sparkyfitness_server:v1.13.2
+    depends_on:
+    - postgres
+    volumes:
+    - container: /app/SparkyFitnessServer/uploads
+      appdata: uploads
+    - container: /app/SparkyFitnessServer/backup
+      appdata: backup
+    environment:
+      SPARKY_FITNESS_DB_HOST: postgres
+      SPARKY_FITNESS_DB_PORT: '5432'
+      SPARKY_FITNESS_DB_NAME: sparkyfitness_db
+      SPARKY_FITNESS_DB_USER: sparky
+      SPARKY_FITNESS_DB_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      SPARKY_FITNESS_APP_DB_USER: sparky_app
+      SPARKY_FITNESS_APP_DB_PASSWORD: '{SECRET_APP_DB_PASSWORD}'
+      SPARKY_FITNESS_API_ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}{SECRET_ENCRYPTION_KEY_2}'
+      BETTER_AUTH_SECRET: '{SECRET_AUTH_SECRET}{SECRET_AUTH_SECRET_2}'
+      SPARKY_FITNESS_FRONTEND_URL: http://{HOSTNAME}.local:8178
+      SPARKY_FITNESS_SERVER_PORT: '3010'
+      NODE_ENV: production
+  postgres:
+    image: postgres:18.7-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: pgdata
+    environment:
+      POSTGRES_DB: sparkyfitness_db
+      POSTGRES_USER: sparky
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'

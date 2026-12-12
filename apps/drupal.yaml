@@ -1,0 +1,39 @@
+schema: 2
+id: drupal
+name: Drupal
+category: communication
+description:
+  de: Mächtiges System für große Webseiten.
+  en: Drupal is a free and open-source web content management system written in PHP and distributed under the GNU General Public License.
+website: https://www.drupal.org/about
+web:
+  port: 80
+  public_port: 8144
+services:
+  app:
+    image: drupal:11.5.0-apache
+    depends_on:
+    - postgres
+    volumes:
+    - container: /var/www/html/modules
+      appdata: modules
+    - container: /var/www/html/profiles
+      appdata: profiles
+    - container: /var/www/html/themes
+      appdata: themes
+    - container: /var/www/html/sites
+      appdata: sites
+    environment:
+      DB_HOST: postgres
+      DB_NAME: postgres
+      DB_USER: postgres
+      DB_PASSWORD: '{SECRET_POSTGRES}'
+  postgres:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES}'

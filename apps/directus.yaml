@@ -1,0 +1,55 @@
+schema: 2
+id: directus
+name: Directus
+category: communication
+description:
+  de: Inhalte und Datenbanken verwalten, mit fertiger Schnittstelle für Webseiten.
+  en: Directus is an open-source headless CMS that adds an API and admin app to your SQL database.
+website: https://directus.io/
+web:
+  port: 8055
+  public_port: 8055
+login:
+  user: admin@example.com
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: directus/directus:12.7.0
+    depends_on:
+    - database
+    - cache
+    volumes:
+    - container: /directus/uploads
+      appdata: uploads
+    - container: /directus/extensions
+      appdata: extensions
+    environment:
+      SECRET: '{SECRET_DIRECTUS_SECRET}{SECRET_DIRECTUS_SECRET_2}'
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: '5432'
+      DB_DATABASE: directus
+      DB_USER: directus
+      DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      CACHE_ENABLED: 'true'
+      CACHE_AUTO_PURGE: 'true'
+      CACHE_STORE: redis
+      REDIS: redis://cache:6379
+      WEBSOCKETS_ENABLED: 'true'
+      PUBLIC_URL: http://{HOSTNAME}.local:8055
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+      STORAGE_LOCATIONS: local
+      STORAGE_LOCAL_DRIVER: local
+      STORAGE_LOCAL_ROOT: /directus/uploads
+  database:
+    image: postgis/postgis:17-3.7-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: database
+    environment:
+      POSTGRES_USER: directus
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_DB: directus
+  cache:
+    image: redis:6.2.24

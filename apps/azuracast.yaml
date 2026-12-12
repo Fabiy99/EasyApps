@@ -1,0 +1,51 @@
+schema: 2
+id: azuracast
+name: AzuraCast
+category: media
+description:
+  de: Eigenes Webradio mit Programmplan, DJs und Statistik.
+  en: AzuraCast is a self-hosted, all-in-one web radio management suite.
+website: https://www.azuracast.com/
+web:
+  port: 80
+  public_port: 8130
+services:
+  app:
+    image: ghcr.io/azuracast/azuracast:0.24.1
+    depends_on:
+    - mariadb
+    volumes:
+    - container: /var/azuracast/stations
+      appdata: stations
+    - container: /var/azuracast/backups
+      appdata: backups
+    - container: /var/azuracast/storage/uploads
+      appdata: uploads
+    - container: /var/azuracast/storage/shoutcast2
+      appdata: shoutcast2
+    - container: /var/azuracast/storage/stereo_tool
+      appdata: stereo_tool
+    - container: /var/azuracast/storage/geoip
+      appdata: geoip
+    - container: /var/azuracast/storage/sftpgo
+      appdata: sftpgo
+    - container: /var/azuracast/storage/acme
+      appdata: acme
+    environment:
+      LANG: en_US.UTF-8
+      AZURACAST_DC_REVISION: '1'
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: '3306'
+      MYSQL_USER: azuracast
+      MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'
+      MYSQL_DATABASE: azuracast
+  mariadb:
+    image: mariadb:11.8.10
+    volumes:
+    - container: /var/lib/mysql
+      appdata: mariadb-data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_MYSQL_ROOT_PASSWORD}'
+      MYSQL_DATABASE: azuracast
+      MYSQL_USER: azuracast
+      MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'

@@ -1,0 +1,17 @@
+schema: 2
+id: dumbassets
+name: DumbAssets
+category: home
+description:
+  de: Liste für Geräte und Wertsachen, mit Garantie und Belegen.
+  en: DumbAssets is a simple, self-hosted asset tracking service with no database or authentication required.
+website: https://dumbware.io/DumbAssets/
+web:
+  port: 3000
+  public_port: 3069
+services:
+  app:
+    image: dumbwareio/dumbassets:1.0.11
+    volumes:
+    - container: /app/data
+      appdata: data

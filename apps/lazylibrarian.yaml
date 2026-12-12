@@ -1,0 +1,25 @@
+schema: 2
+id: lazylibrarian
+name: LazyLibrarian
+category: downloads
+description:
+  de: E-Books und Hörbücher suchen und automatisch ergänzen.
+  en: lazylibrarian is a program to follow authors and grab metadata for all your digital reading needs.
+website: https://lazylibrarian.gitlab.io/
+web:
+  port: 5299
+  public_port: 5299
+services:
+  app:
+    image: lscr.io/linuxserver/lazylibrarian:a0144759-ls419
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /downloads
+      share: downloads
+    - container: /books
+      share: books
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

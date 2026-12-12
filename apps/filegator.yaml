@@ -1,0 +1,19 @@
+schema: 2
+id: filegator
+name: FileGator
+category: cloud
+description:
+  de: Dateimanager im Browser mit mehreren Nutzern.
+  en: FileGator is a simple self-hosted web file manager with multi-user support.
+website: https://filegator.io/
+web:
+  port: 8080
+  public_port: 8146
+services:
+  app:
+    image: filegator/filegator:v7.16.9
+    volumes:
+    - container: /var/www/filegator/repository
+      appdata: repository
+    - container: /var/www/filegator/private
+      appdata: private

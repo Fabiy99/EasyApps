@@ -1,0 +1,14 @@
+schema: 2
+id: omni-tools
+name: OmniTools
+category: tools
+description:
+  de: Viele kleine Helfer für Bilder, Videos, Texte und Zahlen.
+  en: Omni-Tools is a collection of useful tools in a single self-hosted web application.
+website: https://github.com/iib0011/omni-tools
+web:
+  port: 80
+  public_port: 8166
+services:
+  app:
+    image: iib0011/omni-tools:0.7.0

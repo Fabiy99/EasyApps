@@ -1,0 +1,23 @@
+schema: 2
+id: nzbhydra2
+name: NZBHydra2
+category: downloads
+description:
+  de: Viele Usenet-Suchen unter einer Adresse.
+  en: nzbhydra2 is a meta search application for NZB indexers, the spiritual successor to NZBmegasearcH, and an evolution of the original application NZBHydra.
+website: https://github.com/theotherp/nzbhydra2
+web:
+  port: 5076
+  public_port: 5076
+services:
+  app:
+    image: lscr.io/linuxserver/nzbhydra2:dev-v9.4.0-ls272
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /downloads
+      share: downloads
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

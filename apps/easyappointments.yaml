@@ -1,0 +1,33 @@
+schema: 2
+id: easyappointments
+name: EasyAppointments
+category: productivity
+description:
+  de: Kunden buchen Termine selbst im Internet.
+  en: Easy!Appointments is a highly customizable web application that allows customers to book appointments with you via a sophisticated web interface.
+website: https://easyappointments.org
+web:
+  port: 80
+  public_port: 8145
+services:
+  app:
+    image: alextselegidis/easyappointments:1.6.1
+    depends_on:
+    - mysql
+    volumes:
+    - container: /var/www/html
+      appdata: easyappointments
+    environment:
+      BASE_URL: http://{HOSTNAME}.local:8145
+      DB_HOST: mysql
+      DB_NAME: easyappointments
+      DB_USERNAME: root
+      DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+  mysql:
+    image: mysql:8.4.13.1
+    volumes:
+    - container: /var/lib/mysql
+      appdata: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_DB_PASSWORD}'
+      MYSQL_DATABASE: easyappointments

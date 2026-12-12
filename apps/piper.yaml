@@ -1,0 +1,23 @@
+schema: 2
+id: piper
+name: Piper
+category: home
+description:
+  de: Sprachausgabe mit deutscher Stimme für Home Assistant.
+  en: piper is a fast, local neural text to speech system that sounds great and is optimized for the Raspberry Pi 4.
+website: https://github.com/rhasspy/wyoming-piper
+services:
+  app:
+    image: lscr.io/linuxserver/piper:2.5.6-ls145
+    lan_ports:
+    - container: 10200
+      host: 10200
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      PIPER_VOICE: de_DE-thorsten-medium

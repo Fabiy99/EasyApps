@@ -1,0 +1,21 @@
+schema: 2
+id: profilarr
+name: Profilarr
+category: downloads
+description:
+  de: Qualitätsregeln für Sonarr und Radarr verwalten.
+  en: Manage quality profiles for Sonarr and Radarr.
+website: https://github.com/Dictionarry-Hub/profilarr
+web:
+  port: 6868
+  public_port: 6868
+services:
+  app:
+    image: santiagosayshey/profilarr:v1.1.5
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

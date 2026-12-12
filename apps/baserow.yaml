@@ -1,0 +1,19 @@
+schema: 2
+id: baserow
+name: Baserow
+category: development
+description:
+  de: Datenbank, die sich wie eine Tabelle bedienen lässt. Alternative zu Airtable.
+  en: Baserow is an open source database management tool that allows you to create and manage databases.
+website: https://baserow.io/
+web:
+  port: 80
+  public_port: 8131
+services:
+  app:
+    image: baserow/baserow:1.35.3
+    volumes:
+    - container: /baserow/data
+      appdata: data
+    environment:
+      BASEROW_PUBLIC_URL: http://{HOSTNAME}.local:8131

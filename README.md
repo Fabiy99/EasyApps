@@ -16,6 +16,7 @@ Ist die Vorlage einer installierten App neuer, zeigt das Dashboard "Update auf X
 | --- | --- |
 | `apps/<id>.yaml` | eine App-Vorlage (Schema 2) |
 | `catalog.json` | alle Vorlagen in einer Datei, erzeugt von `tools/build.py` |
+| `groups.json` | feinere Gruppen („Filme & Serien“, „KI“ …) und beliebte Apps; jede App steht in genau einer Gruppe. Dahlia braucht die Datei nicht |
 | `tools/check.py` | Prüfung, läuft in der CI bei jedem PR |
 | `icons/<id>.svg` oder `.png` | Logo der App für den App-Store, höchstens 64 KB |
 | `tools/app_icons.py` | lädt fehlende Logos, `tools/icons.json` ordnet abweichende Namen zu |
@@ -107,6 +108,7 @@ installed app's template is newer, the dashboard shows "Update to X".
 | --- | --- |
 | `apps/<id>.yaml` | one app template (schema 2) |
 | `catalog.json` | all templates in one file, written by `tools/build.py` |
+| `groups.json` | finer groups (titles in German) and popular apps; every app is in exactly one group. Dahlia does not need this file |
 | `tools/check.py` | checks, run by CI on every PR |
 | `icons/<id>.svg` or `.png` | the app's logo for the app store, at most 64 KB |
 | `tools/app_icons.py` | downloads missing logos, `tools/icons.json` maps differing names |

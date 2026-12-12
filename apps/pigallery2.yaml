@@ -1,0 +1,29 @@
+schema: 2
+id: pigallery2
+name: PiGallery 2
+category: photos
+description:
+  de: Schnelle Galerie für vorhandene Fotoordner, mit Karte und Suche.
+  en: Fast gallery for existing photo folders.
+website: https://bpatrik.github.io/pigallery2/
+web:
+  port: 80
+  public_port: 8103
+login:
+  user: admin
+  password: admin
+services:
+  app:
+    image: bpatrik/pigallery2:3.8.0
+    volumes:
+    - container: /app/data/config
+      appdata: config
+    - container: /app/data/db
+      appdata: db
+    - container: /app/data/tmp
+      appdata: tmp
+    - container: /app/data/images
+      share: photos
+      readonly: true
+    environment:
+      NODE_ENV: production

@@ -1,0 +1,43 @@
+schema: 2
+id: moodle
+name: Moodle
+category: productivity
+description:
+  de: Lernplattform mit Kursen, wie an vielen Schulen.
+  en: 'Moodle is the world''s most popular open-source learning management system: build courses with activities and resources, quizzes, assignments, grades and certificates for schools, universities and ...'
+website: https://moodle.org
+web:
+  port: 8080
+  public_port: 8159
+login:
+  user: admin
+  password: 'Md1!{SECRET_MOODLE_ADMIN_PASSWORD}'
+services:
+  app:
+    image: erseco/alpine-moodle:5.3.2
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/moodledata
+      appdata: moodledata
+    - container: /var/www/html
+      appdata: moodlehtml
+    environment:
+      SITE_URL: http://{HOSTNAME}.local:8159
+      SSLPROXY: 'true'
+      DB_TYPE: pgsql
+      DB_HOST: db
+      DB_NAME: moodle
+      DB_USER: moodle
+      DB_PASS: '{SECRET_DB_PASSWORD}'
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: Md1!{SECRET_MOODLE_ADMIN_PASSWORD}
+  db:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: pgdata
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'

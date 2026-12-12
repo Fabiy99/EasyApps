@@ -1,0 +1,33 @@
+schema: 2
+id: pihole
+name: Pi-hole
+category: network
+description:
+  de: Werbeblocker für das ganze Heimnetz. Nicht zusammen mit AdGuard Home installieren.
+  en: Network-wide ad blocker.
+website: https://pi-hole.net
+notes:
+  de: Die Oberfläche liegt unter /admin. Stelle danach im Router diesen Server als DNS ein.
+  en: The web interface is at /admin. Then set this server as DNS in your router.
+web:
+  port: 80
+  public_port: 8101
+login:
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: pihole/pihole:2026.11.0
+    lan_ports:
+    - container: 53
+      host: 53
+      protocol: tcp
+    - container: 53
+      host: 53
+      protocol: udp
+    volumes:
+    - container: /etc/pihole
+      appdata: etc-pihole
+    environment:
+      TZ: '{TZ}'
+      FTLCONF_webserver_api_password: '{SECRET_PASSWORT}'
+      FTLCONF_dns_listeningMode: ALL

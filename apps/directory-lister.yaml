@@ -1,0 +1,17 @@
+schema: 2
+id: directory-lister
+name: Directory Lister
+category: cloud
+description:
+  de: Zeigt den Inhalt eines Ordners als einfache Webseite.
+  en: Directory Lister is a simple PHP application that lists the contents of any web-accessible directory and allows navigation there within.
+website: https://www.directorylister.com/
+web:
+  port: 80
+  public_port: 8141
+services:
+  app:
+    image: directorylister/directorylister:5.8.3
+    volumes:
+    - container: /data
+      appdata: data

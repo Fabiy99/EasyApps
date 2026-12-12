@@ -1,0 +1,25 @@
+schema: 2
+id: medusa
+name: Medusa
+category: downloads
+description:
+  de: Serien automatisch verwalten und herunterladen.
+  en: medusa is an automatic Video Library Manager for TV Shows.
+website: https://pymedusa.com/
+web:
+  port: 8081
+  public_port: 8124
+services:
+  app:
+    image: lscr.io/linuxserver/medusa:v1.0.28-ls302
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /downloads
+      share: downloads
+    - container: /tv
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

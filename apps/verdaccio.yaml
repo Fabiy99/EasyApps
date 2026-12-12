@@ -1,0 +1,19 @@
+schema: 2
+id: verdaccio
+name: Verdaccio
+category: development
+description:
+  de: Eigener Speicher für npm-Pakete.
+  en: Private npm registry.
+website: https://verdaccio.org
+web:
+  port: 4873
+  public_port: 4873
+services:
+  app:
+    image: verdaccio/verdaccio:7.2.0
+    volumes:
+    - container: /verdaccio/storage
+      appdata: storage
+    - container: /verdaccio/plugins
+      appdata: plugins

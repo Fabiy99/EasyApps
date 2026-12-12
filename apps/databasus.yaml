@@ -1,0 +1,19 @@
+schema: 2
+id: databasus
+name: Databasus
+category: cloud
+description:
+  de: Datenbanken nach Zeitplan sichern.
+  en: Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB.
+website: https://databasus.com
+web:
+  port: 4005
+  public_port: 4005
+services:
+  app:
+    image: databasus/databasus:v3.79.0
+    volumes:
+    - container: /databasus-data
+      appdata: data
+    environment:
+      TZ: '{TZ}'

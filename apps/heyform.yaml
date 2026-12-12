@@ -1,0 +1,44 @@
+schema: 2
+id: heyform
+name: HeyForm
+category: productivity
+description:
+  de: Formulare und Umfragen im Gesprächsstil.
+  en: Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls.
+website: https://docs.heyform.net/open-source/self-hosting
+web:
+  port: 9157
+  public_port: 9157
+services:
+  app:
+    image: heyform/community-edition:v3.0.8
+    depends_on:
+    - mongo
+    - keydb
+    volumes:
+    - container: /app/static/upload
+      appdata: assets
+    environment:
+      APP_HOMEPAGE_URL: http://{HOSTNAME}.local:9157
+      SESSION_KEY: '{SECRET_SESSION_K}{SECRET_SESSION_K_2}'
+      FORM_ENCRYPTION_KEY: '{SECRET_FORM_K}{SECRET_FORM_K_2}'
+      MONGO_URI: mongodb://mongo:27017/heyform
+      REDIS_HOST: keydb
+      REDIS_PORT: '6379'
+      REDIS_PASSWORD: '{SECRET_KEYDB}'
+  mongo:
+    image: percona/percona-server-mongodb:8.3.17
+    volumes:
+    - container: /data/db
+      appdata: mongo-data
+  keydb:
+    image: eqalpha/keydb:v0.9
+    volumes:
+    - container: /data
+      appdata: keydb-data
+    environment:
+      KEYDB_PASSWORD: '{SECRET_KEYDB}'
+    command:
+    - keydb-server
+    - --appendonly
+    - 'yes'

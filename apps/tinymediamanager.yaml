@@ -1,0 +1,26 @@
+schema: 2
+id: tinymediamanager
+name: tinyMediaManager
+category: media
+description:
+  de: Filme und Serien benennen und mit Bildern und Infos versehen.
+  en: Rename movies and shows and add artwork and metadata.
+website: https://www.tinymediamanager.org
+web:
+  port: 4000
+  public_port: 4002
+login:
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: tinymediamanager/tinymediamanager:5.3.6
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /media
+      share: media
+    environment:
+      USER_ID: '{PUID}'
+      GROUP_ID: '{PGID}'
+      PASSWORD: '{SECRET_PASSWORT}'
+      TZ: '{TZ}'

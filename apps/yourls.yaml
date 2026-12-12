@@ -1,0 +1,37 @@
+schema: 2
+id: yourls
+name: YOURLS
+category: tools
+description:
+  de: Eigene Kurz-Links mit Statistik.
+  en: YOURLS (Your Own URL Shortener) is a set of PHP scripts that will allow you to run your own URL shortening service (a la TinyURL or Bitly).
+website: https://yourls.org/
+web:
+  port: 80
+  public_port: 8192
+services:
+  app:
+    image: yourls:1.10.6
+    depends_on:
+    - yourls-mysql
+    volumes:
+    - container: /var/www/html
+      appdata: data
+    environment:
+      YOURLS_SITE: http://{HOSTNAME}.local:8192
+      YOURLS_USER: admin
+      YOURLS_PASS: '{SECRET_ADMIN_PASSWORD}'
+      YOURLS_DB_HOST: yourls-mysql
+      YOURLS_DB_USER: yourls
+      YOURLS_DB_PASS: '{SECRET_MYSQL_PASSWORD}'
+      YOURLS_DB_NAME: yourls
+  yourls-mysql:
+    image: mysql:5.7.44
+    volumes:
+    - container: /var/lib/mysql
+      appdata: mysql-data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_MYSQL_ROOT_PASSWORD}'
+      MYSQL_DATABASE: yourls
+      MYSQL_USER: yourls
+      MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'

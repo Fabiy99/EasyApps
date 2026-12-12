@@ -1,0 +1,16 @@
+schema: 2
+id: crawl4ai
+name: Crawl4AI
+category: tools
+description:
+  de: Webseiten auslesen und für KI aufbereiten.
+  en: Crawl4AI is a modern AI-powered web crawler with support for screenshots, PDFs, JavaScript execution, and LLM-based extraction.
+website: https://crawl4ai.com
+web:
+  port: 11235
+  public_port: 11235
+services:
+  app:
+    image: unclecode/crawl4ai:0.9.6
+    environment:
+      LLM_PROVIDER: openai/gpt-4o-mini

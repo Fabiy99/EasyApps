@@ -1,0 +1,64 @@
+schema: 2
+id: weblate
+name: Weblate
+category: development
+description:
+  de: Programme gemeinsam übersetzen.
+  en: Weblate is a libre web-based continuous localization platform with tight version control integration, quality checks, and support for over 50 file formats including PO, XLIFF, JSON, and Android ...
+website: https://weblate.org/
+web:
+  port: 8080
+  public_port: 8190
+login:
+  user: admin@nest.local
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: weblate/weblate:2026.12.2.0
+    depends_on:
+    - database
+    - cache
+    volumes:
+    - container: /app/data
+      appdata: data
+    - container: /app/cache
+      appdata: cache
+    environment:
+      WEBLATE_SITE_DOMAIN: '{HOSTNAME}.local:8190'
+      WEBLATE_SITE_TITLE: Weblate
+      WEBLATE_ADMIN_NAME: Weblate Admin
+      WEBLATE_ADMIN_EMAIL: admin@nest.local
+      WEBLATE_ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+      WEBLATE_SERVER_EMAIL: weblate@nest.local
+      WEBLATE_DEFAULT_FROM_EMAIL: weblate@nest.local
+      WEBLATE_ENABLE_HTTPS: '0'
+      WEBLATE_ALLOWED_HOSTS: '*'
+      WEBLATE_REGISTRATION_OPEN: '1'
+      POSTGRES_HOST: database
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: weblate
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: weblate
+      REDIS_HOST: cache
+      REDIS_PORT: '6379'
+  database:
+    image: postgres:18.7-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: postgres-data
+    environment:
+      POSTGRES_USER: weblate
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: weblate
+  cache:
+    image: redis:8.12.2-alpine
+    volumes:
+    - container: /data
+      appdata: redis-data
+    command:
+    - redis-server
+    - --save
+    - '60'
+    - '1'
+    - --loglevel
+    - warning

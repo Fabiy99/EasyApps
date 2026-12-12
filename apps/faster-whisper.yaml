@@ -1,0 +1,24 @@
+schema: 2
+id: faster-whisper
+name: Faster Whisper
+category: home
+description:
+  de: Spracherkennung für Home Assistant.
+  en: faster-whisper is a reimplementation of OpenAI's Whisper model using CTranslate2, which is a fast inference engine for Transformer models.
+website: https://github.com/SYSTRAN/faster-whisper
+services:
+  app:
+    image: lscr.io/linuxserver/faster-whisper:gpu-v3.12.0-ls84
+    lan_ports:
+    - container: 10300
+      host: 10300
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      WHISPER_MODEL: small-int8
+      WHISPER_LANG: de

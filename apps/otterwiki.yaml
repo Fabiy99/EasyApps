@@ -1,0 +1,17 @@
+schema: 2
+id: otterwiki
+name: An Otter Wiki
+category: productivity
+description:
+  de: Kleines, schnelles Wiki, das alle Änderungen aufhebt.
+  en: An Otter Wiki is a simple, lightweight, and fast wiki engine built with Python and Flask.
+website: https://otterwiki.com/
+web:
+  port: 80
+  public_port: 8170
+services:
+  app:
+    image: redimp/otterwiki:2.28.0
+    volumes:
+    - container: /app-data
+      appdata: data

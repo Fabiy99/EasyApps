@@ -1,0 +1,28 @@
+schema: 2
+id: marimo
+name: marimo
+category: development
+description:
+  de: Moderne Python-Notizbücher im Browser.
+  en: 'marimo is an open-source reactive Python notebook: notebooks are stored as pure Python files that version cleanly with git, cells automatically re-run when their inputs change, and any notebook ...'
+website: https://marimo.io
+web:
+  port: 2718
+  public_port: 2718
+services:
+  app:
+    image: ghcr.io/marimo-team/marimo:0.26.1
+    volumes:
+    - container: /app
+      appdata: data
+    command:
+    - marimo
+    - edit
+    - --token-password
+    - '{SECRET_MARIMO_TOKEN}'
+    - --allow-origins
+    - http://{HOSTNAME}.local:2718
+    - --host
+    - 0.0.0.0
+    - -p
+    - '2718'

@@ -1,0 +1,73 @@
+schema: 2
+id: automatisch
+name: Automatisch
+category: development
+description:
+  de: Abläufe zwischen Online-Diensten automatisieren.
+  en: Automatisch is a powerful, self-hosted workflow automation tool designed for connecting your apps and automating repetitive tasks.
+website: https://automatisch.io/docs
+web:
+  port: 3000
+  public_port: 3066
+services:
+  app:
+    image: automatischio/automatisch:0.15.0
+    depends_on:
+    - automatisch-postgres
+    - automatisch-redis
+    volumes:
+    - container: /automatisch/storage
+      appdata: storage
+    environment:
+      HOST: '{HOSTNAME}.local:3066'
+      PROTOCOL: http
+      PORT: '3000'
+      API_URL: http://{HOSTNAME}.local:3066
+      WEB_APP_URL: http://{HOSTNAME}.local:3066
+      APP_ENV: production
+      REDIS_HOST: automatisch-redis
+      REDIS_PASSWORD: '{SECRET_REDIS_PASSWORD}'
+      POSTGRES_HOST: automatisch-postgres
+      POSTGRES_DATABASE: automatisch
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}'
+      WEBHOOK_SECRET_KEY: '{SECRET_WEBHOOK_SECRET_KEY}'
+      APP_SECRET_KEY: '{SECRET_APP_SECRET_KEY}'
+  automatisch-worker:
+    image: automatischio/automatisch:0.15.0
+    depends_on:
+    - app
+    volumes:
+    - container: /automatisch/storage
+      appdata: storage
+    environment:
+      APP_ENV: production
+      REDIS_HOST: automatisch-redis
+      REDIS_PASSWORD: '{SECRET_REDIS_PASSWORD}'
+      POSTGRES_HOST: automatisch-postgres
+      POSTGRES_DATABASE: automatisch
+      POSTGRES_USERNAME: postgres
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}'
+      WEBHOOK_SECRET_KEY: '{SECRET_WEBHOOK_SECRET_KEY}'
+      APP_SECRET_KEY: '{SECRET_APP_SECRET_KEY}'
+      WORKER: 'true'
+  automatisch-postgres:
+    image: postgres:15.20-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres_data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_DB: automatisch
+  automatisch-redis:
+    image: redis:7.4.12-alpine
+    volumes:
+    - container: /data
+      appdata: redis_data
+    command:
+    - redis-server
+    - --requirepass
+    - '{SECRET_REDIS_PASSWORD}'

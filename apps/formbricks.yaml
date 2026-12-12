@@ -1,0 +1,37 @@
+schema: 2
+id: formbricks
+name: Formbricks
+category: productivity
+description:
+  de: Umfragen erstellen und auswerten.
+  en: Formbricks is an open-source survey platform for collecting user and customer feedback.
+website: https://formbricks.com/
+web:
+  port: 3000
+  public_port: 3073
+services:
+  app:
+    image: ghcr.io/formbricks/formbricks:v3.16.1
+    depends_on:
+    - postgres
+    volumes:
+    - container: /home/nextjs/apps/web/uploads
+      appdata: uploads
+    environment:
+      WEBAPP_URL: http://{HOSTNAME}.local:3073
+      NEXTAUTH_URL: http://{HOSTNAME}.local:3073
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/formbricks?schema=public
+      NEXTAUTH_SECRET: '{SECRET_SECRET_BASE}{SECRET_SECRET_BASE_2}'
+      ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}'
+      CRON_SECRET: '{SECRET_CRON_SECRET}'
+      EMAIL_VERIFICATION_DISABLED: '1'
+      PASSWORD_RESET_DISABLED: '1'
+      S3_FORCE_PATH_STYLE: '0'
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: formbricks

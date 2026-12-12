@@ -1,0 +1,29 @@
+schema: 2
+id: ackee
+name: Ackee
+category: monitoring
+description:
+  de: Besucherzahlen der eigenen Webseite, ohne Cookies und ohne Tracking.
+  en: Ackee is a self-hosted analytics tool for your website.
+website: https://ackee.electerious.com/
+web:
+  port: 3000
+  public_port: 3065
+login:
+  user: default
+  password: '{SECRET_ACKEE_PASSWORD}'
+services:
+  app:
+    image: electerious/ackee:3.7.2
+    environment:
+      ACKEE_USERNAME: default
+      ACKEE_PASSWORD: '{SECRET_ACKEE_PASSWORD}'
+      ACKEE_MONGODB: mongodb://mongo:{SECRET_MONGO_INITDB_ROOT_PASSWORD}@mongo:27017
+  mongo:
+    image: mongo:4.4.30
+    volumes:
+    - container: /data/db
+      appdata: mongo-data
+    environment:
+      MONGO_INITDB_ROOT_PASSWORD: '{SECRET_MONGO_INITDB_ROOT_PASSWORD}'
+      MONGO_INITDB_ROOT_USERNAME: mongo

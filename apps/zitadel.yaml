@@ -1,0 +1,54 @@
+schema: 2
+id: zitadel
+name: ZITADEL
+category: security
+description:
+  de: Anmeldung und Nutzerverwaltung für viele Dienste.
+  en: Open-source identity and access management platform with multi-tenancy, OpenID Connect, SAML, and OAuth 2.0 support.
+website: https://zitadel.com/
+web:
+  port: 8080
+  public_port: 8195
+login:
+  user: admin
+  password: Aa1!{SECRET_ADMIN}
+services:
+  app:
+    image: ghcr.io/zitadel/zitadel:v4.22.0
+    depends_on:
+    - db
+    environment:
+      ZITADEL_DATABASE_POSTGRES_HOST: db
+      ZITADEL_DATABASE_POSTGRES_PORT: '5432'
+      ZITADEL_DATABASE_POSTGRES_DATABASE: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_USERNAME: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE: disable
+      ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME: postgres
+      ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE: disable
+      ZITADEL_EXTERNALDOMAIN: '{HOSTNAME}.local'
+      ZITADEL_EXTERNALPORT: '8195'
+      ZITADEL_EXTERNALSECURE: 'false'
+      ZITADEL_TLS_ENABLED: 'false'
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_USERNAME: admin
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD: Aa1!{SECRET_ADMIN}
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_EMAIL_ADDRESS: admin@example.com
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_FIRSTNAME: Admin
+      ZITADEL_FIRSTINSTANCE_ORG_HUMAN_LASTNAME: User
+      ZITADEL_DEFAULTINSTANCE_FEATURES_LOGINV2_REQUIRED: 'false'
+    command:
+    - start-from-init
+    - --masterkey
+    - '{SECRET_ZITADEL_MASTERKEY}'
+    - --tlsMode
+    - disabled
+  db:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres_data
+    environment:
+      PGUSER: postgres
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: zitadel

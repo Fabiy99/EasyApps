@@ -1,0 +1,65 @@
+schema: 2
+id: cypht
+name: Cypht
+category: communication
+description:
+  de: Mehrere E-Mail-Konten in einem Postfach lesen.
+  en: Lightweight open source webmail aggregator.
+website: https://cypht.org/
+web:
+  port: 80
+  public_port: 8138
+login:
+  password: '{SECRET_ADMIN_PASSWORD}'
+  user: admin
+services:
+  app:
+    image: cypht/cypht:2.15.0
+    depends_on:
+    - cypht-db
+    - cypht-redis
+    volumes:
+    - container: /var/lib/hm3/attachments
+      appdata: attachments
+    environment:
+      AUTH_USERNAME: admin
+      AUTH_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+      ADMIN_USERS: admin
+      AUTH_TYPE: DB
+      USER_CONFIG_TYPE: DB
+      DB_CONNECTION_TYPE: host
+      DB_DRIVER: mysql
+      DB_HOST: cypht-db
+      DB_PORT: '3306'
+      DB_NAME: cypht
+      DB_USER: cypht
+      DB_PASS: '{SECRET_DB_PASSWORD}'
+      SESSION_TYPE: REDIS
+      ENABLE_REDIS: 'true'
+      REDIS_SERVER: cypht-redis
+      REDIS_PORT: '6379'
+      REDIS_PASS: '{SECRET_REDIS_PASSWORD}'
+      REDIS_SOCKET: ''
+      ENABLE_MEMCACHED: 'false'
+      ENCRYPT_LOCAL_STORAGE: 'true'
+  cypht-db:
+    image: mariadb:10.11.20
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MARIADB_DATABASE: cypht
+      MARIADB_USER: cypht
+      MARIADB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+  cypht-redis:
+    image: redis:7.4.12-alpine
+    volumes:
+    - container: /data
+      appdata: redis
+    environment:
+      REDIS_PASSWORD: '{SECRET_REDIS_PASSWORD}'
+    command:
+    - sh
+    - -c
+    - exec redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-lru

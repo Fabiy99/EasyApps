@@ -1,0 +1,23 @@
+schema: 2
+id: tubesync
+name: TubeSync
+category: downloads
+description:
+  de: YouTube-Kanäle und Playlists automatisch herunterladen.
+  en: Download YouTube channels and playlists automatically.
+website: https://github.com/meeb/tubesync
+web:
+  port: 4848
+  public_port: 4848
+services:
+  app:
+    image: ghcr.io/meeb/tubesync:v0.19.4
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /downloads
+      share: downloads
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

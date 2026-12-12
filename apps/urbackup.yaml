@@ -1,0 +1,33 @@
+schema: 2
+id: urbackup
+name: UrBackup
+category: cloud
+description:
+  de: Windows- und Linux-PCs automatisch sichern.
+  en: Automatic backups for Windows and Linux PCs.
+website: https://www.urbackup.org
+web:
+  port: 55414
+  public_port: 55414
+services:
+  app:
+    image: uroni/urbackup-server:2.5.x
+    lan_ports:
+    - container: 55413
+      host: 55413
+      protocol: tcp
+    - container: 55415
+      host: 55415
+      protocol: tcp
+    - container: 35623
+      host: 35623
+      protocol: udp
+    volumes:
+    - container: /var/urbackup
+      appdata: data
+    - container: /backups
+      share: backups
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

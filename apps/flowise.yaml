@@ -1,0 +1,31 @@
+schema: 2
+id: flowise
+name: Flowise
+category: tools
+description:
+  de: KI-Abläufe und Chatbots mit Bausteinen zusammenklicken.
+  en: Flowise is an open source low-code tool for developers to build customized LLM orchestration flows & AI agents.
+website: https://docs.flowiseai.com/
+web:
+  port: 3001
+  public_port: 3071
+login:
+  user: admin
+  password: '{SECRET_FLOWISE}'
+services:
+  app:
+    image: flowiseai/flowise:3.1.4
+    volumes:
+    - container: /home/node
+      appdata: data
+    environment:
+      DEBUG: 'false'
+      DISABLE_FLOWISE_TELEMETRY: 'true'
+      PORT: '3001'
+      DATABASE_PATH: /home/node/.flowise
+      APIKEY_PATH: /home/node/.flowise
+      SECRETKEY_PATH: /home/node/.flowise
+      LOG_PATH: /home/node/.flowise/logs
+      BLOB_STORAGE_PATH: /home/node/.flowise/storage
+      FLOWISE_USERNAME: admin
+      FLOWISE_PASSWORD: '{SECRET_FLOWISE}'

@@ -1,0 +1,24 @@
+schema: 2
+id: babybuddy
+name: Baby Buddy
+category: home
+description:
+  de: Schlaf, Mahlzeiten und Windeln des Babys festhalten.
+  en: BabyBuddy is a comprehensive, user-friendly platform designed to help parents and caregivers manage essential details about their child's growth and development.
+website: https://babybuddy.app
+web:
+  port: 8000
+  public_port: 8006
+services:
+  app:
+    image: linuxserver/babybuddy:v2.9.2-ls243
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: '{TZ}'
+      CSRF_TRUSTED_ORIGINS: http://{HOSTNAME}.local:8006
+      TIME_ZONE: America/New_York
+      SECRET_KEY: '{SECRET_SECRET_KEY}'

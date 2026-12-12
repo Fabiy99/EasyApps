@@ -1,0 +1,35 @@
+schema: 2
+id: bugsink
+name: Bugsink
+category: monitoring
+description:
+  de: Sammelt Fehlermeldungen aus eigenen Programmen, passt zu Sentry.
+  en: Bugsink is a self-hosted Error Tracker.
+website: https://www.bugsink.com/
+web:
+  port: 8000
+  public_port: 8007
+login:
+  user: admin
+  password: '{SECRET_ADMIN}'
+services:
+  app:
+    image: bugsink/bugsink:2.7.3
+    depends_on:
+    - db
+    environment:
+      SECRET_KEY: '{SECRET_SECRET_KEY}{SECRET_SECRET_KEY_2}'
+      CREATE_SUPERUSER: admin:{SECRET_ADMIN}
+      PORT: '8000'
+      DATABASE_URL: postgresql://bugsinkuser:{SECRET_POSTGRES_PASSWORD}@db:5432/bugsink
+      BEHIND_HTTPS_PROXY: 'false'
+      BASE_URL: http://{HOSTNAME}.local:8007
+  db:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db-data
+    environment:
+      POSTGRES_USER: bugsinkuser
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: bugsink

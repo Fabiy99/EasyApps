@@ -1,0 +1,23 @@
+schema: 2
+id: pgadmin
+name: pgAdmin
+category: development
+description:
+  de: Verwaltung für PostgreSQL-Datenbanken.
+  en: pgAdmin is an administration and management tool for PostgreSQL databases.
+website: https://www.pgadmin.org/
+web:
+  port: 80
+  public_port: 8172
+login:
+  user: user@example.com
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: dpage/pgadmin4:9.20.0
+    volumes:
+    - container: /var/lib/pgadmin
+      appdata: data
+    environment:
+      PGADMIN_DEFAULT_EMAIL: user@example.com
+      PGADMIN_DEFAULT_PASSWORD: '{SECRET_ADMIN_PASSWORD}'

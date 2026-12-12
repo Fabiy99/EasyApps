@@ -1,0 +1,47 @@
+schema: 2
+id: limesurvey
+name: LimeSurvey
+category: productivity
+description:
+  de: Sehr umfangreiche Umfragen erstellen und auswerten.
+  en: LimeSurvey is an open-source research platform for building and running online surveys.
+website: https://www.limesurvey.org
+web:
+  port: 8080
+  public_port: 8156
+login:
+  user: admin
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: martialblog/limesurvey:7.13.0-261130-apache
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/html/upload
+      appdata: upload
+    environment:
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_NAME: Admin
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+      DB_HOST: db
+      DB_MYSQL_ENGINE: InnoDB
+      DB_NAME: limesurvey
+      DB_PASSWORD: '{SECRET_MYSQL_USER_PASSWORD}'
+      DB_USERNAME: limesurvey
+      DEBUG: '0'
+      DEBUG_SQL: '0'
+      PUBLIC_URL: http://{HOSTNAME}.local:8156
+      SHOW_SCRIPT_NAME: 'false'
+      URL_FORMAT: path
+  db:
+    image: mariadb:10.11.20
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db_data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_MYSQL_ROOT_PASSWORD}'
+      MYSQL_DATABASE: limesurvey
+      MYSQL_USER: limesurvey
+      MYSQL_PASSWORD: '{SECRET_MYSQL_USER_PASSWORD}'

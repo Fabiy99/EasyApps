@@ -1,0 +1,22 @@
+schema: 2
+id: agent-zero
+name: Agent Zero
+category: tools
+description:
+  de: KI-Agent, der selbst Programme schreibt und ausführt.
+  en: Agent Zero is an open-source autonomous AI agent framework with memory and tool use capabilities.
+website: https://www.agent-zero.ai
+web:
+  port: 80
+  public_port: 8196
+login:
+  password: '{SECRET_AUTH_PASSWORD}'
+services:
+  app:
+    image: agent0ai/agent-zero:v1.20
+    volumes:
+    - container: /a0/usr
+      appdata: data
+    environment:
+      AUTH_LOGIN: admin
+      AUTH_PASSWORD: '{SECRET_AUTH_PASSWORD}'

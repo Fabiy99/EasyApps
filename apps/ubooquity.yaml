@@ -1,0 +1,31 @@
+schema: 2
+id: ubooquity
+name: Ubooquity
+category: books
+description:
+  de: Einfacher Server für Comics und E-Books.
+  en: ubooquity is a free, lightweight and easy-to-use home server for your comics and ebooks.
+website: https://vaemendis.net/ubooquity/
+web:
+  port: 2202
+  public_port: 2202
+services:
+  app:
+    image: lscr.io/linuxserver/ubooquity:3.1.0-ls102
+    lan_ports:
+    - container: 2203
+      host: 2203
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /books
+      share: books
+    - container: /comics
+      share: books
+    - container: /files
+      appdata: files
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

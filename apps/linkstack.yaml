@@ -1,0 +1,22 @@
+schema: 2
+id: linkstack
+name: LinkStack
+category: tools
+description:
+  de: Eine Seite mit allen deinen Links, wie Linktree.
+  en: LinkStack is an open-source link-in-bio platform for sharing multiple links using a customizable landing page.
+website: https://linkstack.org/
+web:
+  port: 80
+  public_port: 8157
+services:
+  app:
+    image: linkstackorg/linkstack:v4.8.8
+    volumes:
+    - container: /htdocs
+      appdata: data
+    environment:
+      TZ: '{TZ}'
+      LOG_LEVEL: info
+      PHP_MEMORY_LIMIT: 256M
+      UPLOAD_MAX_FILESIZE: 8M

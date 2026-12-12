@@ -1,0 +1,19 @@
+schema: 2
+id: anythingllm
+name: AnythingLLM
+category: tools
+description:
+  de: Mit eigenen Dokumenten chatten, mit lokaler KI oder einem Anbieter.
+  en: Chat with your own documents, with local or hosted AI.
+website: https://anythingllm.com
+web:
+  port: 3001
+  public_port: 3005
+services:
+  app:
+    image: mintplexlabs/anythingllm:1.21.0
+    volumes:
+    - container: /app/server/storage
+      appdata: storage
+    environment:
+      STORAGE_DIR: /app/server/storage

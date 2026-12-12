@@ -1,0 +1,24 @@
+schema: 2
+id: mage-ai
+name: Mage
+category: development
+description:
+  de: Daten sammeln, umwandeln und weitergeben.
+  en: Build, run, and manage data pipelines for integrating and transforming data.
+website: https://mage.ai
+web:
+  port: 6789
+  public_port: 6791
+services:
+  app:
+    image: mageai/mageai:0.9.81
+    volumes:
+    - container: /home/src
+      appdata: mageai_data
+    environment:
+      USER_CODE_PATH: /home/src/mage-ai
+      ENV: production
+    command:
+    - mage
+    - start
+    - mage-ai

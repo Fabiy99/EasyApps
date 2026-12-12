@@ -1,0 +1,33 @@
+schema: 2
+id: karakeep
+name: Karakeep
+category: books
+description:
+  de: Links, Notizen und Bilder sammeln, mit schneller Suche. Früher Hoarder.
+  en: 'Bookmark everything: links, notes and images with fast search.'
+website: https://karakeep.app
+web:
+  port: 3000
+  public_port: 3006
+services:
+  app:
+    image: ghcr.io/karakeep-app/karakeep:0.36.0
+    depends_on:
+    - suche
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      DATA_DIR: /data
+      NEXTAUTH_SECRET: '{SECRET_AUTH}'
+      NEXTAUTH_URL: http://{HOSTNAME}.local:3006
+      MEILI_ADDR: http://suche:7700
+      MEILI_MASTER_KEY: '{SECRET_MEILI}'
+  suche:
+    image: getmeili/meilisearch:v1.13.3
+    volumes:
+    - container: /meili_data
+      appdata: suche
+    environment:
+      MEILI_MASTER_KEY: '{SECRET_MEILI}'
+      MEILI_NO_ANALYTICS: 'true'

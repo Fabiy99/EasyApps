@@ -1,0 +1,21 @@
+schema: 2
+id: cleanuparr
+name: Cleanuparr
+category: downloads
+description:
+  de: Entfernt hängende und unerwünschte Downloads automatisch.
+  en: Removes stuck and unwanted downloads automatically.
+website: https://github.com/Cleanuparr/Cleanuparr
+web:
+  port: 11011
+  public_port: 11011
+services:
+  app:
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.3
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

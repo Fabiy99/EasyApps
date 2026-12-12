@@ -1,0 +1,24 @@
+schema: 2
+id: maloja
+name: Maloja
+category: media
+description:
+  de: Hält fest, welche Musik du hörst, mit Statistik.
+  en: Records what music you listen to, with statistics.
+website: https://github.com/krateng/maloja
+web:
+  port: 42010
+  public_port: 42010
+login:
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: krateng/maloja:3.2.12
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      MALOJA_DATA_DIRECTORY: /data
+      MALOJA_FORCE_PASSWORD: '{SECRET_PASSWORT}'
+      PUID: '{PUID}'
+      PGID: '{PGID}'

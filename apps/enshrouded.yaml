@@ -1,0 +1,25 @@
+schema: 2
+id: enshrouded
+name: Enshrouded
+category: other
+description:
+  de: Spiele-Server für Enshrouded.
+  en: Enshrouded game server.
+website: https://github.com/mornedhels/enshrouded-server
+login:
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: mornedhels/enshrouded-server:1.8.1
+    lan_ports:
+    - container: 15637
+      host: 15637
+      protocol: udp
+    volumes:
+    - container: /opt/enshrouded
+      appdata: data
+    environment:
+      SERVER_NAME: Nest
+      SERVER_PASSWORD: '{SECRET_PASSWORT}'
+      PUID: '4711'
+      PGID: '4711'

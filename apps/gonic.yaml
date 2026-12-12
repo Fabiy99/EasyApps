@@ -1,0 +1,31 @@
+schema: 2
+id: gonic
+name: gonic
+category: media
+description:
+  de: Sehr sparsamer Musikserver für Subsonic-Apps.
+  en: Lightweight music server for Subsonic apps.
+website: https://github.com/sentriz/gonic
+web:
+  port: 80
+  public_port: 8104
+login:
+  user: admin
+  password: admin
+services:
+  app:
+    image: sentriz/gonic:v0.23.0
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /cache
+      appdata: cache
+    - container: /playlists
+      appdata: playlists
+    - container: /music
+      share: music
+      readonly: true
+    - container: /podcasts
+      share: podcasts
+    environment:
+      TZ: '{TZ}'

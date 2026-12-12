@@ -1,0 +1,27 @@
+schema: 2
+id: flexget
+name: FlexGet
+category: downloads
+description:
+  de: Downloads nach eigenen Regeln automatisieren.
+  en: flexget is a multipurpose automation tool for all of your media.
+website: https://flexget.com/
+web:
+  port: 5050
+  public_port: 5050
+login:
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/flexget:v3.22.20-ls406
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /data
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      FG_WEBUI_PASSWORD: '{SECRET_PASSWORT}'
+      FG_CONFIG_FILE: /config/config.yml

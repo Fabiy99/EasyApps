@@ -1,0 +1,41 @@
+schema: 2
+id: movary
+name: Movary
+category: productivity
+description:
+  de: 'Filmtagebuch: gesehene Filme festhalten und auswerten.'
+  en: Movary is a self-hosted platform for tracking and managing your watched movies using TMDB.
+website: https://movary.org/
+web:
+  port: 8080
+  public_port: 8160
+services:
+  app:
+    image: leepeuker/movary:0.84.1
+    depends_on:
+    - mysql
+    volumes:
+    - container: /app/storage
+      appdata: storage
+    environment:
+      DATABASE_MODE: mysql
+      DATABASE_MYSQL_HOST: mysql
+      DATABASE_MYSQL_NAME: movary
+      DATABASE_MYSQL_USER: movary_user
+      DATABASE_MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'
+      APP_URL: http://{HOSTNAME}.local:8160
+      APP_ENV: production
+  mysql:
+    image: mysql:8.4.13.1
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MYSQL_DATABASE: movary
+      MYSQL_USER: movary_user
+      MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'
+      MYSQL_ROOT_PASSWORD: '{SECRET_MYSQL_ROOT_PASSWORD}'
+      MYSQL_INNODB_BUFFER_POOL_SIZE: 128M
+      MYSQL_INNODB_LOG_FILE_SIZE: 64M
+    command:
+    - --default-authentication-plugin=mysql_native_password

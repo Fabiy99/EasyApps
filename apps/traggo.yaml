@@ -1,0 +1,23 @@
+schema: 2
+id: traggo
+name: Traggo
+category: productivity
+description:
+  de: Zeiterfassung mit Schlagwörtern.
+  en: Tag-based time tracking.
+website: https://traggo.net
+web:
+  port: 3030
+  public_port: 3030
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: traggo/server:0.8.3
+    volumes:
+    - container: /opt/traggo/data
+      appdata: data
+    environment:
+      TRAGGO_DEFAULT_USER_NAME: admin
+      TRAGGO_DEFAULT_USER_PASS: '{SECRET_PASSWORT}'

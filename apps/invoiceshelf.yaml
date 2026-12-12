@@ -1,0 +1,49 @@
+schema: 2
+id: invoiceshelf
+name: InvoiceShelf
+category: productivity
+description:
+  de: Angebote und Rechnungen schreiben.
+  en: InvoiceShelf is a self-hosted open source invoicing system for freelancers and small businesses.
+website: https://invoiceshelf.com
+web:
+  port: 8080
+  public_port: 8152
+services:
+  app:
+    image: invoiceshelf/invoiceshelf:2.4.9
+    depends_on:
+    - invoiceshelf-postgres
+    volumes:
+    - container: /var/www/html/storage
+      appdata: storage
+    environment:
+      PHP_TZ: '{TZ}'
+      TIMEZONE: '{TZ}'
+      APP_NAME: InvoiceShelf
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: http://{HOSTNAME}.local:8152
+      DB_CONNECTION: pgsql
+      DB_HOST: invoiceshelf-postgres
+      DB_PORT: '5432'
+      DB_DATABASE: invoiceshelf
+      DB_USERNAME: invoiceshelf
+      DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: '120'
+      SESSION_ENCRYPT: 'true'
+      SESSION_PATH: /
+      SESSION_DOMAIN: '{HOSTNAME}.local'
+      SANCTUM_STATEFUL_DOMAINS: '{HOSTNAME}.local:8152'
+      STARTUP_DELAY: '10'
+  invoiceshelf-postgres:
+    image: postgres:15.20
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres-data
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_USER: invoiceshelf
+      POSTGRES_DB: invoiceshelf

@@ -1,0 +1,40 @@
+schema: 2
+id: tolgee
+name: Tolgee
+category: development
+description:
+  de: Programme übersetzen, direkt in der Oberfläche.
+  en: Tolgee is a localization management platform for developers and translators.
+website: https://tolgee.io/
+web:
+  port: 8080
+  public_port: 8184
+login:
+  password: '{SECRET_TOLGEE}'
+  user: admin
+services:
+  app:
+    image: tolgee/tolgee:v3.259.0
+    depends_on:
+    - postgresql
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      TOLGEE_AUTHENTICATION_ENABLED: 'true'
+      TOLGEE_AUTHENTICATION_INITIAL_PASSWORD: '{SECRET_TOLGEE}'
+      TOLGEE_AUTHENTICATION_INITIAL_USERNAME: admin
+      TOLGEE_AUTHENTICATION_JWT_SECRET: '{SECRET_JWT}'
+      TOLGEE_POSTGRES_AUTOSTART_ENABLED: 'false'
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/tolgee
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: '{SECRET_POSTGRESQL}'
+  postgresql:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgresql-data
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: '{SECRET_POSTGRESQL}'
+      POSTGRES_DB: tolgee

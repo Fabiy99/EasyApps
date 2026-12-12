@@ -1,0 +1,44 @@
+schema: 2
+id: flagsmith
+name: Flagsmith
+category: development
+description:
+  de: Funktionen in eigenen Programmen ein- und ausschalten.
+  en: Flagsmith is an open-source feature flagging and remote config service.
+website: https://www.flagsmith.com/
+web:
+  port: 8000
+  public_port: 8010
+services:
+  app:
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.299.0
+    depends_on:
+    - postgres
+    environment:
+      DATABASE_URL: postgresql://postgres:{SECRET_DATABASE_PASSWORD}@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: 'true'
+      ENVIRONMENT: production
+      DJANGO_ALLOWED_HOSTS: '*'
+      FLAGSMITH_DOMAIN: '{HOSTNAME}.local:8010'
+      DJANGO_SECRET_KEY: '{SECRET_DJANGO_SECRET_KEY}'
+      TASK_RUN_METHOD: TASK_PROCESSOR
+      PROMETHEUS_ENABLED: 'true'
+  postgres:
+    image: postgres:15.20-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: pgdata
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_DATABASE_PASSWORD}'
+      POSTGRES_DB: flagsmith
+  flagsmith-task-proces:
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.299.0
+    depends_on:
+    - app
+    environment:
+      DATABASE_URL: postgresql://postgres:{SECRET_DATABASE_PASSWORD}@postgres:5432/flagsmith
+      USE_POSTGRES_FOR_ANALYTICS: 'true'
+      DJANGO_ALLOWED_HOSTS: '*'
+      PROMETHEUS_ENABLED: 'true'
+    command:
+    - run-task-processor

@@ -1,0 +1,32 @@
+schema: 2
+id: ryot
+name: Ryot
+category: productivity
+description:
+  de: Filme, Bücher, Spiele und Sport an einem Ort festhalten.
+  en: A self-hosted platform for tracking various media types including movies, TV shows, video games, books, audiobooks, and more.
+website: https://ryot.io/
+web:
+  port: 8000
+  public_port: 8015
+login:
+  password: '{SECRET_ADMIN_ACCESS_TOKEN}'
+services:
+  app:
+    image: ignisda/ryot:v10.6.5
+    depends_on:
+    - ryot-db
+    environment:
+      DATABASE_URL: postgres://postgres:{SECRET_POSTGRES_PASSWORD}@ryot-db:5432/postgres
+      SERVER_ADMIN_ACCESS_TOKEN: '{SECRET_ADMIN_ACCESS_TOKEN}'
+      TZ: '{TZ}'
+  ryot-db:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres-data
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      TZ: '{TZ}'

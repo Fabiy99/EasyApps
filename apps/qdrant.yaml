@@ -1,0 +1,19 @@
+schema: 2
+id: qdrant
+name: Qdrant
+category: tools
+description:
+  de: Vektor-Datenbank für KI-Suche.
+  en: An open-source vector database designed for high-performance similarity search and storage of embeddings.
+website: https://qdrant.tech/
+web:
+  port: 6333
+  public_port: 6333
+services:
+  app:
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+    - container: /qdrant/storage
+      appdata: data
+    environment:
+      QDRANT__SERVICE__API_KEY: '{SECRET_QDRANT_API_KEY}'

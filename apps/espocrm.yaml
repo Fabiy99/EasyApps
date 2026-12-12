@@ -1,0 +1,39 @@
+schema: 2
+id: espocrm
+name: EspoCRM
+category: productivity
+description:
+  de: Kundenverwaltung mit Terminen, E-Mails und Verkauf.
+  en: Customer management with calendar, email and sales.
+website: https://www.espocrm.com
+web:
+  port: 80
+  public_port: 8119
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: espocrm/espocrm:10.1.6
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/html
+      appdata: html
+    environment:
+      ESPOCRM_DATABASE_HOST: db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: '{SECRET_DB}'
+      ESPOCRM_ADMIN_USERNAME: admin
+      ESPOCRM_ADMIN_PASSWORD: '{SECRET_PASSWORT}'
+      ESPOCRM_SITE_URL: http://{HOSTNAME}.local:8119
+  db:
+    image: mariadb:11.8.10
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: '{SECRET_DB}'
+      MARIADB_ROOT_PASSWORD: '{SECRET_DBROOT}'

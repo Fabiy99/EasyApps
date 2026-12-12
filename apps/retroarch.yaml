@@ -1,0 +1,33 @@
+schema: 2
+id: retroarch
+name: RetroArch
+category: other
+description:
+  de: Viele Konsolen-Emulatoren in einer Oberfläche.
+  en: '[RetroArch] is a frontend for emulators, game engines and media players.'
+website: https://retroarch.com/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3054
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/retroarch:1.22.2ppa1.1-1ubuntu24.04.1-ls101
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: games
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

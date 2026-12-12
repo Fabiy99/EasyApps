@@ -1,0 +1,18 @@
+schema: 2
+id: browserless
+name: Browserless
+category: development
+description:
+  de: Chrome ohne Bildschirm, als Dienst für andere Apps und Skripte.
+  en: Browserless allows remote clients to connect and execute headless work, all inside of docker.
+website: https://www.browserless.io/
+web:
+  port: 3000
+  public_port: 3067
+login:
+  password: '{SECRET_BROWSERLESS_TOKEN}'
+services:
+  app:
+    image: ghcr.io/browserless/chromium:v2.66.0
+    environment:
+      TOKEN: '{SECRET_BROWSERLESS_TOKEN}'

@@ -1,0 +1,23 @@
+schema: 2
+id: seq
+name: Seq
+category: monitoring
+description:
+  de: Protokolle von Programmen durchsuchen und auswerten.
+  en: Seq is a self-hosted search, analysis, and alerting server for structured application logs and events.
+website: https://datalust.co/seq
+web:
+  port: 80
+  public_port: 8175
+login:
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: datalust/seq:2026.2
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      ACCEPT_EULA: Y
+      SEQ_API_CANONICALURI: http://{HOSTNAME}.local:8175
+      SEQ_FIRSTRUN_ADMINPASSWORD: '{SECRET_ADMIN_PASSWORD}'

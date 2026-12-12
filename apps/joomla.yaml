@@ -1,0 +1,34 @@
+schema: 2
+id: joomla
+name: Joomla
+category: communication
+description:
+  de: Bekanntes System zum Bauen von Webseiten.
+  en: Joomla!
+website: https://joomla.org
+web:
+  port: 80
+  public_port: 8154
+services:
+  app:
+    image: joomla:6.2.2
+    depends_on:
+    - mariadb
+    volumes:
+    - container: /var/www/html
+      appdata: data
+    environment:
+      JOOMLA_DB_HOST: mariadb
+      JOOMLA_DB_USER: admin
+      JOOMLA_DB_PASSWORD: '{SECRET_JOOMLA}'
+      JOOMLA_DB_NAME: joomla-db
+  mariadb:
+    image: mariadb:11.8.10
+    volumes:
+    - container: /var/lib/mysql
+      appdata: mariadb_data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_ROOT}'
+      MYSQL_DATABASE: joomla-db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: '{SECRET_JOOMLA}'

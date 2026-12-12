@@ -1,0 +1,19 @@
+schema: 2
+id: sftpgo
+name: SFTPGo
+category: cloud
+description:
+  de: Dateizugriff über SFTP, FTP und WebDAV mit Nutzerverwaltung.
+  en: SFTPGo is a full-featured and highly configurable SFTP, HTTP/S, FTP/S, and WebDAV server.
+website: https://sftpgo.com/
+web:
+  port: 8080
+  public_port: 8176
+services:
+  app:
+    image: drakkan/sftpgo:v2.8.0
+    volumes:
+    - container: /srv/sftpgo
+      appdata: data
+    - container: /var/lib/sftpgo
+      appdata: home

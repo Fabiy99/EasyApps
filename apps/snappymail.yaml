@@ -1,0 +1,22 @@
+schema: 2
+id: snappymail
+name: SnappyMail
+category: communication
+description:
+  de: Schnelles, schlankes E-Mail-Programm im Browser.
+  en: Fast, lightweight webmail.
+website: https://snappymail.eu
+notes:
+  de: Einstellungen unter /?admin, Benutzer admin. Das Passwort steht in der Datei _data_/_default_/admin_password.txt im Datenordner.
+  en: Settings at /?admin, user admin. The password is in _data_/_default_/admin_password.txt in the data folder.
+web:
+  port: 8888
+  public_port: 8889
+services:
+  app:
+    image: djmaze/snappymail:v3.3.1
+    volumes:
+    - container: /var/lib/snappymail
+      appdata: data
+    environment:
+      TZ: '{TZ}'

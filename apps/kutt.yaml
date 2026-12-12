@@ -1,0 +1,29 @@
+schema: 2
+id: kutt
+name: Kutt
+category: tools
+description:
+  de: Eigene Kurz-Links erstellen.
+  en: Kutt is a modern URL shortener with support for custom domains.
+website: https://kutt.it
+web:
+  port: 3000
+  public_port: 3077
+services:
+  app:
+    image: kutt/kutt:v3.2.6
+    volumes:
+    - container: /var/lib/kutt
+      appdata: db_data
+    - container: /kutt/custom
+      appdata: custom
+    environment:
+      DB_FILENAME: /var/lib/kutt/data.sqlite
+      JWT_SECRET: '{SECRET_JWT_SECRET}'
+      DEFAULT_DOMAIN: '{HOSTNAME}.local:3077'
+      TRUST_PROXY: 'false'
+      DISALLOW_ANONYMOUS_LINKS: 'true'
+      CUSTOM_DOMAIN_USE_HTTPS: 'true'
+      MAIL_ENABLED: 'false'
+      MAIL_PORT: '22'
+      MAIL_SECURE: 'true'

@@ -1,0 +1,21 @@
+schema: 2
+id: meilisearch
+name: Meilisearch
+category: development
+description:
+  de: Schnelle Suchmaschine für eigene Apps und Webseiten.
+  en: MeiliSearch is a powerful, fast, easy to use and deploy search engine.
+website: https://www.meilisearch.com
+web:
+  port: 7700
+  public_port: 7700
+services:
+  app:
+    image: getmeili/meilisearch:v1.60.1
+    volumes:
+    - container: /meili_data
+      appdata: data
+    environment:
+      MEILI_NO_ANALYTICS: 'true'
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: '{SECRET_MEILISEARCH}'

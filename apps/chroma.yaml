@@ -1,0 +1,19 @@
+schema: 2
+id: chroma
+name: Chroma
+category: tools
+description:
+  de: Vektor-Datenbank für KI-Anwendungen.
+  en: Chroma is an open-source embedding database for AI applications, with persistent vector storage and a simple HTTP API.
+website: https://www.trychroma.com/
+web:
+  port: 8000
+  public_port: 8008
+services:
+  app:
+    image: chromadb/chroma:1.5.9
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      ANONYMIZED_TELEMETRY: 'FALSE'

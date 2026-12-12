@@ -1,0 +1,31 @@
+schema: 2
+id: goatcounter
+name: GoatCounter
+category: monitoring
+description:
+  de: Einfache Besucherzahlen für Webseiten.
+  en: GoatCounter is an open source web analytics platform available as a free donation-supported hosted service or self-hosted app.
+website: https://www.goatcounter.com/
+web:
+  port: 8080
+  public_port: 8148
+services:
+  app:
+    image: arp242/goatcounter:2.7.0
+    depends_on:
+    - postgres
+    environment:
+      GOATCOUNTER_DB: postgresql+postgresql://goatcounter:{SECRET_DB_PASSWORD}@postgres:5432/goatcounter?sslmode=disable
+      GOATCOUNTER_LISTEN: 0.0.0.0:8080
+    command:
+    - serve
+    - -automigrate
+  postgres:
+    image: postgres:18.7-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: postgres_data
+    environment:
+      POSTGRES_USER: goatcounter
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_DB: goatcounter

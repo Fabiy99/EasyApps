@@ -1,0 +1,22 @@
+schema: 2
+id: openhabittracker
+name: OpenHabitTracker
+category: productivity
+description:
+  de: Notizen, Aufgaben und Gewohnheiten in einem.
+  en: Take notes, plan tasks and track habits - free, ad-free, open source, with all data on your own server.
+website: https://openhabittracker.net
+web:
+  port: 8080
+  public_port: 8168
+services:
+  app:
+    image: jinjinov/openhabittracker:1.2.7
+    volumes:
+    - container: /app/.OpenHabitTracker
+      appdata: data
+    environment:
+      AppSettings__UserName: admin
+      AppSettings__Email: admin@example.com
+      AppSettings__Password: '{SECRET_ADMIN_PASSWORD}'
+      AppSettings__JwtSecret: '{SECRET_JWT_SECRET}'

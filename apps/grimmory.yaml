@@ -1,0 +1,41 @@
+schema: 2
+id: grimmory
+name: Grimmory
+category: books
+description:
+  de: E-Book-Bibliothek verwalten und im Browser lesen, Nachfolger von BookLore.
+  en: Grimmory is a self-hosted application for managing your entire book collection in one place.
+website: https://github.com/grimmory-tools/grimmory
+web:
+  port: 80
+  public_port: 8149
+services:
+  app:
+    image: grimmory/grimmory:v3.6.0
+    depends_on:
+    - mariadb
+    volumes:
+    - container: /app/data
+      appdata: data
+    - container: /books
+      share: books
+    - container: /bookdrop
+      appdata: bookdrop
+    environment:
+      USER_ID: '0'
+      GROUP_ID: '0'
+      TZ: '{TZ}'
+      DATABASE_URL: jdbc:mariadb://mariadb:3306/grimmory-db
+      DATABASE_USERNAME: admin
+      DATABASE_PASSWORD: '{SECRET_MARIADB}'
+      BOOKLORE_PORT: '80'
+  mariadb:
+    image: mariadb:12.3.4
+    volumes:
+    - container: /var/lib/mysql
+      appdata: mariadb-data
+    environment:
+      MARIADB_USER: admin
+      MARIADB_PASSWORD: '{SECRET_MARIADB}'
+      MARIADB_ROOT_PASSWORD: '{SECRET_MARIADBROOT}'
+      MARIADB_DATABASE: grimmory-db

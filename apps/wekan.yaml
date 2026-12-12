@@ -1,0 +1,29 @@
+schema: 2
+id: wekan
+name: WeKan
+category: productivity
+description:
+  de: Aufgabentafeln wie bei Trello.
+  en: Kanban boards like Trello.
+website: https://wekan.fi
+web:
+  port: 8080
+  public_port: 8110
+services:
+  app:
+    image: ghcr.io/wekan/wekan:v13.54
+    depends_on:
+    - db
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      WRITABLE_PATH: /data
+      MONGO_URL: mongodb://db:27017/wekan
+      ROOT_URL: http://{HOSTNAME}.local:8110
+      WITH_API: 'true'
+  db:
+    image: mongo:7.0.50
+    volumes:
+    - container: /data/db
+      appdata: db

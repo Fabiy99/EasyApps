@@ -1,0 +1,14 @@
+schema: 2
+id: kroki
+name: Kroki
+category: development
+description:
+  de: Erzeugt Diagramme aus vielen Textformaten, als Dienst für andere Apps.
+  en: Creates diagrams from many text formats.
+website: https://kroki.io
+web:
+  port: 8000
+  public_port: 8005
+services:
+  app:
+    image: yuzutech/kroki:0.38.0

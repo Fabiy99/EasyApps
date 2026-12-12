@@ -1,0 +1,35 @@
+schema: 2
+id: reactive-resume
+name: Reactive Resume
+category: productivity
+description:
+  de: Lebensläufe gestalten und als PDF speichern.
+  en: A one-of-a-kind resume builder that keeps your privacy in mind.
+website: https://docs.rxresu.me/self-hosting/docker
+web:
+  port: 3000
+  public_port: 3081
+services:
+  app:
+    image: amruthpillai/reactive-resume:v6.1.2
+    depends_on:
+    - postgres
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      APP_URL: http://{HOSTNAME}.local:3081
+      DATABASE_URL: postgresql://admin:{SECRET_POSTGRES}@postgres:5432/reactive_resume
+      AUTH_SECRET: '{SECRET_AUTHSECRET_K}{SECRET_AUTHSECRET_K_2}'
+      ENCRYPTION_SECRET: '{SECRET_ENCRYPTIONSECRET_K}{SECRET_ENCRYPTIONSECRET_K_2}'
+      FLAG_DISABLE_SIGNUPS: 'false'
+      FLAG_DISABLE_EMAIL_AUTH: 'false'
+  postgres:
+    image: postgres:18.7-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: postgres-data
+    environment:
+      POSTGRES_DB: reactive_resume
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES}'

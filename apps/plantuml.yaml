@@ -1,0 +1,14 @@
+schema: 2
+id: plantuml
+name: PlantUML
+category: development
+description:
+  de: Diagramme aus Text erzeugen.
+  en: Create diagrams from text.
+website: https://plantuml.com
+web:
+  port: 8080
+  public_port: 8117
+services:
+  app:
+    image: plantuml/plantuml-server:jetty-v1.2026.10

@@ -1,0 +1,33 @@
+schema: 2
+id: mame
+name: MAME
+category: other
+description:
+  de: Emulator für alte Spielautomaten.
+  en: '[MAME] is a free and open-source emulator designed to emulate the hardware of arcade games, video game consoles, old computers and other systems in software on modern personal computers.'
+website: https://www.mamedev.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“.
+  en: The browser warns about the certificate on first start, this is expected.
+web:
+  port: 3000
+  public_port: 3043
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/mame:0.289dfsg1-0-ls86
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /mame
+      share: games
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

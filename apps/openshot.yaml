@@ -1,0 +1,33 @@
+schema: 2
+id: openshot
+name: OpenShot
+category: tools
+description:
+  de: Einfacher Videoschnitt.
+  en: '[OpenShot] Video Editor is an award-winning free and open-source video editor for Linux, Mac, and Windows, and is dedicated to delivering high quality video editing and animation solutions to the ...'
+website: https://openshot.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3047
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/openshot:4.3.0dfsg2191220261211192434154f36bubuntu26.04.1-ls102
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: documents
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

@@ -1,0 +1,34 @@
+schema: 2
+id: odoo
+name: Odoo
+category: productivity
+description:
+  de: 'Viele Geschäfts-Apps in einem: Kunden, Rechnungen, Lager, Webseite.'
+  en: Odoo is a suite of open-source business apps that cover all your company needs.
+website: https://www.odoo.com/
+web:
+  port: 8069
+  public_port: 8069
+services:
+  app:
+    image: odoo:20.0
+    volumes:
+    - container: /var/lib/odoo
+      appdata: web-data
+    - container: /mnt/extra-addons
+      appdata: extra-addons
+    environment:
+      HOST: postgresql
+      USER: admin
+      PASSWORD: '{SECRET_POSTGRES}'
+    command:
+    - --proxy-mode
+  postgresql:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgresql-data
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES}'
+      POSTGRES_DB: postgres

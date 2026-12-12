@@ -1,0 +1,45 @@
+schema: 2
+id: akaunting
+name: Akaunting
+category: productivity
+description:
+  de: Buchhaltung für Selbstständige und kleine Firmen.
+  en: Akaunting is a self-hosted, open-source accounting app for small businesses.
+website: https://akaunting.com
+web:
+  port: 80
+  public_port: 8129
+login:
+  user: admin@example.com
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: akaunting/akaunting:3.3.2
+    depends_on:
+    - akaunting-db
+    volumes:
+    - container: /var/www/html
+      appdata: data
+    environment:
+      APP_URL: http://{HOSTNAME}.local:8129
+      LOCALE: en-US
+      DB_HOST: akaunting-db
+      DB_PORT: '3306'
+      DB_NAME: akaunting
+      DB_USERNAME: admin
+      DB_PASSWORD: '{SECRET_MYSQL_PASSWORD}'
+      DB_PREFIX: '{SECRET_DB_PREFIX}_'
+      COMPANY_NAME: My Company
+      COMPANY_EMAIL: admin@example.com
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+  akaunting-db:
+    image: mariadb:10.11.20
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MYSQL_DATABASE: akaunting
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: '{SECRET_MYSQL_PASSWORD}'
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'

@@ -1,0 +1,26 @@
+schema: 2
+id: checkmk
+name: Checkmk
+category: monitoring
+description:
+  de: Umfangreiche Überwachung für Server, Netzwerk und Dienste.
+  en: Full monitoring for servers, networks and services.
+website: https://checkmk.com
+notes:
+  de: Die Oberfläche liegt unter /cmk/.
+  en: The web interface is at /cmk/.
+web:
+  port: 5000
+  public_port: 5003
+login:
+  user: cmkadmin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: checkmk/check-mk-raw:2.4.0p43
+    volumes:
+    - container: /omd/sites
+      appdata: sites
+    environment:
+      CMK_PASSWORD: '{SECRET_PASSWORT}'
+      TZ: '{TZ}'

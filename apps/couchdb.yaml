@@ -1,0 +1,20 @@
+schema: 2
+id: couchdb
+name: CouchDB
+category: development
+description:
+  de: Dokument-Datenbank, auch zum Abgleich von Obsidian geeignet.
+  en: CouchDB is a document-oriented NoSQL database that excels at replication and horizontal scaling.
+website: https://couchdb.apache.org/
+web:
+  port: 5984
+  public_port: 5984
+services:
+  app:
+    image: couchdb:3.5.3
+    volumes:
+    - container: /opt/couchdb/data
+      appdata: data
+    environment:
+      COUCHDB_USER: '{SECRET_USERNAME}'
+      COUCHDB_PASSWORD: '{SECRET_PASSWORD}'

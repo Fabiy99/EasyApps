@@ -1,0 +1,48 @@
+schema: 2
+id: castopod
+name: Castopod
+category: media
+description:
+  de: Eigene Podcasts veröffentlichen.
+  en: 'Castopod is a free, open-source podcast hosting platform made for podcasters who want to engage and interact with their audience: publish episodes, follow download analytics, and federate with the ...'
+website: https://castopod.org
+web:
+  port: 8080
+  public_port: 8132
+services:
+  app:
+    image: castopod/castopod:1.15.7
+    depends_on:
+    - mariadb
+    - redis
+    volumes:
+    - container: /app/public/media
+      appdata: media
+    environment:
+      MYSQL_DATABASE: castopod
+      MYSQL_USER: castopod
+      MYSQL_PASSWORD: '{SECRET_DB_PASSWORD}'
+      CP_BASEURL: http://{HOSTNAME}.local:8132
+      CP_ANALYTICS_SALT: '{SECRET_ANALYTICS_SALT}{SECRET_ANALYTICS_SALT_2}'
+      CP_CACHE_HANDLER: redis
+      CP_REDIS_HOST: redis
+      CP_REDIS_PASSWORD: '{SECRET_REDIS_PASSWORD}'
+  mariadb:
+    image: mariadb:12.3.4
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_DB_ROOT_PASSWORD}'
+      MYSQL_DATABASE: castopod
+      MYSQL_USER: castopod
+      MYSQL_PASSWORD: '{SECRET_DB_PASSWORD}'
+  redis:
+    image: redis:8.12.2-alpine
+    volumes:
+    - container: /data
+      appdata: cache
+    command:
+    - redis-server
+    - --requirepass
+    - '{SECRET_REDIS_PASSWORD}'

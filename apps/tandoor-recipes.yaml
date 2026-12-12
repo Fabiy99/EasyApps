@@ -1,0 +1,41 @@
+schema: 2
+id: tandoor-recipes
+name: Tandoor
+category: home
+description:
+  de: Rezepte sammeln, Essen planen und Einkaufslisten erstellen.
+  en: Tandoor Recipes is a self-hosted recipe manager, meal planner, and shopping list application.
+website: https://tandoor.dev/
+web:
+  port: 8080
+  public_port: 8179
+services:
+  app:
+    image: vabene1111/recipes:2.7.9
+    depends_on:
+    - tandoor-db
+    volumes:
+    - container: /opt/recipes/staticfiles
+      appdata: tandoor_staticfiles
+    - container: /opt/recipes/mediafiles
+      appdata: tandoor_mediafiles
+    environment:
+      SECRET_KEY: '{SECRET_SECRET_KEY}{SECRET_SECRET_KEY_2}'
+      TANDOOR_PORT: '8080'
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: tandoor-db
+      POSTGRES_PORT: '5432'
+      POSTGRES_USER: tandoor
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: tandoor
+      ALLOWED_HOSTS: '*'
+      CSRF_TRUSTED_ORIGINS: http://{HOSTNAME}.local:8179
+  tandoor-db:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: tandoor_db_data
+    environment:
+      POSTGRES_USER: tandoor
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: tandoor

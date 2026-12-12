@@ -1,0 +1,14 @@
+schema: 2
+id: cinny
+name: Cinny
+category: communication
+description:
+  de: Schlichte, schöne Oberfläche für den Matrix-Chat.
+  en: Simple and elegant Matrix client.
+website: https://cinny.in
+web:
+  port: 80
+  public_port: 8109
+services:
+  app:
+    image: ajbura/cinny:v5.0.2

@@ -1,0 +1,42 @@
+schema: 2
+id: dolibarr
+name: Dolibarr
+category: productivity
+description:
+  de: Kunden, Angebote, Rechnungen und Lager für kleine Firmen und Vereine.
+  en: Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks, agenda, human resources, ecm, manufacturing).
+website: https://www.dolibarr.org/
+web:
+  port: 80
+  public_port: 8142
+login:
+  user: admin
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: dolibarr/dolibarr:21.0.4
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/documents
+      appdata: documents
+    - container: /var/www/html
+      appdata: html
+    environment:
+      DOLI_DB_HOST: db
+      DOLI_DB_NAME: dolibarr
+      DOLI_DB_USER: dolibarr
+      DOLI_DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      DOLI_URL_ROOT: http://{HOSTNAME}.local:8142
+      DOLI_ADMIN_LOGIN: admin
+      DOLI_ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+  db:
+    image: mariadb:10.11.20
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db_data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_DB_ROOT_PASSWORD}'
+      MYSQL_DATABASE: dolibarr
+      MYSQL_USER: dolibarr
+      MYSQL_PASSWORD: '{SECRET_DB_PASSWORD}'

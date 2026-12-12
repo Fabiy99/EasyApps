@@ -1,0 +1,24 @@
+schema: 2
+id: mongodb
+name: MongoDB
+category: development
+description:
+  de: Dokument-Datenbank für eigene Programme. Erreichbar im Heimnetz über Port 27017.
+  en: Document database, on port 27017.
+website: https://www.mongodb.com
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: mongo:7.0.50
+    lan_ports:
+    - container: 27017
+      host: 27017
+      protocol: tcp
+    volumes:
+    - container: /data/db
+      appdata: data
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: '{SECRET_PASSWORT}'

@@ -1,0 +1,41 @@
+schema: 2
+id: redmine
+name: Redmine
+category: productivity
+description:
+  de: Bewährte Projektverwaltung mit Tickets und Zeiten.
+  en: Redmine is a flexible project management web application.
+website: https://www.redmine.org/
+web:
+  port: 3000
+  public_port: 3082
+services:
+  app:
+    image: redmine:7.0.4-alpine
+    depends_on:
+    - postgresql
+    volumes:
+    - container: /usr/src/redmine/config
+      appdata: config
+    - container: /usr/src/redmine/files
+      appdata: files
+    - container: /usr/src/redmine/themes
+      appdata: themes
+    - container: /usr/src/redmine/plugins
+      appdata: plugins
+    environment:
+      SECRET_KEY_BASE: '{SECRET_REDMINE_K}{SECRET_REDMINE_K_2}'
+      REDMINE_DB_POSTGRES: postgresql
+      REDMINE_DB_PORT: '5432'
+      REDMINE_DB_USERNAME: admin
+      REDMINE_DB_PASSWORD: '{SECRET_POSTGRES_K}{SECRET_POSTGRES_K_2}'
+      REDMINE_DB_DATABASE: redmine-db
+  postgresql:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgresql-data
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_K}{SECRET_POSTGRES_K_2}'
+      POSTGRES_DB: redmine-db

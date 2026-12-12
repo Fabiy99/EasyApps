@@ -1,0 +1,18 @@
+schema: 2
+id: docling
+name: Docling
+category: productivity
+description:
+  de: Dokumente in Text und Markdown umwandeln, für KI und Suche.
+  en: Convert documents (PDF, DOCX, PPTX, images, HTML) to Markdown, JSON, and more using AI-powered document processing.
+website: https://github.com/DS4SD/docling-serve
+web:
+  port: 5001
+  public_port: 5005
+services:
+  app:
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.42.0
+    environment:
+      DOCLING_SERVE_ENABLE_UI: 'true'
+      DOCLING_SERVE_LOG_LEVEL: WARNING
+      DOCLING_NUM_THREADS: '4'

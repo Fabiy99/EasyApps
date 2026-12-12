@@ -1,0 +1,33 @@
+schema: 2
+id: keepassxc
+name: KeePassXC
+category: tools
+description:
+  de: Passwort-Datei von KeePass im Browser öffnen.
+  en: '[KeePassXC] is a free and open-source password manager.'
+website: https://keepassxc.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3038
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/keepassxc:2.8.0-r1-ls142
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: documents
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

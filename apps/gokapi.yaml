@@ -1,0 +1,24 @@
+schema: 2
+id: gokapi
+name: Gokapi
+category: cloud
+description:
+  de: Dateien per Link teilen, der nach einiger Zeit abläuft.
+  en: Share files with links that expire.
+website: https://github.com/Forceu/Gokapi
+notes:
+  de: Öffne beim ersten Mal die Adresse mit /setup am Ende.
+  en: On first start open the address with /setup at the end.
+web:
+  port: 53842
+  public_port: 53842
+services:
+  app:
+    image: f0rc3/gokapi:v2.2.4
+    volumes:
+    - container: /app/data
+      appdata: data
+    - container: /app/config
+      appdata: config
+    environment:
+      TZ: '{TZ}'

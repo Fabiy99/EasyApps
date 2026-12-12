@@ -1,0 +1,40 @@
+schema: 2
+id: infisical
+name: Infisical
+category: security
+description:
+  de: Passwörter und Schlüssel für Programme sicher verwalten.
+  en: All-in-one platform to securely manage application configuration and secrets across your team and infrastructure.
+website: https://infisical.com/
+web:
+  port: 8080
+  public_port: 8151
+services:
+  app:
+    image: infisical/infisical:v0.167.26
+    depends_on:
+    - db
+    - redis
+    environment:
+      NODE_ENV: production
+      ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}'
+      AUTH_SECRET: '{SECRET_AUTH_SECRET}'
+      SITE_URL: http://{HOSTNAME}.local:8151
+      DB_CONNECTION_URI: postgres://infisical:{SECRET_POSTGRES_PASSWORD}@db:5432/infisical
+      REDIS_URL: redis://redis:6379
+      SMTP_PORT: '587'
+      SMTP_FROM_NAME: Infisical
+  redis:
+    image: redis:7.4.12
+    volumes:
+    - container: /data
+      appdata: redis_infisical_data
+  db:
+    image: postgres:14.25-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: pg_infisical_data
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_USER: infisical
+      POSTGRES_DB: infisical

@@ -1,0 +1,19 @@
+schema: 2
+id: go2rtc
+name: go2rtc
+category: media
+description:
+  de: Kamerabilder in viele Formate umwandeln und weitergeben.
+  en: Ultimate camera streaming application with support for dozens formats and protocols.
+website: https://go2rtc.org/
+web:
+  port: 1984
+  public_port: 1984
+services:
+  app:
+    image: alexxit/go2rtc:1.10.0
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      TZ: '{TZ}'

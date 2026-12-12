@@ -1,0 +1,32 @@
+schema: 2
+id: trek
+name: TREK
+category: productivity
+description:
+  de: Reisen planen, mit Karte, Budget und Packliste.
+  en: A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing lists, interactive maps, real-time collaboration, and OIDC single sign-on.
+website: https://github.com/mauriceboe/TREK
+web:
+  port: 3000
+  public_port: 3084
+login:
+  user: admin@example.com
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: mauriceboe/trek:3.4.1
+    volumes:
+    - container: /app/data
+      appdata: data
+    - container: /app/uploads
+      appdata: uploads
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      ENCRYPTION_KEY: '{SECRET_ENCRYPTION_KEY}{SECRET_ENCRYPTION_KEY_2}'
+      TZ: '{TZ}'
+      LOG_LEVEL: info
+      APP_URL: http://{HOSTNAME}.local:3084
+      ALLOWED_ORIGINS: http://{HOSTNAME}.local:3084
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: '{SECRET_ADMIN_PASSWORD}'

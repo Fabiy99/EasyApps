@@ -1,0 +1,22 @@
+schema: 2
+id: once-campfire
+name: Campfire
+category: communication
+description:
+  de: Einfacher Gruppenchat von den Machern von Basecamp.
+  en: Super simple group chat, without a subscription.
+website: https://github.com/basecamp/once-campfire
+web:
+  port: 80
+  public_port: 8167
+services:
+  app:
+    image: ghcr.io/basecamp/once-campfire:v1.8.0
+    volumes:
+    - container: /rails/storage
+      appdata: campfire-storage
+    environment:
+      SECRET_KEY_BASE: '{SECRET_CAMPFIRE_K}{SECRET_CAMPFIRE_K_2}'
+      DISABLE_SSL: 'true'
+      SSL_DOMAIN: 'false'
+      SKIP_TELEMETRY: 'true'

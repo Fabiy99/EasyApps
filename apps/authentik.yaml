@@ -1,0 +1,61 @@
+schema: 2
+id: authentik
+name: authentik
+category: security
+description:
+  de: Eine Anmeldung für alle eigenen Dienste (Single Sign-on).
+  en: Authentik is an identity provider for single sign-on (SSO) authorization and authentication, with support for SAML, OAuth2, OIDC, and more.
+website: https://goauthentik.io/
+web:
+  port: 9000
+  public_port: 9001
+services:
+  app:
+    image: ghcr.io/goauthentik/server:2026.11.0
+    depends_on:
+    - postgresql
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /templates
+      appdata: custom-templates
+    environment:
+      AUTHENTIK_SECRET_KEY: '{SECRET_AUTHENTIK_SECRET_KEY}{SECRET_AUTHENTIK_SECRET_KEY_2}'
+      AUTHENTIK_WEB__BASE_URL: http://{HOSTNAME}.local:9001
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: '{SECRET_PG_PASS}'
+    command:
+    - server
+  postgresql:
+    image: library/postgres:18.7-alpine
+    volumes:
+    - container: /var/lib/postgresql
+      appdata: database
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_PG_PASS}'
+      POSTGRES_USER: authentik
+      POSTGRES_DB: authentik
+  worker:
+    image: ghcr.io/goauthentik/server:2026.11.0
+    depends_on:
+    - postgresql
+    - app
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /certs
+      appdata: certs
+    - container: /templates
+      appdata: custom-templates
+    environment:
+      AUTHENTIK_SECRET_KEY: '{SECRET_AUTHENTIK_SECRET_KEY}{SECRET_AUTHENTIK_SECRET_KEY_2}'
+      AUTHENTIK_WEB__BASE_URL: http://{HOSTNAME}.local:9001
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: '{SECRET_PG_PASS}'
+    command:
+    - worker
+    user: 0:0

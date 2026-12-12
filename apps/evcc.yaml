@@ -1,0 +1,23 @@
+schema: 2
+id: evcc
+name: evcc
+category: home
+description:
+  de: E-Auto mit Solarstrom laden.
+  en: Charge your electric car with solar power.
+website: https://evcc.io
+web:
+  port: 7070
+  public_port: 7070
+services:
+  app:
+    image: evcc/evcc:0.321.0
+    lan_ports:
+    - container: 8887
+      host: 8887
+      protocol: tcp
+    volumes:
+    - container: /root/.evcc
+      appdata: data
+    environment:
+      TZ: '{TZ}'

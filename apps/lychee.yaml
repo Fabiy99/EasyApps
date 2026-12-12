@@ -1,0 +1,26 @@
+schema: 2
+id: lychee
+name: Lychee
+category: photos
+description:
+  de: Schöne Fotogalerie zum Zeigen und Teilen.
+  en: lychee is a free photo-management tool, which runs on your server or web-space.
+website: https://lycheeorg.github.io/
+web:
+  port: 80
+  public_port: 8127
+services:
+  app:
+    image: lscr.io/linuxserver/lychee:v7.13.1-ls92
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /pictures
+      appdata: pictures
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      DB_CONNECTION: sqlite
+      APP_NAME: Lychee
+      APP_URL: http://{HOSTNAME}.local:8127

@@ -1,0 +1,33 @@
+schema: 2
+id: brave
+name: Brave
+category: tools
+description:
+  de: Browser Brave mit Werbeblocker, läuft auf dem Server.
+  en: '[The Brave browser] is a fast, private and secure web browser for PC, Mac and mobile.'
+website: https://brave.com/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3023
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/brave:origin-1.103.31-ls92
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: documents
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

@@ -1,0 +1,24 @@
+schema: 2
+id: gitea-mirror
+name: Gitea Mirror
+category: development
+description:
+  de: Kopiert GitHub-Projekte automatisch auf dein Gitea oder Forgejo.
+  en: Gitea Mirror is a modern web app for automatically mirroring repositories from GitHub to your self-hosted Gitea instance.
+website: https://github.com/arunavo4/gitea-mirror
+web:
+  port: 4321
+  public_port: 4321
+services:
+  app:
+    image: ghcr.io/raylabshq/gitea-mirror:v3.78.3
+    volumes:
+    - container: /app/data
+      appdata: gitea_mirror_data
+    environment:
+      BETTER_AUTH_SECRET: '{SECRET_BETTER_AUTH_SECRET}{SECRET_BETTER_AUTH_SECRET_2}'
+      BETTER_AUTH_URL: http://{HOSTNAME}.local:4321
+      NODE_ENV: production
+      DATABASE_URL: file:data/gitea-mirror.db
+      HOST: 0.0.0.0
+      PORT: '4321'

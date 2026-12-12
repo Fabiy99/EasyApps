@@ -1,0 +1,17 @@
+schema: 2
+id: cloudbeaver
+name: CloudBeaver
+category: development
+description:
+  de: Viele Datenbank-Arten im Browser verwalten.
+  en: CloudBeaver Community is a free, open-source web database manager from the DBeaver team.
+website: https://cloudbeaver.io
+web:
+  port: 8978
+  public_port: 8978
+services:
+  app:
+    image: dbeaver/cloudbeaver:26.3.0
+    volumes:
+    - container: /opt/cloudbeaver/workspace
+      appdata: data

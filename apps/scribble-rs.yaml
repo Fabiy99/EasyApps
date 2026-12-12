@@ -1,0 +1,14 @@
+schema: 2
+id: scribble-rs
+name: Scribble.rs
+category: other
+description:
+  de: 'Montagsmaler im Browser: zeichnen und raten mit Freunden.'
+  en: Drawing and guessing game for friends.
+website: https://github.com/scribble-rs/scribble.rs
+web:
+  port: 8080
+  public_port: 8120
+services:
+  app:
+    image: biosmarcel/scribble.rs:v0.9.15

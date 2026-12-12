@@ -1,0 +1,25 @@
+schema: 2
+id: clickhouse
+name: ClickHouse
+category: development
+description:
+  de: Sehr schnelle Datenbank für Auswertungen großer Datenmengen.
+  en: ClickHouse is a fast, open-source columnar database built for real-time analytics.
+website: https://clickhouse.com/
+web:
+  port: 8123
+  public_port: 8136
+login:
+  user: default
+  password: '{SECRET_CLICKHOUSE_PASSWORD}'
+services:
+  app:
+    image: clickhouse/clickhouse-server:26.11.18.10
+    volumes:
+    - container: /var/lib/clickhouse
+      appdata: data
+    - container: /var/log/clickhouse-server
+      appdata: logs
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: '{SECRET_CLICKHOUSE_PASSWORD}'

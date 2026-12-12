@@ -1,0 +1,17 @@
+schema: 2
+id: rss-bridge
+name: RSS-Bridge
+category: books
+description:
+  de: Erzeugt RSS-Feeds für Webseiten, die keine anbieten.
+  en: RSS-Bridge is a PHP project capable of generating Atom feeds for websites that don't have one.
+website: https://rss-bridge.github.io/rss-bridge/
+web:
+  port: 80
+  public_port: 8173
+services:
+  app:
+    image: rssbridge/rss-bridge:2026-09-30
+    volumes:
+    - container: /config
+      appdata: rssbridge-config

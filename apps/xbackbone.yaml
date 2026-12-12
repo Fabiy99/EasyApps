@@ -1,0 +1,21 @@
+schema: 2
+id: xbackbone
+name: XBackBone
+category: cloud
+description:
+  de: Bilder und Dateien hochladen und per Link teilen, passt zu ShareX.
+  en: xbackbone is a simple, self-hosted, lightweight PHP file manager that support the instant sharing tool ShareX and *NIX systems.
+website: https://github.com/SergiX44/XBackBone
+web:
+  port: 80
+  public_port: 8126
+services:
+  app:
+    image: lscr.io/linuxserver/xbackbone:3.8.2-ls253
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

@@ -1,0 +1,24 @@
+schema: 2
+id: gotenberg
+name: Gotenberg
+category: development
+description:
+  de: Wandelt Webseiten und Office-Dateien in PDF um, als Dienst für andere Apps.
+  en: Gotenberg is a Docker-powered stateless API for PDF files.
+website: https://gotenberg.dev
+web:
+  port: 3000
+  public_port: 3074
+login:
+  user: gotenberg
+  password: '{SECRET_ADMIN}'
+services:
+  app:
+    image: gotenberg/gotenberg:9.13.0
+    environment:
+      GOTENBERG_API_BASIC_AUTH_USERNAME: gotenberg
+      GOTENBERG_API_BASIC_AUTH_PASSWORD: '{SECRET_ADMIN}'
+    command:
+    - gotenberg
+    - --api-enable-basic-auth
+    - --api-disable-health-check-logging

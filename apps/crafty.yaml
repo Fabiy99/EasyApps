@@ -1,0 +1,46 @@
+schema: 2
+id: crafty
+name: Crafty Controller
+category: other
+description:
+  de: Mehrere Minecraft-Server im Browser verwalten.
+  en: Manage several Minecraft servers in the browser.
+website: https://craftycontrol.com
+notes:
+  de: Für deine Minecraft-Server sind die Ports 25501 bis 25505 frei. Die ersten Zugangsdaten stehen im Datenordner unter config/default-creds.txt.
+  en: Use ports 25501 to 25505 for your servers. The first login is in config/default-creds.txt in the data folder.
+web:
+  port: 8443
+  public_port: 8444
+services:
+  app:
+    image: registry.gitlab.com/crafty-controller/crafty-4:4.11.1
+    lan_ports:
+    - container: 25501
+      host: 25501
+      protocol: tcp
+    - container: 25502
+      host: 25502
+      protocol: tcp
+    - container: 25503
+      host: 25503
+      protocol: tcp
+    - container: 25504
+      host: 25504
+      protocol: tcp
+    - container: 25505
+      host: 25505
+      protocol: tcp
+    volumes:
+    - container: /crafty/backups
+      appdata: backups
+    - container: /crafty/logs
+      appdata: logs
+    - container: /crafty/servers
+      appdata: servers
+    - container: /crafty/app/config
+      appdata: config
+    - container: /crafty/import
+      appdata: import
+    environment:
+      TZ: '{TZ}'

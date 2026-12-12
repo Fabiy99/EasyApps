@@ -1,0 +1,29 @@
+schema: 2
+id: technitium
+name: Technitium DNS
+category: network
+description:
+  de: Eigener DNS-Server mit Werbeblocker und vielen Einstellungen. Nicht zusammen mit AdGuard Home oder Pi-hole installieren.
+  en: DNS server with ad blocking and many options.
+website: https://technitium.com/dns/
+web:
+  port: 5380
+  public_port: 5380
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: technitium/dns-server:15.6.2
+    lan_ports:
+    - container: 53
+      host: 53
+      protocol: tcp
+    - container: 53
+      host: 53
+      protocol: udp
+    volumes:
+    - container: /etc/dns
+      appdata: config
+    environment:
+      DNS_SERVER_ADMIN_PASSWORD: '{SECRET_PASSWORT}'

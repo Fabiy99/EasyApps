@@ -1,0 +1,20 @@
+schema: 2
+id: nexus
+name: Nexus Repository
+category: development
+description:
+  de: Eigener Speicher für Pakete und Docker-Images. Braucht etwa 3 GB Arbeitsspeicher.
+  en: Repository for packages and Docker images.
+website: https://www.sonatype.com/products/sonatype-nexus-repository
+notes:
+  de: Benutzer admin, das erste Passwort steht in der Datei admin.password im Datenordner.
+  en: User admin, the first password is in admin.password in the data folder.
+web:
+  port: 8081
+  public_port: 8116
+services:
+  app:
+    image: sonatype/nexus3:3.99.2
+    volumes:
+    - container: /nexus-data
+      appdata: data

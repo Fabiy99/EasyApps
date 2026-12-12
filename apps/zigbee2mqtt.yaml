@@ -1,0 +1,19 @@
+schema: 2
+id: zigbee2mqtt
+name: Zigbee2MQTT
+category: home
+description:
+  de: Zigbee-Geräte ohne Hersteller-Zentrale nutzen. Nur für Zigbee-Adapter mit Netzwerkanschluss, USB-Sticks gehen hier nicht.
+  en: Use Zigbee devices without the vendor's hub. Only for network adapters, no USB sticks.
+website: https://www.zigbee2mqtt.io
+web:
+  port: 8080
+  public_port: 8099
+services:
+  app:
+    image: koenkk/zigbee2mqtt:2.14.4
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      TZ: '{TZ}'

@@ -1,0 +1,25 @@
+schema: 2
+id: guacamole
+name: Apache Guacamole
+category: network
+description:
+  de: Andere PCs per RDP, VNC und SSH im Browser fernsteuern.
+  en: Control other computers in the browser via RDP, VNC and SSH.
+website: https://guacamole.apache.org
+notes:
+  de: Ändere das Passwort nach der ersten Anmeldung.
+  en: Change the password after the first login.
+web:
+  port: 8080
+  public_port: 8089
+login:
+  user: guacadmin
+  password: guacadmin
+services:
+  app:
+    image: flcontainers/guacamole:1.6.0
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      TZ: '{TZ}'

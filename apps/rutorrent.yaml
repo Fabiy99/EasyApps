@@ -1,0 +1,29 @@
+schema: 2
+id: rutorrent
+name: ruTorrent
+category: downloads
+description:
+  de: Torrent-Programm rTorrent mit Oberfläche.
+  en: The rTorrent client with a web interface.
+website: https://github.com/crazy-max/docker-rtorrent-rutorrent
+web:
+  port: 8080
+  public_port: 8106
+services:
+  app:
+    image: crazymax/rtorrent-rutorrent:5.3.25-0.16.28
+    lan_ports:
+    - container: 50000
+      host: 50000
+      protocol: tcp
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /passwd
+      appdata: passwd
+    - container: /downloads
+      share: downloads
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

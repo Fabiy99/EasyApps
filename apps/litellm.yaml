@@ -1,0 +1,35 @@
+schema: 2
+id: litellm
+name: LiteLLM
+category: tools
+description:
+  de: Eine Schnittstelle für viele KI-Anbieter, mit Kostenübersicht.
+  en: LiteLLM is a lightweight OpenAI API-compatible proxy for managing multiple LLM providers with a single endpoint.
+website: https://docs.litellm.ai
+web:
+  port: 4000
+  public_port: 4003
+login:
+  user: admin
+  password: '{SECRET_UI_PASSWORD}'
+services:
+  app:
+    image: ghcr.io/berriai/litellm:v1.113.3
+    depends_on:
+    - litellm-db
+    environment:
+      DATABASE_URL: postgresql://litellm:{SECRET_POSTGRES_PASSWORD}@litellm-db:5432/litellm
+      LITELLM_MASTER_KEY: '{SECRET_LITELLM_MASTER_KEY}{SECRET_LITELLM_MASTER_KEY_2}'
+      UI_USERNAME: admin
+      UI_PASSWORD: '{SECRET_UI_PASSWORD}'
+      STORE_MODEL_IN_DB: 'True'
+      OR_APP_NAME: LiteLLM Example app
+  litellm-db:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'

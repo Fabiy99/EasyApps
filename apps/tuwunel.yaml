@@ -1,0 +1,25 @@
+schema: 2
+id: tuwunel
+name: Tuwunel
+category: communication
+description:
+  de: Schneller Matrix-Chatserver, Nachfolger von conduwuit.
+  en: High performance Matrix homeserver written in Rust.
+website: https://tuwunel.chat
+web:
+  port: 6167
+  public_port: 6168
+login:
+  password: '{SECRET_REGISTRATION_TOKEN}'
+services:
+  app:
+    image: ghcr.io/matrix-construct/tuwunel:v1.9.4
+    volumes:
+    - container: /var/lib/tuwunel
+      appdata: data
+    environment:
+      TUWUNEL_SERVER_NAME: '{HOSTNAME}.local:6168'
+      TUWUNEL_ALLOW_REGISTRATION: 'false'
+      TUWUNEL_REGISTRATION_TOKEN: '{SECRET_REGISTRATION_TOKEN}'
+      TUWUNEL_ADDRESS: 0.0.0.0
+      TUWUNEL_PORT: '6167'

@@ -1,0 +1,52 @@
+schema: 2
+id: teslamate
+name: TeslaMate
+category: productivity
+description:
+  de: Fahrten, Ladungen und Verbrauch eines Tesla aufzeichnen.
+  en: Logs drives, charges and consumption of a Tesla.
+website: https://docs.teslamate.org
+notes:
+  de: 'Die Auswertungen liegen unter Port 4001 (Grafana, Benutzer und Passwort: admin).'
+  en: 'The dashboards are on port 4001 (Grafana, user and password: admin).'
+web:
+  port: 4000
+  public_port: 4000
+services:
+  app:
+    image: teslamate/teslamate:4.5.0
+    depends_on:
+    - db
+    environment:
+      ENCRYPTION_KEY: '{SECRET_SCHLUESSEL}'
+      DATABASE_USER: teslamate
+      DATABASE_PASS: '{SECRET_DB}'
+      DATABASE_NAME: teslamate
+      DATABASE_HOST: db
+      DISABLE_MQTT: 'true'
+      TZ: '{TZ}'
+  db:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_USER: teslamate
+      POSTGRES_PASSWORD: '{SECRET_DB}'
+      POSTGRES_DB: teslamate
+  grafana:
+    image: teslamate/grafana:4.5.0
+    depends_on:
+    - db
+    lan_ports:
+    - container: 3000
+      host: 4001
+      protocol: tcp
+    volumes:
+    - container: /var/lib/grafana
+      appdata: grafana
+    environment:
+      DATABASE_USER: teslamate
+      DATABASE_PASS: '{SECRET_DB}'
+      DATABASE_NAME: teslamate
+      DATABASE_HOST: db

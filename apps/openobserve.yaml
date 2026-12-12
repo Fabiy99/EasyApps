@@ -1,0 +1,24 @@
+schema: 2
+id: openobserve
+name: OpenObserve
+category: monitoring
+description:
+  de: Protokolle und Messwerte sammeln und durchsuchen.
+  en: OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution.
+website: https://openobserve.ai/
+web:
+  port: 5080
+  public_port: 5080
+login:
+  user: admin@example.com
+  password: '{SECRET_ROOT_PASSWORD}'
+services:
+  app:
+    image: public.ecr.aws/zinclabs/openobserve:v0.92.2
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      ZO_ROOT_USER_EMAIL: admin@example.com
+      ZO_ROOT_USER_PASSWORD: '{SECRET_ROOT_PASSWORD}'
+      ZO_DATA_DIR: /data

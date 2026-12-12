@@ -1,0 +1,22 @@
+schema: 2
+id: luanti
+name: Luanti
+category: other
+description:
+  de: Spiele-Server für Luanti (früher Minetest), freie Klötzchenwelt.
+  en: luanti (formerly Minetest) is an open source voxel game-creation platform with easy modding and game creation
+website: https://www.luanti.org/
+services:
+  app:
+    image: lscr.io/linuxserver/luanti:5.18.1-ls56
+    lan_ports:
+    - container: 30000
+      host: 30000
+      protocol: udp
+    volumes:
+    - container: /config/.minetest
+      appdata: config-.minetest
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

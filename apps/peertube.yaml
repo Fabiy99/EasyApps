@@ -1,0 +1,52 @@
+schema: 2
+id: peertube
+name: PeerTube
+category: media
+description:
+  de: Eigene Videoplattform wie YouTube, verbunden mit anderen.
+  en: PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance, stream with peer-to-peer assistance, and follow channels across the fediverse.
+website: https://joinpeertube.org
+web:
+  port: 9000
+  public_port: 9002
+login:
+  user: root
+  password: '{SECRET_ADMIN}'
+services:
+  app:
+    image: chocobozzz/peertube:v8.3.2
+    depends_on:
+    - postgres
+    - redis
+    volumes:
+    - container: /data
+      appdata: pt-data
+    - container: /config
+      appdata: pt-config
+    environment:
+      PEERTUBE_DB_HOSTNAME: postgres
+      PEERTUBE_DB_USERNAME: peertube
+      PEERTUBE_DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      PEERTUBE_DB_SSL: 'false'
+      PEERTUBE_WEBSERVER_HOSTNAME: '{HOSTNAME}.local'
+      PEERTUBE_WEBSERVER_HTTPS: 'false'
+      PEERTUBE_WEBSERVER_PORT: '9002'
+      PEERTUBE_REDIS_HOSTNAME: redis
+      PEERTUBE_ADMIN_EMAIL: admin@example.com
+      PEERTUBE_SIGNUP_ENABLED: 'false'
+      PEERTUBE_SECRET: '{SECRET_PEERTUBE_SECRET}{SECRET_PEERTUBE_SECRET_2}'
+      PT_INITIAL_ROOT_PASSWORD: '{SECRET_ADMIN}'
+  postgres:
+    image: postgres:15.20-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: pg-data
+    environment:
+      POSTGRES_USER: peertube
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_DB: peertube
+  redis:
+    image: redis:7.4.12-alpine
+    volumes:
+    - container: /data
+      appdata: redis-data

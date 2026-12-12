@@ -1,0 +1,17 @@
+schema: 2
+id: grimoire
+name: Grimoire
+category: tools
+description:
+  de: Lesezeichen sammeln und wiederfinden.
+  en: Grimoire is a self-hosted bookmarking app designed for speed and simplicity.
+website: https://github.com/goniszewski/grimoire
+web:
+  port: 3210
+  public_port: 5173
+services:
+  app:
+    image: goniszewski/grimoire:1.6.1
+    volumes:
+    - container: /data
+      appdata: data

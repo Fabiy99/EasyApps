@@ -1,0 +1,17 @@
+schema: 2
+id: trailbase
+name: TrailBase
+category: development
+description:
+  de: Datenbank mit Anmeldung und Schnittstelle in einer Datei.
+  en: TrailBase is a blazingly fast, open-source application server with type-safe APIs, built-in WebAssembly runtime, realtime, auth, and admin UI built on Rust, SQLite & Wasmtime.
+website: https://trailbase.io/
+web:
+  port: 4000
+  public_port: 4004
+services:
+  app:
+    image: trailbase/trailbase:0.37.5
+    volumes:
+    - container: /app/traildepot
+      appdata: data

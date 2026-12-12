@@ -1,0 +1,31 @@
+schema: 2
+id: sqlitebrowser
+name: DB Browser for SQLite
+category: development
+description:
+  de: SQLite-Datenbanken ansehen und bearbeiten.
+  en: '[DB Browser for SQLite] is a high quality, visual, open source tool to create, design, and edit database files compatible with SQLite.'
+website: https://sqlitebrowser.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“.
+  en: The browser warns about the certificate on first start, this is expected.
+web:
+  port: 3000
+  public_port: 3057
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/sqlitebrowser:3.13.1-r1-ls239
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

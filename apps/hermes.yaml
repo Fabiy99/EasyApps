@@ -1,0 +1,30 @@
+schema: 2
+id: hermes
+name: Hermes Agent
+category: tools
+description:
+  de: KI-Agent mit Gedächtnis, der Aufgaben selbst erledigt.
+  en: Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible gateway API and a supervised web dashboard for building and running AI agents.
+website: https://hermes-agent.nousresearch.com/
+web:
+  port: 9119
+  public_port: 9119
+login:
+  password: '{SECRET_DASHBOARD_PASSWORD}{SECRET_DASHBOARD_PASSWORD_2}'
+services:
+  app:
+    image: nousresearch/hermes-agent:v2026.9.24
+    volumes:
+    - container: /opt/data
+      appdata: data
+    environment:
+      HERMES_DASHBOARD: '1'
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: admin
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: '{SECRET_DASHBOARD_PASSWORD}{SECRET_DASHBOARD_PASSWORD_2}'
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: '{SECRET_DASHBOARD_SECRET}'
+      API_SERVER_ENABLED: 'true'
+      API_SERVER_HOST: 0.0.0.0
+      API_SERVER_KEY: '{SECRET_API_KEY}'
+    command:
+    - gateway
+    - run

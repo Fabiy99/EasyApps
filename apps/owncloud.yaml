@@ -1,0 +1,25 @@
+schema: 2
+id: owncloud
+name: ownCloud
+category: cloud
+description:
+  de: Eigene Cloud für Dateien, Kalender und Kontakte.
+  en: Your own cloud for files, calendars and contacts.
+website: https://owncloud.com
+web:
+  port: 8080
+  public_port: 8102
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: owncloud/server:11.1.0
+    volumes:
+    - container: /mnt/data
+      appdata: data
+    environment:
+      OWNCLOUD_ADMIN_USERNAME: admin
+      OWNCLOUD_ADMIN_PASSWORD: '{SECRET_PASSWORT}'
+      OWNCLOUD_DOMAIN: '{HOSTNAME}.local:8102'
+      OWNCLOUD_TRUSTED_DOMAINS: localhost,{HOSTNAME}.local

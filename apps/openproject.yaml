@@ -1,0 +1,26 @@
+schema: 2
+id: openproject
+name: OpenProject
+category: productivity
+description:
+  de: Umfangreiche Projektplanung mit Zeitplan. Braucht etwa 4 GB Arbeitsspeicher.
+  en: Full project management with timelines.
+website: https://www.openproject.org
+web:
+  port: 80
+  public_port: 8113
+login:
+  user: admin
+  password: admin
+services:
+  app:
+    image: openproject/openproject:18.0.2
+    volumes:
+    - container: /var/openproject/pgdata
+      appdata: db
+    - container: /var/openproject/assets
+      appdata: assets
+    environment:
+      OPENPROJECT_SECRET_KEY_BASE: '{SECRET_KEY_A}{SECRET_KEY_B}'
+      OPENPROJECT_HOST__NAME: '{HOSTNAME}.local:8113'
+      OPENPROJECT_HTTPS: 'false'

@@ -1,0 +1,19 @@
+schema: 2
+id: tunarr
+name: Tunarr
+category: media
+description:
+  de: Aus eigenen Filmen und Serien Fernsehsender machen.
+  en: Turn your own movies and shows into TV channels.
+website: https://tunarr.com
+web:
+  port: 8000
+  public_port: 8001
+services:
+  app:
+    image: chrisbenincasa/tunarr:1.3.15
+    volumes:
+    - container: /config/tunarr
+      appdata: config
+    environment:
+      TZ: '{TZ}'

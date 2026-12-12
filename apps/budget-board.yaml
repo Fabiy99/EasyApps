@@ -1,0 +1,40 @@
+schema: 2
+id: budget-board
+name: Budget Board
+category: productivity
+description:
+  de: Monatsbudgets und Ausgaben im Blick.
+  en: Self-hosted budgeting app with a web UI and a server backed by PostgreSQL.
+website: https://budgetboard.net/
+web:
+  port: 6253
+  public_port: 6253
+services:
+  app:
+    image: ghcr.io/teelur/budget-board/client:v3.9.4
+    depends_on:
+    - budget-board-server
+    environment:
+      VITE_API_URL: http://budget-board-server
+      PORT: '6253'
+  budget-board-server:
+    image: ghcr.io/teelur/budget-board/server:v3.9.4
+    depends_on:
+    - budget-board-db
+    environment:
+      Logging__LogLevel__Default: Information
+      CLIENT_URL: http://app:6253
+      POSTGRES_HOST: budget-board-db
+      POSTGRES_DATABASE: budgetboard
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      AUTO_UPDATE_DB: 'true'
+  budget-board-db:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db-data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      POSTGRES_DB: budgetboard

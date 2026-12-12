@@ -1,0 +1,23 @@
+schema: 2
+id: cops
+name: COPS
+category: books
+description:
+  de: Calibre-Bibliothek für E-Reader bereitstellen (OPDS).
+  en: cops by S bastien Lucas, now maintained by MikesPub, stands for Calibre OPDS (and HTML) Php Server.
+website: https://github.com/mikespub-org/seblucas-cops
+web:
+  port: 80
+  public_port: 8122
+services:
+  app:
+    image: lscr.io/linuxserver/cops:4.6.1-ls24
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /books
+      share: books
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

@@ -1,0 +1,33 @@
+schema: 2
+id: scummvm
+name: ScummVM
+category: other
+description:
+  de: Klassische Adventures wie Monkey Island spielen.
+  en: '[ScummVM] is a program which allows you to run certain classic graphical adventure and role-playing games, provided you already have their data files.'
+website: https://www.scummvm.org/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3055
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/scummvm:v2026.4.0-ls45
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: games
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

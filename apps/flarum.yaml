@@ -1,0 +1,35 @@
+schema: 2
+id: flarum
+name: Flarum
+category: communication
+description:
+  de: Modernes, schlankes Forum.
+  en: Flarum is a delightfully simple, modern forum software.
+website: https://flarum.org/
+web:
+  port: 8000
+  public_port: 8011
+services:
+  app:
+    image: crazymax/flarum:2.0.2
+    depends_on:
+    - db
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      FLARUM_BASE_URL: http://{HOSTNAME}.local:8011
+      DB_HOST: db
+      DB_NAME: flarum
+      DB_USER: flarum
+      DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+  db:
+    image: mariadb:11.8.10
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db-data
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_DB_ROOT_PASSWORD}'
+      MYSQL_DATABASE: flarum
+      MYSQL_USER: flarum
+      MYSQL_PASSWORD: '{SECRET_DB_PASSWORD}'

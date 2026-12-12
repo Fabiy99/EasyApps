@@ -1,0 +1,31 @@
+schema: 2
+id: evershop
+name: EverShop
+category: productivity
+description:
+  de: Eigener Online-Shop.
+  en: Your All-in-One open source ecommerce solution.
+website: https://evershop.io/
+web:
+  port: 3000
+  public_port: 3070
+services:
+  app:
+    image: evershop/evershop:2.4.0
+    depends_on:
+    - database
+    environment:
+      DB_HOST: database
+      DB_PORT: '5432'
+      DB_PASSWORD: postgres
+      DB_USER: postgres
+      DB_NAME: evershop
+  database:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres-data
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: evershop

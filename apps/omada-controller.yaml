@@ -1,0 +1,52 @@
+schema: 2
+id: omada-controller
+name: Omada Controller
+category: network
+description:
+  de: Zentrale für WLAN-Geräte von TP-Link Omada.
+  en: Controller for TP-Link Omada network devices.
+website: https://github.com/mbentley/docker-omada-controller
+web:
+  port: 8043
+  public_port: 8043
+services:
+  app:
+    image: mbentley/omada-controller:6.3.0.112
+    lan_ports:
+    - container: 8843
+      host: 8843
+      protocol: tcp
+    - container: 27001
+      host: 27001
+      protocol: udp
+    - container: 29810
+      host: 29810
+      protocol: udp
+    - container: 29811
+      host: 29811
+      protocol: tcp
+    - container: 29812
+      host: 29812
+      protocol: tcp
+    - container: 29813
+      host: 29813
+      protocol: tcp
+    - container: 29814
+      host: 29814
+      protocol: tcp
+    - container: 29815
+      host: 29815
+      protocol: tcp
+    - container: 29816
+      host: 29816
+      protocol: tcp
+    - container: 29817
+      host: 29817
+      protocol: tcp
+    volumes:
+    - container: /opt/tplink/EAPController/data
+      appdata: data
+    - container: /opt/tplink/EAPController/logs
+      appdata: logs
+    environment:
+      TZ: '{TZ}'

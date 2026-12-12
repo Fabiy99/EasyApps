@@ -1,0 +1,21 @@
+schema: 2
+id: victoriametrics
+name: VictoriaMetrics
+category: monitoring
+description:
+  de: Sparsamer Speicher für Messwerte, passt zu Grafana.
+  en: VictoriaMetrics is a fast, cost-effective, and scalable monitoring solution and time series database.
+website: https://victoriametrics.com/
+web:
+  port: 8428
+  public_port: 8428
+services:
+  app:
+    image: victoriametrics/victoria-metrics:v1.158.0
+    volumes:
+    - container: /storage
+      appdata: vm-data
+    command:
+    - --storageDataPath=/storage
+    - --retentionPeriod=90d
+    - --httpListenAddr=:8428

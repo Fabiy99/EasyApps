@@ -1,0 +1,24 @@
+schema: 2
+id: weaviate
+name: Weaviate
+category: tools
+description:
+  de: Vektor-Datenbank für KI-Anwendungen.
+  en: Weaviate is an open-source vector database that stores both objects and vectors, letting you build semantic search, RAG and recommendation features with GraphQL and REST APIs.
+website: https://weaviate.io
+web:
+  port: 8080
+  public_port: 8189
+services:
+  app:
+    image: semitechnologies/weaviate:1.41.3
+    volumes:
+    - container: /var/lib/weaviate
+      appdata: data
+    environment:
+      QUERY_DEFAULTS_LIMIT: '25'
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      DEFAULT_VECTORIZER_MODULE: none
+      ENABLE_MODULES: ''
+      CLUSTER_HOSTNAME: node1

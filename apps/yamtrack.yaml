@@ -1,0 +1,28 @@
+schema: 2
+id: yamtrack
+name: Yamtrack
+category: productivity
+description:
+  de: Filme, Serien, Anime, Spiele und Bücher festhalten.
+  en: Yamtrack is a self-hosted anime and manga tracker with Redis backend support.
+website: https://github.com/fuzzygrim/yamtrack
+web:
+  port: 8000
+  public_port: 8017
+services:
+  app:
+    image: ghcr.io/fuzzygrim/yamtrack:0.26.3
+    depends_on:
+    - redis
+    volumes:
+    - container: /yamtrack/db
+      appdata: db
+    environment:
+      TZ: '{TZ}'
+      SECRET: '{SECRET_SECRET}{SECRET_SECRET_2}'
+      REDIS_URL: redis://redis:6379
+  redis:
+    image: redis:7.4.12-alpine
+    volumes:
+    - container: /data
+      appdata: redis_data

@@ -1,0 +1,37 @@
+schema: 2
+id: gitlab-ce
+name: GitLab
+category: development
+description:
+  de: Große Plattform für Code und Projekte. Braucht mindestens 4 GB Arbeitsspeicher.
+  en: GitLab CE is a platform for Git repositories, CI/CD, and project management.
+website: https://gitlab.com/
+web:
+  port: 80
+  public_port: 8147
+services:
+  app:
+    image: gitlab/gitlab-ce:19.6.3-ce.0
+    volumes:
+    - container: /etc/gitlab
+      appdata: gitlab_config
+    - container: /var/log/gitlab
+      appdata: gitlab_logs
+    - container: /var/opt/gitlab
+      appdata: gitlab_data
+    environment:
+      GITLAB_OMNIBUS_CONFIG: 'external_url ''http://{HOSTNAME}.local:8147''
+
+        nginx[''listen_port''] = 80
+
+        nginx[''listen_https''] = false
+
+        gitlab_rails[''initial_root_password''] = ''{SECRET_GITLAB_ROOT_PASSWORD}''
+
+        gitlab_rails[''gitlab_email_enabled''] = false
+
+        puma[''worker_processes''] = 0
+
+        sidekiq[''concurrency''] = 10
+
+        prometheus_monitoring[''enable''] = false'

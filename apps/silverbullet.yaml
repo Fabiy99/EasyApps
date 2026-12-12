@@ -1,0 +1,22 @@
+schema: 2
+id: silverbullet
+name: SilverBullet
+category: productivity
+description:
+  de: Notizbuch zum Programmieren und Verknüpfen, auch ohne Internet.
+  en: SilverBullet is a tool to develop, organize, and structure your personal knowledge and to make it universally accessible across all your devices.
+website: https://v2.silverbullet.md/Install/Configuration
+web:
+  port: 3000
+  public_port: 3083
+login:
+  user: admin
+  password: '{SECRET_SILVERBULLET}'
+services:
+  app:
+    image: ghcr.io/silverbulletmd/silverbullet:3.0.1
+    volumes:
+    - container: /space
+      appdata: space
+    environment:
+      SB_USER: admin:{SECRET_SILVERBULLET}

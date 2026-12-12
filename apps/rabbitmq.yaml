@@ -1,0 +1,24 @@
+schema: 2
+id: rabbitmq
+name: RabbitMQ
+category: development
+description:
+  de: Nachrichten zwischen Programmen verteilen.
+  en: RabbitMQ is an open source multi-protocol messaging broker.
+website: https://www.rabbitmq.com/
+web:
+  port: 15672
+  public_port: 15672
+login:
+  user: admin
+  password: '{SECRET_DEFAULT_PASS}'
+services:
+  app:
+    image: rabbitmq:4.4.1-management
+    volumes:
+    - container: /var/lib/rabbitmq
+      appdata: data
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: '{SECRET_DEFAULT_PASS}'
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: -rabbit log_levels [{connection,error},{default,error}] disk_free_limit 2147483648

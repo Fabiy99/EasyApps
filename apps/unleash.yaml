@@ -1,0 +1,29 @@
+schema: 2
+id: unleash
+name: Unleash
+category: development
+description:
+  de: Funktionen in Programmen gezielt freischalten.
+  en: Open-source feature management platform
+website: https://www.getunleash.io/
+web:
+  port: 4242
+  public_port: 4242
+services:
+  app:
+    image: unleashorg/unleash-server:7.6.5
+    depends_on:
+    - db
+    environment:
+      DATABASE_URL: postgres://unleash:{SECRET_DB_PASSWORD}@db/unleash
+      DATABASE_SSL: 'false'
+      LOG_LEVEL: warn
+  db:
+    image: postgres:15.20
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db_data
+    environment:
+      POSTGRES_DB: unleash
+      POSTGRES_USER: unleash
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'

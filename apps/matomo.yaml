@@ -1,0 +1,36 @@
+schema: 2
+id: matomo
+name: Matomo
+category: monitoring
+description:
+  de: Umfangreiche Besucherstatistik, Alternative zu Google Analytics.
+  en: Matomo is an open-source web analytics platform that gives you full ownership of your data.
+website: https://matomo.org
+web:
+  port: 80
+  public_port: 8158
+services:
+  app:
+    image: matomo:5.14.3-apache
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/html
+      appdata: matomo
+    environment:
+      MATOMO_DATABASE_HOST: db
+      MATOMO_DATABASE_DB: matomo
+      MATOMO_DATABASE_USER: matomo
+      MATOMO_DATABASE_PASSWORD: '{SECRET_MATOMO_DATABASE_PASSWORD}'
+  db:
+    image: mariadb:10.11.20
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MYSQL_ROOT_PASSWORD: '{SECRET_MYSQL_ROOT_PASSWORD}'
+      MYSQL_DATABASE: matomo
+      MYSQL_USER: matomo
+      MYSQL_PASSWORD: '{SECRET_MATOMO_DATABASE_PASSWORD}'
+    command:
+    - --max-allowed-packet=64MB

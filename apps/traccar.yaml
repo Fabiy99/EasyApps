@@ -1,0 +1,19 @@
+schema: 2
+id: traccar
+name: Traccar
+category: productivity
+description:
+  de: GPS-Ortung für Autos, Handys und Tracker.
+  en: Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models — live positions, geofences, reports and alerts for vehicles, assets and people on one map.
+website: https://www.traccar.org
+web:
+  port: 8082
+  public_port: 8186
+services:
+  app:
+    image: traccar/traccar:6.18.1
+    volumes:
+    - container: /opt/traccar/data
+      appdata: data
+    - container: /opt/traccar/logs
+      appdata: logs

@@ -1,0 +1,33 @@
+schema: 2
+id: mediaelch
+name: MediaElch
+category: media
+description:
+  de: Infos und Bilder für Filme und Serien laden, passt zu Kodi.
+  en: '[MediaElch] is a MediaManager for Kodi.'
+website: https://github.com/Komet/MediaElch
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3044
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/mediaelch:v2.12.0-ls159
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8

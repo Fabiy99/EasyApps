@@ -1,0 +1,45 @@
+schema: 2
+id: nocobase
+name: NocoBase
+category: development
+description:
+  de: Eigene Verwaltungs-Apps bauen, ohne zu programmieren.
+  en: NocoBase is an open-source no-code / low-code development platform — model your data, then build admin panels, workflows and plugins on top of it, all from the browser.
+website: https://www.nocobase.com
+web:
+  port: 13000
+  public_port: 13000
+login:
+  user: admin@example.com
+  password: '{SECRET_ADMIN_PASSWORD}'
+services:
+  app:
+    image: nocobase/nocobase:2.2.58
+    depends_on:
+    - postgres
+    volumes:
+    - container: /app/nocobase/storage
+      appdata: app-storage
+    environment:
+      APP_KEY: '{SECRET_APP_KEY}{SECRET_APP_KEY_2}'
+      APP_URL: http://{HOSTNAME}.local:13000
+      DB_DIALECT: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_DATABASE: nocobase
+      DB_USER: nocobase
+      DB_PASSWORD: '{SECRET_DB_PASSWORD}'
+      INIT_ROOT_EMAIL: admin@example.com
+      INIT_ROOT_PASSWORD: '{SECRET_ADMIN_PASSWORD}'
+      INIT_ROOT_USERNAME: admin
+      INIT_ROOT_NICKNAME: Admin
+      TZ: '{TZ}'
+  postgres:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: pg-data
+    environment:
+      POSTGRES_USER: nocobase
+      POSTGRES_PASSWORD: '{SECRET_DB_PASSWORD}'
+      POSTGRES_DB: nocobase

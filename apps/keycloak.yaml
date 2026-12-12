@@ -1,0 +1,41 @@
+schema: 2
+id: keycloak
+name: Keycloak
+category: security
+description:
+  de: Anmeldung und Nutzerverwaltung für viele Dienste (Single Sign-on).
+  en: Keycloak is an open-source identity and access management tool with single sign-on (SSO).
+website: https://www.keycloak.org/
+web:
+  port: 8080
+  public_port: 8155
+login:
+  user: admin
+  password: '{SECRET_KEYCLOAK_ADMIN_PASSWORD}'
+services:
+  app:
+    image: quay.io/keycloak/keycloak:26.8.2
+    depends_on:
+    - postgres
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloakuser
+      KC_DB_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: '{SECRET_KEYCLOAK_ADMIN_PASSWORD}'
+      KC_HOSTNAME: http://{HOSTNAME}.local:8155
+      KC_HTTP_ENABLED: 'true'
+      KC_HEALTH_ENABLED: 'true'
+      KC_PROXY_HEADERS: xforwarded
+    command:
+    - start-dev
+  postgres:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres_data
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloakuser
+      POSTGRES_PASSWORD: '{SECRET_POSTGRES_PASSWORD}'

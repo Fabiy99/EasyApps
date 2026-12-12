@@ -1,0 +1,21 @@
+schema: 2
+id: multi-scrobbler
+name: multi-scrobbler
+category: media
+description:
+  de: Sammelt gehörte Musik aus vielen Quellen und gibt sie an Last.fm, Maloja und andere weiter.
+  en: Forwards your listening history between many services.
+website: https://foxxmd.github.io/multi-scrobbler/
+web:
+  port: 9078
+  public_port: 9078
+services:
+  app:
+    image: foxxmd/multi-scrobbler:0.21.7
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'

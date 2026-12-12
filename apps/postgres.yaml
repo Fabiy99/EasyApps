@@ -1,0 +1,23 @@
+schema: 2
+id: postgres
+name: PostgreSQL
+category: development
+description:
+  de: Bekannte Datenbank für eigene Programme. Erreichbar im Heimnetz über Port 5432.
+  en: Popular database for your own programs, on port 5432.
+website: https://www.postgresql.org
+login:
+  user: postgres
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: postgres:17.12-alpine
+    lan_ports:
+    - container: 5432
+      host: 5432
+      protocol: tcp
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: data
+    environment:
+      POSTGRES_PASSWORD: '{SECRET_PASSWORT}'

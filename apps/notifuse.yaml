@@ -1,0 +1,42 @@
+schema: 2
+id: notifuse
+name: Notifuse
+category: communication
+description:
+  de: Newsletter gestalten und verschicken.
+  en: Open-source newsletter and notification platform that empowers teams to create, send, and track communications at scale.
+website: https://notifuse.com/
+web:
+  port: 8080
+  public_port: 8163
+services:
+  app:
+    image: notifuse/notifuse:v45.1
+    depends_on:
+    - db
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      ROOT_EMAIL: admin@example.com
+      API_ENDPOINT: http://{HOSTNAME}.local:8163
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_PREFIX: notifuse
+      DB_NAME: postgres
+      DB_SSLMODE: disable
+      SECRET_KEY: '{SECRET_SECRET_KEY}{SECRET_SECRET_KEY_2}'
+      SERVER_PORT: '8080'
+      SERVER_HOST: 0.0.0.0
+      ENVIRONMENT: production
+  db:
+    image: postgres:17.12-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db_data
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres

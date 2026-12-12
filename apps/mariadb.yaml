@@ -1,0 +1,23 @@
+schema: 2
+id: mariadb
+name: MariaDB
+category: development
+description:
+  de: Bekannte Datenbank, passt zu MySQL. Erreichbar im Heimnetz über Port 3306.
+  en: MySQL-compatible database, on port 3306.
+website: https://mariadb.org
+login:
+  user: root
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: mariadb:11.8.10
+    lan_ports:
+    - container: 3306
+      host: 3306
+      protocol: tcp
+    volumes:
+    - container: /var/lib/mysql
+      appdata: data
+    environment:
+      MARIADB_ROOT_PASSWORD: '{SECRET_PASSWORT}'

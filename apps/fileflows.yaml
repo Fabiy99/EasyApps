@@ -1,0 +1,28 @@
+schema: 2
+id: fileflows
+name: FileFlows
+category: media
+description:
+  de: Filme und andere Dateien automatisch umwandeln und verkleinern.
+  en: FileFlows can drastically reduce your files, up to 90%, saving you space and money.
+website: https://fileflows.com/docs/
+web:
+  port: 5000
+  public_port: 5007
+services:
+  app:
+    image: revenz/fileflows:26.11
+    volumes:
+    - container: /temp
+      appdata: temp
+    - container: /app/Data
+      appdata: configs
+    - container: /app/Logs
+      appdata: logs
+    - container: /app/common
+      appdata: common
+    environment:
+      _APP_URL: http://{HOSTNAME}.local:5007
+      PUID: '1000'
+      PGID: '1000'
+      TZ: '{TZ}'

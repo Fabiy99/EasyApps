@@ -1,0 +1,33 @@
+schema: 2
+id: vlc
+name: VLC
+category: tools
+description:
+  de: Der bekannte Medienplayer im Browser.
+  en: '[VLC Media Player] is a free and open source cross-platform multimedia player and framework that delivers dependable performance across multiple devices.'
+website: https://www.videolan.org/vlc/
+notes:
+  de: Der Browser warnt beim ersten Öffnen vor dem Zertifikat. Das ist hier normal, wähle „Trotzdem fortfahren“. Der gewählte Ordner heißt im Programm /daten.
+  en: The browser warns about the certificate on first start, this is expected. The chosen folder is /daten inside the program.
+web:
+  port: 3000
+  public_port: 3059
+login:
+  user: admin
+  password: '{SECRET_PASSWORT}'
+services:
+  app:
+    image: lscr.io/linuxserver/vlc:3.0.24-ls56
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /daten
+      share: media
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      TZ: '{TZ}'
+      CUSTOM_USER: admin
+      PASSWORD: '{SECRET_PASSWORT}'
+      CUSTOM_HTTPS_PORT: '3001'
+      LC_ALL: de_DE.UTF-8
