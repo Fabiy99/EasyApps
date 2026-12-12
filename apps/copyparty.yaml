@@ -1,0 +1,19 @@
+schema: 2
+id: copyparty
+name: CopyParty
+category: cloud
+description:
+  de: Dateiserver im Browser mit Upload, Freigaben und vielen Extras.
+  en: A simple, private file server.
+website: https://copyparty.eu/
+web:
+  port: 3923
+  public_port: 29708
+services:
+  app:
+    image: copyparty/ac:1.20.29
+    volumes:
+    - container: /w
+      appdata: w
+    - container: /cfg
+      appdata: confg

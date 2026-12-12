@@ -1,0 +1,22 @@
+schema: 2
+id: threadfin
+name: Threadfin
+category: media
+description:
+  de: M3U-Proxy, um IPTV in Plex, Jellyfin oder Emby zu nutzen.
+  en: M3U proxy server
+website: https://github.com/Threadfin/Threadfin
+web:
+  port: 34400
+  public_port: 34400
+services:
+  app:
+    image: fyb3roptik/threadfin:1.2.37
+    volumes:
+    - container: /home/threadfin/conf/data
+      appdata: config
+    - container: /home/threadfin/conf/backup
+      appdata: backup
+    environment:
+      THREADFIN_BRANCH: main
+      THREADFIN_DEBUG: '0'

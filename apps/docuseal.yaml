@@ -1,0 +1,32 @@
+schema: 2
+id: docuseal
+name: DocuSeal
+category: productivity
+description:
+  de: Dokumente ausfüllen und digital unterschreiben lassen.
+  en: Open source document filling and signing
+website: https://www.docuseal.com/
+web:
+  port: 3000
+  public_port: 8387
+services:
+  app:
+    image: docuseal/docuseal:3.4.2
+    depends_on:
+    - db
+    volumes:
+    - container: /data/docuseal
+      appdata: app
+    environment:
+      DATABASE_URL: postgresql://docusealuser:docusealpass@db:5432/docuseal?sslmode=disable
+    user: 1000:1000
+  db:
+    image: postgres:17.3
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_DB: docuseal
+      POSTGRES_USER: docusealuser
+      POSTGRES_PASSWORD: docusealpass
+    user: 1000:1000

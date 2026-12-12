@@ -1,0 +1,23 @@
+schema: 2
+id: leafwiki
+name: LeafWiki
+category: productivity
+description:
+  de: Schlankes Wiki ohne großen Unterbau.
+  en: A real wiki app without the heavy stack
+website: https://leafwiki.com/
+web:
+  port: 8080
+  public_port: 8066
+login:
+  user: admin
+services:
+  app:
+    image: ghcr.io/perber/leafwiki:v0.15.2
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      LEAFWIKI_JWT_SECRET: '{SECRET_APP_SEED}'
+      LEAFWIKI_ADMIN_PASSWORD: '{SECRET_APP_PASSWORD}'
+      LEAFWIKI_ALLOW_INSECURE: 'true'

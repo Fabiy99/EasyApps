@@ -1,0 +1,22 @@
+schema: 2
+id: dispatcharr
+name: Dispatcharr
+category: media
+description:
+  de: IPTV-Sender verwalten, mit Aufnahmefunktion.
+  en: IPTV Stream Management and DVR
+website: https://dispatcharr.io
+web:
+  port: 9191
+  public_port: 9191
+services:
+  app:
+    image: ghcr.io/dispatcharr/dispatcharr:0.29.0
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      DISPATCHARR_ENV: aio
+      REDIS_HOST: localhost
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      DISPATCHARR_LOG_LEVEL: info

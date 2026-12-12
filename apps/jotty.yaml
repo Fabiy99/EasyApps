@@ -1,0 +1,25 @@
+schema: 2
+id: jotty
+name: Jotty
+category: productivity
+description:
+  de: Checklisten und Notizen, schnell und einfach.
+  en: A simple app, for your checklists and notes
+website: https://jotty.page
+web:
+  port: 3000
+  public_port: 8348
+services:
+  app:
+    image: ghcr.io/fccview/jotty:1.30.0
+    volumes:
+    - container: /app/data
+      appdata: app
+    - container: /app/config
+      appdata: config
+    - container: /app/.next/cache
+      appdata: cache
+    environment:
+      NODE_ENV: production
+      INTERNAL_API_URL: http://localhost:3000
+    user: 1000:1000

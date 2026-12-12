@@ -1,0 +1,14 @@
+schema: 2
+id: morphos
+name: Morphos server
+category: tools
+description:
+  de: Dateien in andere Formate umwandeln.
+  en: Self-hosted file converter
+website: https://github.com/danvergara/morphos
+web:
+  port: 8080
+  public_port: 3778
+services:
+  app:
+    image: ghcr.io/danvergara/morphos-server:0.6.0

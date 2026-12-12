@@ -1,0 +1,32 @@
+schema: 2
+id: rocketchat
+name: Rocket.Chat
+category: communication
+description:
+  de: Team-Chat mit Kanälen, Alternative zu Slack.
+  en: A real-time chat platform for teams
+website: https://www.rocket.chat
+web:
+  port: 3000
+  public_port: 3112
+services:
+  app:
+    image: rocketchat/rocket.chat:9.1.0
+    depends_on:
+    - db
+    environment:
+      MONGO_URL: mongodb://db:27017/rocketchat?replicaSet=rs0
+      ROOT_URL: https://{HOSTNAME}.local:3112
+      PORT: '3000'
+      DEPLOY_METHOD: docker
+      MOLECULER_ENCRYPTION_SECRET: '{SECRET_APP_SEED}'
+  db:
+    image: mongo:8.0.38
+    volumes:
+    - container: /data/db
+      appdata: db
+    command:
+    - --replSet
+    - rs0
+    - --bind_ip_all
+    user: 1000:1000

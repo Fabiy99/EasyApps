@@ -1,0 +1,25 @@
+schema: 2
+id: write-freely
+name: Write-Freely
+category: communication
+description:
+  de: Schlichte Blog-Plattform mit Markdown.
+  en: Markdown-based publishing platform.
+website: https://writefreely.org/
+web:
+  port: 8080
+  public_port: 8574
+services:
+  app:
+    image: nephatrine/write-freely:0.17
+    lan_ports:
+    - container: 70
+      host: 70
+      protocol: tcp
+    volumes:
+    - container: /mnt/config
+      appdata: config
+    environment:
+      TZ: '{TZ}'
+      PUID: '1000'
+      PGID: '1000'

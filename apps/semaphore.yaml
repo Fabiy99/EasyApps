@@ -1,0 +1,31 @@
+schema: 2
+id: semaphore
+name: Semaphore UI
+category: development
+description:
+  de: Oberfläche für Ansible, Terraform und Skripte.
+  en: Modern web UI for Ansible, Terraform, OpenTofu, and more
+website: https://semaphoreui.com
+web:
+  port: 3000
+  public_port: 3270
+login:
+  user: admin
+services:
+  app:
+    image: semaphoreui/semaphore:v2.20.23
+    volumes:
+    - container: /etc/semaphore
+      appdata: config
+    - container: /var/lib/semaphore
+      appdata: db
+    - container: /tmp/semaphore
+      appdata: repos
+    environment:
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_ADMIN: admin
+      SEMAPHORE_ADMIN_PASSWORD: '{SECRET_APP_PASSWORD}'
+      SEMAPHORE_ADMIN_NAME: Admin
+      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      HOME: /var/lib/semaphore
+    user: 1000:1000

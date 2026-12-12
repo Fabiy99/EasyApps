@@ -1,0 +1,25 @@
+schema: 2
+id: valorgrid
+name: ValorGrid
+category: productivity
+description:
+  de: Geldanlagen und Depot im Blick behalten.
+  en: Private and auditable investment portfolio tracking
+website: https://valorgrid.app
+web:
+  port: 1325
+  public_port: 1325
+services:
+  app:
+    image: ghcr.io/aivm23/valorgrid:v3.36.4
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      HOST: 0.0.0.0
+      PORT: '1325'
+      PORTFOLIO_DB_PATH: /data/portfolio.sqlite
+      VALORGRID_BACKUP_DIR: /data/backups
+      VALORGRID_AUTH_USER: valorgrid
+      VALORGRID_AUTH_PASSWORD: ''
+      VALORGRID_ALPHA_VANTAGE_API_KEY: ''

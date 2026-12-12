@@ -1,0 +1,68 @@
+schema: 2
+id: maybe
+name: Maybe
+category: productivity
+description:
+  de: 'Persönliche Finanzen: Konten, Vermögen und Ausgaben.'
+  en: The OS for your personal finances
+website: https://maybe.co/
+web:
+  port: 3063
+  public_port: 3063
+services:
+  app:
+    image: ghcr.io/maybe-finance/maybe:0.6.0
+    depends_on:
+    - db
+    - redis
+    volumes:
+    - container: /rails/storage
+      appdata: rails
+    environment:
+      SELF_HOSTING_ENABLED: 'true'
+      PORT: '3063'
+      DATABASE_URL: postgresql://maybe:maybe@maybe%5Fdb%5F1:5432/maybe
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      POSTGRES_DB: maybe
+      POSTGRES_USER: maybe
+      POSTGRES_PASSWORD: maybe
+      GOOD_JOB_EXECUTION_MODE: async
+      SECRET_KEY_BASE: '{SECRET_APP_SEED}'
+      REDIS_URL: redis://redis:6379/1
+  worker:
+    image: ghcr.io/maybe-finance/maybe:0.6.0
+    depends_on:
+    - redis
+    environment:
+      SELF_HOSTING_ENABLED: 'true'
+      PORT: '3063'
+      DATABASE_URL: postgresql://maybe:maybe@maybe%5Fdb%5F1:5432/maybe
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      POSTGRES_DB: maybe
+      POSTGRES_USER: maybe
+      POSTGRES_PASSWORD: maybe
+      GOOD_JOB_EXECUTION_MODE: async
+      SECRET_KEY_BASE: '{SECRET_APP_SEED}'
+      REDIS_URL: redis://redis:6379/1
+    command:
+    - bundle
+    - exec
+    - sidekiq
+  db:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres
+    environment:
+      POSTGRES_DB: maybe
+      POSTGRES_USER: maybe
+      POSTGRES_PASSWORD: maybe
+      PGDATA: /var/lib/postgresql/data/pgdata
+  redis:
+    image: redis:7.4.2
+    volumes:
+    - container: /data
+      appdata: redis
+    user: 1000:1000

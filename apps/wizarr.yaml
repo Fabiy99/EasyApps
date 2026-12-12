@@ -1,0 +1,17 @@
+schema: 2
+id: wizarr
+name: Wizarr
+category: media
+description:
+  de: Einladungen für neue Nutzer von Jellyfin, Plex und Emby.
+  en: Wizarr is an automatic user invitation system for Plex and Jellyfin.
+website: https://docs.wizarr.dev/
+web:
+  port: 5690
+  public_port: 5690
+services:
+  app:
+    image: ghcr.io/wizarrrr/wizarr:v2026.12.0
+    volumes:
+    - container: /data/database
+      appdata: database

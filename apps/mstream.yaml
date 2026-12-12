@@ -1,0 +1,23 @@
+schema: 2
+id: mstream
+name: mStream Music
+category: media
+description:
+  de: Einfacher Musik-Streaming-Server für die eigene Sammlung.
+  en: The easiest music streaming server available
+website: https://mstream.io/
+web:
+  port: 3000
+  public_port: 8162
+services:
+  app:
+    image: lscr.io/linuxserver/mstream:v5.12.2-ls190
+    volumes:
+    - container: /data
+      appdata: mstream-config
+    - container: /music
+      share: music
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: '{TZ}'

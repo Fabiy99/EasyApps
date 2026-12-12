@@ -1,0 +1,68 @@
+schema: 2
+id: librephotos
+name: LibrePhotos
+category: photos
+description:
+  de: Fotos verwalten, mit Gesichtserkennung und Karten.
+  en: A photo management service
+website: https://docs.librephotos.com/
+web:
+  port: 80
+  public_port: 8150
+login:
+  user: admin
+services:
+  app:
+    image: reallibrephotos/librephotos-proxy:1.8.0
+    depends_on:
+    - backend
+    - frontend
+    volumes:
+    - container: /data
+      appdata: photos
+    - container: /protected_media
+      appdata: protected_media
+  db:
+    image: pgautoupgrade/pgautoupgrade:17-alpine3.22
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_USER: librephotos
+      POSTGRES_PASSWORD: librephotos
+      POSTGRES_DB: librephotos
+  frontend:
+    image: reallibrephotos/librephotos-frontend:1.8.0
+  backend:
+    image: reallibrephotos/librephotos:1.8.0
+    depends_on:
+    - db
+    volumes:
+    - container: /data
+      appdata: photos
+    - container: /protected_media
+      appdata: protected_media
+    - container: /logs
+      appdata: logs
+    - container: /root/.cache
+      appdata: cache
+    environment:
+      SECRET_KEY: '{SECRET_APP_SEED}'
+      BACKEND_HOST: backend
+      ADMIN_EMAIL: admin@admin.com
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: '{SECRET_APP_PASSWORD}'
+      DB_BACKEND: postgresql
+      DB_NAME: librephotos
+      DB_USER: librephotos
+      DB_PASS: librephotos
+      DB_HOST: db
+      DB_PORT: '5432'
+      MAPBOX_API_KEY: ''
+      WEB_CONCURRENCY: '2'
+      HEAVYWEIGHT_PROCESS: '1'
+      FIXPERMISSIONS: 'true'
+      SKIP_PATTERNS: ''
+      ALLOW_UPLOAD: 'true'
+      CSRF_TRUSTED_ORIGINS: ''
+      DEBUG: '0'

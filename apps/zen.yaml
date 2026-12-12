@@ -1,0 +1,20 @@
+schema: 2
+id: zen
+name: Zen
+category: productivity
+description:
+  de: Einfache, private Notizen ohne Ablenkung.
+  en: A simple app for focused and private note-taking
+website: https://www.sheshbabu.com/zen/
+web:
+  port: 8080
+  public_port: 8894
+services:
+  app:
+    image: ghcr.io/sheshbabu/zen/zen:2.0.0
+    volumes:
+    - container: /data
+      appdata: app
+    - container: /images
+      appdata: images
+    user: 1000:1000

@@ -1,0 +1,30 @@
+schema: 2
+id: termix
+name: Termix
+category: development
+description:
+  de: Server per SSH verwalten, mit Tunneln und Dateizugriff im Browser.
+  en: Manage your servers with built-in SSH, tunnels, and file access
+website: https://docs.termix.site/
+web:
+  port: 8080
+  public_port: 6444
+services:
+  app:
+    image: ghcr.io/lukegus/termix:release-2.9.2
+    depends_on:
+    - guacd
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      GUACD_HOST: guacd
+      GUACD_TUNNEL_HOST: web
+      GUACD_RECORDING_PATH: /termix-data/session_recordings/guacamole
+      POSTHOG_API_KEY: ''
+      ENABLE_TELEMETRY: 'false'
+  guacd:
+    image: guacamole/guacd:1.6.0
+    volumes:
+    - container: /termix-data
+      appdata: data

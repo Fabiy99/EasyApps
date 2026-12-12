@@ -1,0 +1,19 @@
+schema: 2
+id: vocechat
+name: VoceChat
+category: communication
+description:
+  de: Kleiner, privater Chat-Server für Familie und Gruppen.
+  en: Have a Private Social Space Hosted on Your Site
+website: https://voce.chat
+web:
+  port: 3000
+  public_port: 3009
+services:
+  app:
+    image: privoce/vocechat-server:v0.5.17
+    volumes:
+    - container: /home/vocechat-server/data
+      appdata: home-vocechat-server-data
+    environment:
+      TZ: '{TZ}'

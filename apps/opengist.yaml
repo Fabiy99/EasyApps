@@ -1,0 +1,24 @@
+schema: 2
+id: opengist
+name: Opengist
+category: development
+description:
+  de: Code-Schnipsel und Notizen ablegen, mit Git im Hintergrund.
+  en: A Git-powered pastebin for code snippets and notes
+website: https://opengist.io/
+web:
+  port: 6157
+  public_port: 6157
+services:
+  app:
+    image: ghcr.io/thomiceli/opengist:1.16.0
+    lan_ports:
+    - container: 2224
+      host: 2224
+      protocol: tcp
+    volumes:
+    - container: /opengist
+      appdata: data
+    environment:
+      OG_SSH_PORT: '2224'
+    user: 1000:1000

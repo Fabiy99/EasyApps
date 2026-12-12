@@ -1,0 +1,25 @@
+schema: 2
+id: emulatorjs
+name: Emulatorjs
+category: other
+description:
+  de: Spielekonsolen-Emulatoren im Browser, mit eigener Spielebibliothek.
+  en: Self-hosted Javascript emulation for various system.
+website: https://emulatorjs.org/
+web:
+  port: 80
+  public_port: 8164
+services:
+  app:
+    image: lscr.io/linuxserver/emulatorjs:1.9.2
+    lan_ports:
+    - container: 3000
+      host: 8165
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: emulatorjs-config
+    - container: /data
+      appdata: emulatorjs
+    environment:
+      TZ: '{TZ}'

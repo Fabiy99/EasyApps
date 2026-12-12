@@ -1,0 +1,19 @@
+schema: 2
+id: mind
+name: Mind
+category: productivity
+description:
+  de: Erinnerungen mit Push-Benachrichtigungen.
+  en: A simple self hosted reminder platform that uses push to send notifications to your device.
+website: https://casvt.github.io/MIND/
+web:
+  port: 8080
+  public_port: 8143
+services:
+  app:
+    image: mrcas/mind:v1.5.4
+    volumes:
+    - container: /app/db
+      appdata: mind-db
+    environment:
+      TZ: '{TZ}'

@@ -1,0 +1,19 @@
+schema: 2
+id: kiwix-serve
+name: Kiwix Server
+category: books
+description:
+  de: Wikipedia und andere Wissensarchive offline bereitstellen (.zim-Dateien).
+  en: Kiwix Server is a web server for hosting .zim files
+website: https://kiwix.org/
+web:
+  port: 8080
+  public_port: 8169
+services:
+  app:
+    image: ghcr.io/kiwix/kiwix-serve:3.7.0-2
+    volumes:
+    - container: /data
+      appdata: zim
+    command:
+    - '*.zim'

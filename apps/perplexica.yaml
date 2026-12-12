@@ -1,0 +1,19 @@
+schema: 2
+id: perplexica
+name: Perplexica
+category: tools
+description:
+  de: KI-Suchmaschine, die Antworten mit Quellen liefert.
+  en: An AI-powered answering engine
+website: https://github.com/ItzCrazyKns/Vane
+web:
+  port: 3000
+  public_port: 3444
+services:
+  app:
+    image: itzcrazykns1337/vane:v1.12.2
+    volumes:
+    - container: /home/perplexica/data
+      appdata: app_data
+    - container: /home/perplexica/uploads
+      appdata: uploads

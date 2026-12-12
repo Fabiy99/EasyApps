@@ -1,0 +1,17 @@
+schema: 2
+id: ddns-go
+name: ddns-go
+category: network
+description:
+  de: 'Dynamisches DNS: hält deine Domain auf die aktuelle IP-Adresse aktuell.'
+  en: Simple and easy to use DDNS
+website: https://github.com/jeessy2/ddns-go
+web:
+  port: 9876
+  public_port: 9876
+services:
+  app:
+    image: jeessy/ddns-go:v6.17.1
+    volumes:
+    - container: /root
+      appdata: config

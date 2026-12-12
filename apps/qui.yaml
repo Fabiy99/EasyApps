@@ -1,0 +1,31 @@
+schema: 2
+id: qui
+name: Qui
+category: downloads
+description:
+  de: Schnelle, moderne Oberfläche für qBittorrent.
+  en: Fast, modern web interface for qBittorrent
+website: https://getqui.com
+web:
+  port: 7476
+  public_port: 7476
+services:
+  app:
+    image: ghcr.io/autobrr/qui:v1.28.0
+    depends_on:
+    - postgres
+    volumes:
+    - container: /config
+      appdata: qui
+    environment:
+      QUI__DATABASE_ENGINE: postgres
+      QUI__DATABASE_DSN: postgres://qui:qui@qui-postgres:5432/qui?sslmode=disable
+  postgres:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres
+    environment:
+      POSTGRES_USER: qui
+      POSTGRES_PASSWORD: qui
+      POSTGRES_DB: qui

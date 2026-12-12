@@ -1,0 +1,18 @@
+schema: 2
+id: enclosed
+name: Enclosed
+category: security
+description:
+  de: Verschlüsselte Notizen per Link verschicken, die sich selbst löschen.
+  en: Send private and secure notes
+website: https://enclosed.cc/
+web:
+  port: 8787
+  public_port: 8788
+services:
+  app:
+    image: corentinth/enclosed:1.16.1-rootless
+    volumes:
+    - container: /app/.data
+      appdata: data
+    user: 1000:1000

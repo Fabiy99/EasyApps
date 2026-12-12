@@ -1,0 +1,20 @@
+schema: 2
+id: thinkdashboard
+name: ThinkDashboard
+category: tools
+description:
+  de: Leichtes Lesezeichen-Dashboard mit Tastenkürzeln.
+  en: A lightweight, bookmark dashboard with keyboard shortcuts
+website: https://github.com/MatiasDesuu/ThinkDashboard
+web:
+  port: 8080
+  public_port: 8229
+services:
+  app:
+    image: ghcr.io/matiasdesuu/thinkdashboard:v0.7.6
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      PORT: '8080'
+    user: 1000:1000

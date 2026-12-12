@@ -1,0 +1,14 @@
+schema: 2
+id: openspeedtest
+name: OpenSpeedTest
+category: network
+description:
+  de: Geschwindigkeit im Heimnetz messen, ohne Internet.
+  en: HTML5 Network Speed Test Server.
+website: https://github.com/openspeedtest/Speed-Test
+web:
+  port: 3000
+  public_port: 3004
+services:
+  app:
+    image: openspeedtest/latest:v2.0.6

@@ -1,0 +1,30 @@
+schema: 2
+id: snapotter
+name: SnapOtter
+category: tools
+description:
+  de: Bilder, Videos, Audio und PDFs umwandeln und bearbeiten.
+  en: Self-hosted file toolkit for images, video, audio, PDFs, and files
+website: https://snapotter.com
+web:
+  port: 1349
+  public_port: 1349
+login:
+  user: admin
+  password: admin
+services:
+  app:
+    image: snapotter/snapotter:2.2.0
+    volumes:
+    - container: /data
+      appdata: data
+    - container: /tmp/workspace
+      appdata: workspace
+    environment:
+      AUTH_ENABLED: 'true'
+      DEFAULT_USERNAME: admin
+      DEFAULT_PASSWORD: admin
+      MAX_UPLOAD_SIZE_MB: '0'
+      MAX_BATCH_SIZE: '0'
+      CONCURRENT_JOBS: '0'
+      REDIS_MAXMEMORY: 512mb

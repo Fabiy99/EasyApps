@@ -1,0 +1,21 @@
+schema: 2
+id: dumbpad
+name: DumbPad
+category: productivity
+description:
+  de: Einfacher Notizblock, gemeinsam bearbeitbar.
+  en: A notepad with collaborative editing, fuzzy search, & markdown preview
+website: https://github.com/DumbWareio/DumbPad
+web:
+  port: 3000
+  public_port: 8255
+services:
+  app:
+    image: dumbwareio/dumbpad:1.0.4
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      SITE_TITLE: DumbPad
+      BASE_URL: http://{HOSTNAME}.local:3000
+    user: 1000:1000

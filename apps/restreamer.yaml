@@ -1,0 +1,29 @@
+schema: 2
+id: restreamer
+name: Restreamer
+category: media
+description:
+  de: Videostreams empfangen und an YouTube, Twitch und Co. weiterleiten.
+  en: An easy to use open source video server
+website: https://datarhei.com/
+web:
+  port: 8080
+  public_port: 8135
+services:
+  app:
+    image: datarhei/restreamer:2.12.0
+    lan_ports:
+    - container: 1936
+      host: 1936
+      protocol: tcp
+    - container: 6000
+      host: 6000
+      protocol: udp
+    volumes:
+    - container: /core/config
+      appdata: config
+    - container: /core/data
+      appdata: data
+    environment:
+      PUID: '1000'
+      PGID: '1000'

@@ -1,0 +1,23 @@
+schema: 2
+id: beaverhabittracker
+name: BeaverHabitTracker
+category: productivity
+description:
+  de: Gewohnheiten festhalten, ohne Ziele und Druck.
+  en: A self-hosted, goal-free habit tracking tool.
+website: https://beaverhabits.com/
+web:
+  port: 8080
+  public_port: 15580
+services:
+  app:
+    image: daya0576/beaverhabits:0.9.1
+    volumes:
+    - container: /app/.user
+      appdata: data
+    environment:
+      HABITS_STORAGE: USER_DISK
+      TRUSTED_LOCAL_EMAIL: your@email.com
+      INDEX_HABIT_DATE_COLUMNS: '5'
+      ENABLE_IOS_STANDALONE: 'true'
+    user: 1000:1000

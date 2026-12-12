@@ -1,0 +1,19 @@
+schema: 2
+id: peanut
+name: PeaNUT
+category: monitoring
+description:
+  de: USV überwachen und bei Stromausfall benachrichtigen (NUT).
+  en: UPS monitoring and power outage notification system
+website: https://github.com/brandawg93/peanut
+web:
+  port: 8080
+  public_port: 8084
+services:
+  app:
+    image: brandawg93/peanut:6.0.0
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      WEB_PORT: '8080'

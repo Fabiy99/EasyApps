@@ -1,0 +1,44 @@
+schema: 2
+id: syslog-ng
+name: Syslog-ng
+category: monitoring
+description:
+  de: Zentraler Syslog-Server mit Live-Ansicht im Browser.
+  en: Centralized syslog server with real-time web UI
+website: https://www.syslog-ng.com/
+web:
+  port: 8080
+  public_port: 5142
+services:
+  app:
+    image: rickraven/logdy:0.17.1
+    depends_on:
+    - syslog
+    volumes:
+    - container: /data
+      appdata: logs
+      readonly: true
+    environment:
+      LOGDY_MODE: follow
+      LOGDY_FOLLOW_FILES: /data/*.log
+      LOGDY_PASS: '{SECRET_APP_PASSWORD}'
+    user: 1000:1000
+  syslog:
+    image: linuxserver/syslog-ng:4.10.2
+    lan_ports:
+    - container: 5514
+      host: 514
+      protocol: udp
+    - container: 6601
+      host: 601
+      protocol: tcp
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /var/log
+      appdata: logs
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: '{TZ}'
+    user: 1000:1000

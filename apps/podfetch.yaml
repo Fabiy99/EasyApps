@@ -1,0 +1,30 @@
+schema: 2
+id: podfetch
+name: PodFetch
+category: media
+description:
+  de: Podcasts abonnieren, herunterladen und anhören.
+  en: A sleek and efficient podcast downloader.
+website: https://podfetch-docs.samtv.fyi/
+web:
+  port: 8000
+  public_port: 8177
+login:
+  user: admin
+  password: '{SECRET_PODFETCH_PASSWORD}'
+services:
+  app:
+    image: samuel19982/podfetch:v6.1.0
+    volumes:
+    - container: /app/db
+      appdata: podfetch-db
+    - container: /app/podcasts
+      share: podcasts
+    environment:
+      BASIC_AUTH: 'true'
+      USERNAME: admin
+      PASSWORD: '{SECRET_PODFETCH_PASSWORD}'
+      POLLING_INTERVAL: '60'
+      SERVER_URL: http://{HOSTNAME}.local:8177
+      PODINDEX_API_KEY: ''
+      PODINDEX_API_SECRET: ''

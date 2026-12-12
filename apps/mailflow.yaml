@@ -1,0 +1,52 @@
+schema: 2
+id: mailflow
+name: MailFlow
+category: communication
+description:
+  de: Webmail für mehrere E-Mail-Konten.
+  en: Unified self-hosted webmail client
+website: https://mailflow.sh
+web:
+  port: 80
+  public_port: 3395
+services:
+  app:
+    image: ghcr.io/maathimself/mailflow-frontend:4.5.3
+    depends_on:
+    - backend
+    environment:
+      TLS_MODE: 'off'
+      BACKEND_HOST: backend
+  backend:
+    image: ghcr.io/maathimself/mailflow-backend:4.5.3
+    depends_on:
+    - postgres
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      APP_URL: http://{HOSTNAME}.local:3395
+      FRONTEND_URL: http://{HOSTNAME}.local:3395
+      SESSION_SECRET: '{SECRET_APP_SEED}'
+      ENCRYPTION_KEY: '{SECRET_APP_SEED}'
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_NAME: mailflow
+      DB_USER: mailflow
+      DB_PASSWORD: mailflow
+      GOOGLE_CLIENT_ID: ''
+      GOOGLE_CLIENT_SECRET: ''
+      VAPID_PUBLIC_KEY: ''
+      VAPID_PRIVATE_KEY: ''
+      VAPID_SUBJECT: ''
+      IMAP_MAX_PERSISTENT_PER_HOST: ''
+      TRUST_PROXY_HOPS: '2'
+  postgres:
+    image: postgres:16.16-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres
+    environment:
+      POSTGRES_DB: mailflow
+      POSTGRES_USER: mailflow
+      POSTGRES_PASSWORD: mailflow
+    user: 1000:1000

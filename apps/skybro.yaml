@@ -1,0 +1,24 @@
+schema: 2
+id: skybro
+name: SkyBro
+category: tools
+description:
+  de: Flugzeuge, Satelliten, Wetter und Sternenhimmel live verfolgen.
+  en: Live aircraft, satellite, weather & astronomy tracker
+website: https://github.com/xDeeKay/SkyBro
+web:
+  port: 5000
+  public_port: 7437
+services:
+  app:
+    image: xdeekay/skybro-dashboard:1.6.2
+    depends_on:
+    - tracker
+    volumes:
+    - container: /data
+      appdata: data
+  tracker:
+    image: xdeekay/skybro-tracker:1.6.2
+    volumes:
+    - container: /data
+      appdata: data

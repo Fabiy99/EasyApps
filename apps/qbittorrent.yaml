@@ -11,7 +11,7 @@ notes:
 web: {port: 8080, public_port: 8090}
 services:
   app:
-    image: ghcr.io/linuxserver/qbittorrent:version-5.3.0_v2.1.2
+    image: qbittorrentofficial/qbittorrent-nox:5.3.1-1
     lan_ports:
       - {container: 6881, host: 6881, protocol: tcp}
       - {container: 6881, host: 6881, protocol: udp}
@@ -22,5 +22,6 @@ services:
       PUID: "{PUID}"
       PGID: "{PGID}"
       TZ: "{TZ}"
-      WEBUI_PORT: "8080"
-      TORRENTING_PORT: "6881"
+      QBT_LEGAL_NOTICE: "confirm"
+      QBT_WEBUI_PORT: "8080"
+      QBT_TORRENTING_PORT: "6881"

@@ -1,0 +1,23 @@
+schema: 2
+id: wingfit
+name: Wingfit
+category: productivity
+description:
+  de: Schlichte Fitness-App für Training und Fortschritt.
+  en: An open-source minimalist fitness app
+website: https://wingfit.fr/
+web:
+  port: 8000
+  public_port: 8950
+services:
+  app:
+    image: ghcr.io/itskovacs/wingfit:5.3.1
+    volumes:
+    - container: /app/storage
+      appdata: data
+    command:
+    - fastapi
+    - run
+    - /app/wingfit/main.py
+    - --host
+    - 0.0.0.0

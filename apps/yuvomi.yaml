@@ -1,0 +1,27 @@
+schema: 2
+id: yuvomi
+name: Yuvomi
+category: home
+description:
+  de: 'Familienplaner: Kalender, Aufgaben, Einkauf, Essen und Budget.'
+  en: 'Family planner: calendar, tasks, shopping, meals and budget.'
+website: https://github.com/ulsklyc/yuvomi
+web:
+  port: 3000
+  public_port: 8182
+services:
+  app:
+    image: ghcr.io/ulsklyc/yuvomi:2.99.0
+    volumes:
+    - container: /data
+      appdata: app
+    - container: /backups
+      appdata: backups
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      DB_PATH: /data/yuvomi.db
+      BACKUP_DIR: /backups
+      SESSION_SECRET: '{SECRET_APP_SEED}'
+      DB_ENCRYPTION_KEY: '{SECRET_APP_SEED}'
+      SESSION_SECURE: 'false'

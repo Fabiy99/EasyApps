@@ -1,0 +1,21 @@
+schema: 2
+id: label-studio
+name: Label Studio
+category: development
+description:
+  de: 'Daten für KI-Training beschriften: Bilder, Texte, Audio.'
+  en: Label Studio is an open source data labeling tool. It lets you label data types like audio, text, images, videos, and time series with a simple and straightforward UI and export to various model formats. It can be used to prepare raw data or improve existing training data to get more accurate ML models.
+website: https://labelstud.io/
+web:
+  port: 8080
+  public_port: 3080
+services:
+  app:
+    image: heartexlabs/label-studio:1.23.0
+    volumes:
+    - container: /label-studio/data
+      appdata: data
+    environment:
+      PGID: '{PGID}'
+      PUID: '{PUID}'
+      TZ: '{TZ}'

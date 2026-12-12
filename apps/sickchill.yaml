@@ -1,0 +1,20 @@
+schema: 2
+id: sickchill
+name: Sickchill
+category: downloads
+description:
+  de: Serien automatisch verwalten und herunterladen.
+  en: Automatic video library manager for TV Shows
+website: https://sickchill.github.io
+web:
+  port: 8081
+  public_port: 8087
+services:
+  app:
+    image: ghcr.io/sickchill/sickchill:2026.12.12
+    volumes:
+      - {container: /data, appdata: config}
+      - {container: /downloads, share: downloads}
+      - {container: /tv, share: media}
+    environment:
+      TZ: "{TZ}"

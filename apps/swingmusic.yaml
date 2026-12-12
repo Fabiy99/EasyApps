@@ -1,0 +1,19 @@
+schema: 2
+id: swingmusic
+name: Swing Music
+category: media
+description:
+  de: Schön gestalteter Musik-Streaming-Server.
+  en: Swing Music is a beautifully designed, self-hosted music streaming server. Like a cooler Spotify ... but bring your own music.
+website: https://swingmx.com
+web:
+  port: 1970
+  public_port: 1970
+services:
+  app:
+    image: ghcr.io/swingmx/swingmusic:v2.1.4
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /music
+      share: music

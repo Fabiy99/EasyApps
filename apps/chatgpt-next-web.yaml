@@ -1,0 +1,21 @@
+schema: 2
+id: chatgpt-next-web
+name: ChatGPT Next Web
+category: tools
+description:
+  de: Oberfläche für ChatGPT und andere KI-Modelle, braucht einen API-Schlüssel.
+  en: A well-designed cross-platform ChatGPT UI.
+website: https://nextchat.club
+web:
+  port: 3000
+  public_port: 3002
+services:
+  app:
+    image: yidadaa/chatgpt-next-web:v2.16.1
+    environment:
+      PGID: '{PGID}'
+      PUID: '{PUID}'
+      TZ: '{TZ}'
+      CODE: ''
+      PROXY_URL: ''
+      BASE_URL: https://api.openai.com

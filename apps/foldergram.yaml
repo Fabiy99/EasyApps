@@ -1,0 +1,26 @@
+schema: 2
+id: foldergram
+name: Foldergram
+category: photos
+description:
+  de: Fotoordner als privater Instagram-Feed.
+  en: A private Instagram-style feed for your memories
+website: https://foldergram.app/
+web:
+  port: 4141
+  public_port: 4141
+services:
+  app:
+    image: ghcr.io/foldergram/foldergram:1.4.2
+    volumes:
+    - container: /app/data/gallery
+      appdata: gallery
+    - container: /app/data/db
+      appdata: db
+    - container: /app/data/thumbnails
+      appdata: thumbnails
+    - container: /app/data/previews
+      appdata: previews
+    environment:
+      IMAGE_DETAIL_SOURCE: preview
+      DERIVATIVE_MODE: eager

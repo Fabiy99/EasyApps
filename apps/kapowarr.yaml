@@ -1,0 +1,21 @@
+schema: 2
+id: kapowarr
+name: Kapowarr
+category: downloads
+description:
+  de: Comic-Sammlung verwalten und automatisch ergänzen, wie Sonarr für Comics.
+  en: Kapowarr is a software to build and manage a comic book library, fitting in the *arr suite of software.
+website: https://casvt.github.io/Kapowarr/
+web:
+  port: 5656
+  public_port: 8194
+services:
+  app:
+    image: mrcas/kapowarr:v1.3.2
+    volumes:
+    - container: /app/db
+      appdata: kapowarr-db
+    - container: /app/temp_downloads
+      share: kapowarr
+    - container: /media
+      share: media

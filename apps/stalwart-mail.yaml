@@ -1,0 +1,36 @@
+schema: 2
+id: stalwart-mail
+name: Stalwart Mail
+category: communication
+description:
+  de: Kompletter Mailserver mit IMAP, SMTP und JMAP.
+  en: Open-source mail server solution with JMAP, IMAP4, and SMTP support
+website: https://stalw.art
+web:
+  port: 8080
+  public_port: 8677
+services:
+  app:
+    image: ghcr.io/stalwartlabs/stalwart:v0.16.27
+    lan_ports:
+    - container: 25
+      host: 25
+      protocol: tcp
+    - container: 143
+      host: 143
+      protocol: tcp
+    - container: 465
+      host: 465
+      protocol: tcp
+    - container: 587
+      host: 587
+      protocol: tcp
+    - container: 993
+      host: 993
+      protocol: tcp
+    - container: 4190
+      host: 4190
+      protocol: tcp
+    volumes:
+    - container: /opt/stalwart-mail
+      appdata: data

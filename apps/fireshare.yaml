@@ -1,0 +1,33 @@
+schema: 2
+id: fireshare
+name: Fireshare
+category: media
+description:
+  de: Eigene Videos und Spielclips per Link teilen.
+  en: Self host your media and share with unique links
+website: https://fireshare.net/
+web:
+  port: 80
+  public_port: 8140
+login:
+  user: admin
+  password: '{SECRET_FIRESHARE_PASSWORD}'
+services:
+  app:
+    image: shaneisrael/fireshare:1.9.8
+    volumes:
+    - container: /data
+      appdata: fireshare_data
+    - container: /processed
+      appdata: fireshare_processed
+    - container: /videos
+      share: fireshare_videos
+    - container: /images
+      share: fireshare_images
+    environment:
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: '{SECRET_FIRESHARE_PASSWORD}'
+      SECRET_KEY: '{SECRET_FIRESHARE_SECRET_KEY}'
+      MINUTES_BETWEEN_VIDEO_SCANS: '5'
+      PUID: '1000'
+      PGID: '1000'

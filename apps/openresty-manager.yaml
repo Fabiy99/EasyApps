@@ -1,0 +1,35 @@
+schema: 2
+id: openresty-manager
+name: OpenResty Manager
+category: network
+description:
+  de: Reverse-Proxy mit Oberfläche, um Dienste nach außen freizugeben.
+  en: Expose your services easily and securely
+website: https://om.uusec.com/
+web:
+  port: 34567
+  public_port: 34567
+login:
+  password: '#Passw0rd'
+  user: admin
+services:
+  app:
+    image: uusec/openresty-manager:2.4.8
+    lan_ports:
+    - container: 443
+      host: 3443
+      protocol: tcp
+    volumes:
+    - container: /opt/om/acme
+      appdata: acme
+    - container: /opt/om/data
+      appdata: data
+    - container: /opt/om/nginx/conf
+      appdata: conf
+    - container: /opt/om/nginx/logs
+      appdata: logs
+    environment:
+      OM_USE_HTTPS: 'no'
+      NGINX_RESOLVER: resolver 127.0.0.11 valid=30s ipv6=off local=on;
+      PUID: '1000'
+      PGID: '1000'

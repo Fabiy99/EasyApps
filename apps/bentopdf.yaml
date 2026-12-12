@@ -1,0 +1,18 @@
+schema: 2
+id: bentopdf
+name: BentoPDF
+category: productivity
+description:
+  de: 'PDF-Werkzeugkasten: zusammenfügen, teilen, umwandeln, alles lokal.'
+  en: Privacy-first, self-hosted PDF toolkit
+website: https://bentopdf.com
+web:
+  port: 8080
+  public_port: 3000
+services:
+  app:
+    image: ghcr.io/alam00000/bentopdf-simple:2.8.8
+    environment:
+      PUID: '{PUID}'
+      PGID: '{PGID}'
+      DISABLE_IPV6: 'false'

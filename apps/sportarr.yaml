@@ -1,0 +1,22 @@
+schema: 2
+id: sportarr
+name: Sportarr
+category: downloads
+description:
+  de: Sportereignisse automatisch verwalten, wie Sonarr für Sport.
+  en: Sports event manager for Usenet and BitTorrent
+website: https://sportarr.net
+web:
+  port: 1867
+  public_port: 1867
+services:
+  app:
+    image: sportarr/sportarr:4.1.13.1123
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /downloads
+      share: downloads
+    environment:
+      PUID: '1000'
+      PGID: '1000'

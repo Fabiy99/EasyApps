@@ -1,0 +1,35 @@
+schema: 2
+id: blinko
+name: Blinko
+category: productivity
+description:
+  de: Notizen als Karten, mit KI-Suche.
+  en: Blinko is an AI-powered card note-taking project. Designed for individuals who want to quickly capture and organize their fleeting thoughts. Blinko allows users to seamlessly jot down ideas the moment they strike, ensuring that no spark of creativity is lost.
+website: https://blinko.space/
+web:
+  port: 1111
+  public_port: 1111
+services:
+  app:
+    image: blinkospace/blinko:1.8.7
+    depends_on:
+    - blinko-postgres
+    volumes:
+    - container: /app/.blinko
+      appdata: blinko_data
+    environment:
+      NODE_ENV: production
+      NEXTAUTH_URL: http://{HOSTNAME}.local:1111
+      NEXT_PUBLIC_BASE_URL: http://{HOSTNAME}.local:1111
+      NEXTAUTH_SECRET: '{SECRET_P1}'
+      DATABASE_URL: postgresql://postgres:{SECRET_P2}@blinko-postgres:5432/postgres
+  blinko-postgres:
+    image: postgres:14.25
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres_data
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '{SECRET_P2}'
+      TZ: '{TZ}'

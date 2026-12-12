@@ -5,15 +5,9 @@ category: network
 description:
   de: "Geschwindigkeitstest für das eigene Netz."
   en: "Speed test for your own network."
-web: {port: 80, public_port: 8285}
-login: {password: "{SECRET_ADMIN}"}
+web: {port: 8080, public_port: 8285}
 services:
   app:
-    image: ghcr.io/linuxserver/librespeed:version-v6.3.1
-    volumes:
-      - {container: /config, appdata: config}
+    image: ghcr.io/librespeed/speedtest:6.3.2
     environment:
-      PUID: "{PUID}"
-      PGID: "{PGID}"
-      TZ: "{TZ}"
-      PASSWORD: "{SECRET_ADMIN}"
+      MODE: "standalone"

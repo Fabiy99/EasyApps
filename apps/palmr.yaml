@@ -1,0 +1,20 @@
+schema: 2
+id: palmr
+name: Palmr
+category: cloud
+description:
+  de: Dateien verschicken und empfangen, Alternative zu WeTransfer.
+  en: Open-Source File Transfer
+website: https://palmr.kyantech.com.br/
+web:
+  port: 5487
+  public_port: 8075
+services:
+  app:
+    image: kyantech/palmr:v3.3.2-beta
+    volumes:
+    - container: /app/server
+      appdata: data
+    environment:
+      PALMR_UID: '1000'
+      PALMR_GID: '1000'

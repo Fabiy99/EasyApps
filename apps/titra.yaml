@@ -1,0 +1,28 @@
+schema: 2
+id: titra
+name: Titra
+category: productivity
+description:
+  de: Einfache Zeiterfassung für Projekte.
+  en: A simple time tracker for teams
+website: https://titra.io/
+web:
+  port: 3000
+  public_port: 3471
+services:
+  app:
+    image: titraio/titra:v1.2.1
+    depends_on:
+    - titra-mongodb
+    environment:
+      ROOT_URL: http://{HOSTNAME}.local:3471
+      MONGO_URL: mongodb://titra:{SECRET_APP_SEED}@titra-mongodb:27017/titra?authSource=admin&directConnection=true
+      PORT: '3000'
+  titra-mongodb:
+    image: mongo:8.0.38
+    volumes:
+    - container: /data/db
+      appdata: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: titra
+      MONGO_INITDB_ROOT_PASSWORD: '{SECRET_APP_SEED}'

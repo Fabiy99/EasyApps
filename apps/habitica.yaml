@@ -1,0 +1,37 @@
+schema: 2
+id: habitica
+name: Habitica
+category: productivity
+description:
+  de: Gewohnheiten und Aufgaben als Rollenspiel.
+  en: An RPG for your life
+website: https://habitica.com/
+web:
+  port: 3000
+  public_port: 3944
+services:
+  app:
+    image: awinterstein/habitica-server:5.53.1
+    depends_on:
+    - mongo
+    environment:
+      NODE_DB_URI: mongodb://mongo/habitica
+      BASE_URL: http://{HOSTNAME}.local:3944
+      INVITE_ONLY: 'false'
+    command:
+    - sh
+    - -c
+    - 'perl -0pi -e ''s/upgradeInsecureRequests: IS_PROD \? \[\] : null,?/upgradeInsecureRequests: null/g'' /var/lib/habitica/website/server/middlewares/index.js /var/lib/habitica/website/transpiled-babel/middlewares/index.js && printenv | grep -v ''no_proxy'' >> /etc/environment && /etc/init.d/cron start && node /var/lib/habitica/website/transpiled-babel/index.js'
+  mongo:
+    image: mongo:8.0.11
+    volumes:
+    - container: /data/db
+      appdata: db
+    - container: /data/configdb
+      appdata: dbconf
+    command:
+    - --replSet
+    - rs
+    - --bind_ip_all
+    - --port
+    - '27017'

@@ -1,0 +1,25 @@
+schema: 2
+id: pdfding
+name: PdfDing
+category: productivity
+description:
+  de: PDFs sammeln, lesen und mit Anmerkungen versehen.
+  en: Selfhosted PDF manager, viewer and editor
+website: https://www.pdfding.com
+web:
+  port: 8000
+  public_port: 8003
+services:
+  app:
+    image: mrmn/pdfding:v1.7.2
+    volumes:
+    - container: /home/nonroot/pdfding/db
+      appdata: db
+    - container: /home/nonroot/pdfding/media
+      appdata: media
+    environment:
+      HOST_NAME: '*'
+      SECRET_KEY: '{SECRET_P1}'
+      CSRF_COOKIE_SECURE: 'FALSE'
+      SESSION_COOKIE_SECURE: 'FALSE'
+      DEBUG: 'FALSE'

@@ -1,0 +1,20 @@
+schema: 2
+id: filedrop
+name: FileDrop
+category: cloud
+description:
+  de: Dateien direkt zwischen Geräten im Netzwerk austauschen.
+  en: FileDrop is a free, open source file sharing service
+web:
+  port: 8000
+  public_port: 8002
+services:
+  app:
+    image: noecl/filedrop:1.0.1
+    volumes:
+    - container: /var/file_drop_files
+      appdata: data
+    environment:
+      PGID: '{PGID}'
+      PUID: '{PUID}'
+      TZ: '{TZ}'

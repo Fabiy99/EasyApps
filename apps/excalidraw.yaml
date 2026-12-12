@@ -1,0 +1,21 @@
+schema: 2
+id: excalidraw
+name: Excalidraw
+category: productivity
+description:
+  de: Whiteboard für Skizzen und Diagramme im Handzeichen-Stil.
+  en: An open source virtual hand-drawn style whiteboard
+website: https://excalidraw.com/
+web:
+  port: 80
+  public_port: 4422
+services:
+  app:
+    image: ghcr.io/ozencb/excalidraw-persist:0.18.0-persist.7
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      PORT: '4000'
+      NODE_ENV: production
+      DB_PATH: /app/data/database.sqlite

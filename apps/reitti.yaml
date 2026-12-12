@@ -1,0 +1,49 @@
+schema: 2
+id: reitti
+name: Reitti
+category: productivity
+description:
+  de: Eigene Standortverläufe aufzeichnen und auswerten.
+  en: A location tracking and analysis application
+website: https://www.dedicatedcode.com/projects/reitti/overview/
+web:
+  port: 8080
+  public_port: 8744
+login:
+  user: admin
+services:
+  app:
+    image: dedicatedcode/reitti:5.13.4
+    depends_on:
+    - postgis
+    - redis
+    - tile-cache
+    volumes:
+    - container: /data
+      appdata: app
+    environment:
+      POSTGIS_USER: reitti
+      POSTGIS_PASSWORD: reitti
+      POSTGIS_DB: reittidb
+      POSTGIS_HOST: postgis
+  postgis:
+    image: imresamu/postgis:17-3.5-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgis
+    environment:
+      POSTGRES_USER: reitti
+      POSTGRES_PASSWORD: reitti
+      POSTGRES_DB: reittidb
+    user: 1000:1000
+  redis:
+    image: redis:7.4.9-alpine
+    volumes:
+    - container: /data
+      appdata: redis
+    user: 1000:1000
+  tile-cache:
+    image: dedicatedcode/reitti-tile-cache:5.13.4
+    volumes:
+    - container: /var/cache/nginx
+      appdata: title-cache

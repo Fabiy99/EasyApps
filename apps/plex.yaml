@@ -1,0 +1,28 @@
+schema: 3
+id: plex
+name: Plex
+category: media
+description:
+  de: Bekannter Medienserver für Filme, Serien und Musik, mit Apps für fast jedes Gerät.
+  en: Popular media server for movies, shows and music, with apps for almost every device.
+website: https://www.plex.tv/
+notes:
+  de: Beim ersten Öffnen mit deinem Plex-Konto anmelden. Klappt das nicht, öffne /web an der Adresse und folge der Einrichtung.
+  en: Sign in with your Plex account on first start.
+web:
+  port: 32400
+  public_port: 32400
+services:
+  app:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    gpu: true
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /data
+      share: media
+    environment:
+      TZ: '{TZ}'
+      PLEX_UID: '{PUID}'
+      PLEX_GID: '{PGID}'
+      ADVERTISE_IP: http://{HOSTNAME}.local:32400/

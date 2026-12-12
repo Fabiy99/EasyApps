@@ -1,0 +1,19 @@
+schema: 2
+id: transmute
+name: Transmute
+category: tools
+description:
+  de: Dateien in andere Formate umwandeln.
+  en: Convert files into other formats.
+website: https://transmute.sh/
+web:
+  port: 3313
+  public_port: 3313
+services:
+  app:
+    image: ghcr.io/transmute-app/transmute:2.3.0
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      AUTH_SECRET_KEY: '{SECRET_APP_SEED}'

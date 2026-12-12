@@ -1,0 +1,24 @@
+schema: 2
+id: donetick
+name: Donetick
+category: productivity
+description:
+  de: Aufgaben und Haushaltspflichten für die Familie verteilen.
+  en: An intelligent way to organize tasks and chores
+website: https://donetick.com/
+web:
+  port: 2021
+  public_port: 8121
+services:
+  app:
+    image: donetick/donetick:v0.1.91
+    volumes:
+    - container: /donetick-data
+      appdata: app
+    - container: /config
+      appdata: config
+    environment:
+      DT_ENV: selfhosted
+      DT_JWT_SECRET: '{SECRET_APP_SEED}'
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+    user: 1000:1000

@@ -1,0 +1,27 @@
+schema: 2
+id: calibre-web-automated
+name: Calibre-Web Automated
+category: books
+description:
+  de: E-Book-Bibliothek mit automatischem Import und Umwandlung.
+  en: An automated, all-in-one e-book library
+website: https://github.com/crocodilestick/Calibre-Web-Automated
+web:
+  port: 8083
+  public_port: 8188
+login:
+  password: admin123
+  user: admin
+services:
+  app:
+    image: crocodilestick/calibre-web-automated:v4.0.8
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /cwa-book-ingest
+      appdata: book-ingest
+    - container: /calibre-library
+      appdata: calibre-library
+    environment:
+      PUID: '1000'
+      PGID: '1000'

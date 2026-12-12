@@ -1,0 +1,37 @@
+schema: 2
+id: kitchenowl
+name: KitchenOwl
+category: home
+description:
+  de: Einkaufsliste und Rezepte für den Haushalt.
+  en: A grocery list and recipe manager
+website: https://kitchenowl.org/
+web:
+  port: 8080
+  public_port: 8474
+services:
+  app:
+    image: tombursch/kitchenowl:v0.9.1
+    depends_on:
+    - db
+    volumes:
+    - container: /data
+      appdata: kitchenowl_files
+    environment:
+      JWT_SECRET_KEY: '{SECRET_APP_PASSWORD}'
+      DB_DRIVER: postgresql
+      DB_HOST: db
+      DB_NAME: kitchenowl
+      DB_USER: kitchenowl
+      DB_PASSWORD: password
+    user: 1000:1000
+  db:
+    image: postgres:17.4
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: kitchenowl_db
+    environment:
+      POSTGRES_DB: kitchenowl
+      POSTGRES_USER: kitchenowl
+      POSTGRES_PASSWORD: password
+    user: 1000:1000

@@ -1,0 +1,22 @@
+schema: 2
+id: zoraxy
+name: Zoraxy
+category: network
+description:
+  de: Reverse-Proxy mit automatischen Zertifikaten und Oberfläche.
+  en: An efficient reverse proxy server with automated SSL management
+website: https://zoraxy.aroz.org/
+web:
+  port: 8000
+  public_port: 8400
+services:
+  app:
+    image: zoraxydocker/zoraxy:v3.3.5
+    volumes:
+    - container: /opt/zoraxy/config
+      appdata: config
+    environment:
+      FASTGEOIP: 'false'
+      ZEROTIER: 'false'
+      DOCKER: 'false'
+      NOAUTH: 'true'

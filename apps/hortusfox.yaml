@@ -1,0 +1,50 @@
+schema: 2
+id: hortusfox
+name: HortusFox
+category: home
+description:
+  de: 'Pflanzen verwalten: Gießen, Pflege und Standorte.'
+  en: A collaborative plant tracking and management application
+website: https://www.hortusfox.com/
+web:
+  port: 80
+  public_port: 8838
+login:
+  user: umbrel@umbrel.local
+services:
+  app:
+    image: ghcr.io/danielbrendel/hortusfox-web:v6.4
+    depends_on:
+    - db
+    volumes:
+    - container: /var/www/html/public/img
+      appdata: images
+    - container: /var/www/html/public/attachments
+      appdata: attachments
+    - container: /var/www/html/app/logs
+      appdata: logs
+    - container: /var/www/html/public/backup
+      appdata: backup
+    - container: /var/www/html/public/themes
+      appdata: themes
+    - container: /var/www/html/app/migrations
+      appdata: migrate
+    environment:
+      APP_ADMIN_EMAIL: umbrel@umbrel.local
+      APP_ADMIN_PASSWORD: '{SECRET_APP_PASSWORD}'
+      DB_HOST: db
+      DB_PORT: '3306'
+      DB_DATABASE: hortusfox
+      DB_USERNAME: user
+      DB_PASSWORD: password
+      DB_CHARSET: utf8mb4
+  db:
+    image: mariadb:11.4.7
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db_data
+    environment:
+      MYSQL_ROOT_PASSWORD: my-secret-pw
+      MYSQL_DATABASE: hortusfox
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password

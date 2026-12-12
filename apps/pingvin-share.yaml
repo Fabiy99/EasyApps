@@ -1,0 +1,19 @@
+schema: 2
+id: pingvin-share
+name: Pingvin Share X
+category: cloud
+description:
+  de: Dateien per Link teilen, wie WeTransfer.
+  en: Self-hosted file sharing platform
+website: https://smp46.github.io/pingvin-share-x/introduction
+web:
+  port: 3000
+  public_port: 8654
+services:
+  app:
+    image: ghcr.io/smp46/pingvin-share-x:v2.2.1
+    volumes:
+    - container: /opt/app/backend/data
+      appdata: data
+    - container: /opt/app/frontend/public/img
+      appdata: images

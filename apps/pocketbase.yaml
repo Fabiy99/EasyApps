@@ -1,0 +1,17 @@
+schema: 2
+id: pocketbase
+name: PocketBase
+category: development
+description:
+  de: 'Komplettes Backend in einer Datei: Datenbank, Anmeldung, Dateien.'
+  en: Open Source realtime backend in 1 file
+website: https://pocketbase.io
+web:
+  port: 8090
+  public_port: 8098
+services:
+  app:
+    image: argonptg/pocketbase:0.26.6
+    volumes:
+    - container: /pb_data
+      appdata: pb_data

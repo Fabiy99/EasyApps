@@ -1,0 +1,19 @@
+schema: 2
+id: iobroker
+name: ioBroker
+category: home
+description:
+  de: Smart-Home-Zentrale mit sehr vielen Adaptern.
+  en: Connect everything. Automate anything.
+website: https://www.iobroker.net/
+web:
+  port: 8081
+  public_port: 8105
+services:
+  app:
+    image: iobroker/iobroker:v12.0.0
+    volumes:
+    - container: /opt/iobroker
+      appdata: data
+    environment:
+      IOB_ADMINPORT: '8081'

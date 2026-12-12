@@ -1,0 +1,26 @@
+schema: 2
+id: flatnotes
+name: flatnotes
+category: productivity
+description:
+  de: Markdown-Notizen ohne Datenbank, einfach als Dateien.
+  en: A self-hosted, database-less markdown note-taking app
+website: https://github.com/dullage/flatnotes
+web:
+  port: 8080
+  public_port: 8523
+login:
+  user: admin
+services:
+  app:
+    image: dullage/flatnotes:v5.5.5
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      FLATNOTES_AUTH_TYPE: password
+      FLATNOTES_USERNAME: admin
+      FLATNOTES_PASSWORD: '{SECRET_APP_PASSWORD}'
+      FLATNOTES_SECRET_KEY: '{SECRET_APP_SEED}'

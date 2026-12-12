@@ -1,0 +1,23 @@
+schema: 2
+id: trip
+name: Trip
+category: productivity
+description:
+  de: Reisen planen und Orte auf der Karte sammeln.
+  en: Minimalist Map Tracker and Trip Planner
+website: https://itskovacs-trip.netlify.app/
+web:
+  port: 8000
+  public_port: 8980
+services:
+  app:
+    image: ghcr.io/itskovacs/trip:1.50.1
+    volumes:
+    - container: /app/storage
+      appdata: app
+    command:
+    - fastapi
+    - run
+    - /app/trip/main.py
+    - --host
+    - 0.0.0.0

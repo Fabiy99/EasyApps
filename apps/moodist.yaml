@@ -1,0 +1,14 @@
+schema: 2
+id: moodist
+name: Moodist
+category: media
+description:
+  de: Hintergrundgeräusche zum Konzentrieren und Entspannen.
+  en: Ambient sounds for focus and calm.
+website: https://moodist.mvze.net/
+web:
+  port: 8080
+  public_port: 8221
+services:
+  app:
+    image: ghcr.io/remvze/moodist:v3.1.1

@@ -1,0 +1,17 @@
+schema: 2
+id: webcheck
+name: WebCheck
+category: network
+description:
+  de: 'Webseiten untersuchen: DNS, Zertifikate, Sicherheit und mehr.'
+  en: An all-in-one Open Source Intelligence tool for analyzing any website
+website: https://web-check.xyz/
+web:
+  port: 3000
+  public_port: 3093
+services:
+  app:
+    image: ghcr.io/lissy93/web-check:2.4.0
+    volumes:
+    - container: /app/data
+      appdata: data

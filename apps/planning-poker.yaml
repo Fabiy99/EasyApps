@@ -1,0 +1,17 @@
+schema: 2
+id: planning-poker
+name: Planning Poker
+category: development
+description:
+  de: Planning Poker für Scrum-Teams.
+  en: Online planning poker for scrum master.
+website: https://github.com/axeleroy/self-host-planning-poker
+web:
+  port: 8000
+  public_port: 8880
+services:
+  app:
+    image: axeleroy/self-host-planning-poker:1.2.1
+    volumes:
+    - container: /data
+      appdata: data

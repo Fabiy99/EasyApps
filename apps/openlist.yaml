@@ -1,0 +1,23 @@
+schema: 2
+id: openlist
+name: OpenList
+category: cloud
+description:
+  de: Cloud-Speicher wie Google Drive oder OneDrive als eine Dateiliste einbinden.
+  en: Mount your cloud drive on your home NAS
+website: https://oplist.org/
+web:
+  port: 5244
+  public_port: 5245
+login:
+  password: '{SECRET_P1}'
+services:
+  app:
+    image: openlistteam/openlist:v4.2.2
+    volumes:
+    - container: /opt/openlist/data
+      appdata: data
+    environment:
+      UMASK: '022'
+      OPENLIST_ADMIN_PASSWORD: '{SECRET_P1}'
+    user: 999:1000

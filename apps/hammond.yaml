@@ -1,0 +1,21 @@
+schema: 2
+id: hammond
+name: Hammond
+category: productivity
+description:
+  de: 'Fahrzeugbuch: Tanken, Kosten und Wartung im Blick.'
+  en: Self hosted vehicle and expense management system. Like Clarkson, but better
+website: https://github.com/alfhou/hammond
+web:
+  port: 3000
+  public_port: 8185
+services:
+  app:
+    image: alfhou/hammond:v0.0.24
+    volumes:
+    - container: /config
+      appdata: config
+    - container: /assets
+      appdata: assets
+    environment:
+      TZ: '{TZ}'

@@ -1,0 +1,19 @@
+schema: 2
+id: flightlog
+name: Flightlog
+category: productivity
+description:
+  de: Persönliches Flugtagebuch mit Statistiken.
+  en: Flightlog, a web application that keeps track of your personal flight history
+website: https://github.com/perdian/flightlog/
+web:
+  port: 8080
+  public_port: 8934
+services:
+  app:
+    image: perdian/flightlog:v2.1.15
+    volumes:
+    - container: /var/flightlog/database
+      appdata: db
+    environment:
+      FLIGHTLOG_SERVER_CONTEXT_PATH: /

@@ -1,0 +1,19 @@
+schema: 2
+id: networkingtoolbox
+name: Networking Toolbox
+category: network
+description:
+  de: 'Netzwerk-Werkzeugkasten: Subnetze, DNS, Ports und mehr.'
+  en: The all-in-one offline-first networking toolbox for sysadmins
+website: https://www.networkingtoolbox.net/
+web:
+  port: 3000
+  public_port: 3686
+services:
+  app:
+    image: ghcr.io/lissy93/networking-toolbox:1.6.0
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      HOST: 0.0.0.0
+    user: 1000:1000

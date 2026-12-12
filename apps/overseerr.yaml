@@ -8,10 +8,8 @@ description:
 web: {port: 5055, public_port: 5056}
 services:
   app:
-    image: ghcr.io/linuxserver/overseerr:version-v1.35.0
+    image: sctx/overseerr:1.35.0
     volumes:
-      - {container: /config, appdata: config}
+      - {container: /app/config, appdata: config}
     environment:
-      PUID: "{PUID}"
-      PGID: "{PGID}"
       TZ: "{TZ}"

@@ -1,0 +1,37 @@
+schema: 2
+id: invio
+name: Invio
+category: productivity
+description:
+  de: Schlichte Rechnungen schreiben und verwalten.
+  en: Invio is a self-hosted invoicing app without the bloat
+website: https://github.com/kittendevv/invio
+web:
+  port: 8000
+  public_port: 8004
+login:
+  user: admin
+services:
+  app:
+    image: ghcr.io/kittendevv/invio-frontend:v2.6.0
+    depends_on:
+    - backend
+    environment:
+      PORT: '8000'
+      BACKEND_URL: http://backend:3000
+      COOKIE_SECURE: 'false'
+      FRONTEND_SECURE_HEADERS_DISABLED: 'false'
+      ENABLE_HSTS: 'false'
+  backend:
+    image: ghcr.io/kittendevv/invio-backend:v2.6.0
+    volumes:
+    - container: /app/data
+      appdata: data
+    environment:
+      ADMIN_USER: admin
+      ADMIN_PASS: '{SECRET_APP_PASSWORD}'
+      JWT_SECRET: '{SECRET_APP_SEED}'
+      SESSION_TTL_SECONDS: '43200'
+      SECURE_HEADERS_DISABLED: 'false'
+      ENABLE_HSTS: 'true'
+      DATABASE_PATH: /app/data/invio.db

@@ -1,0 +1,32 @@
+schema: 2
+id: langflow
+name: Langflow
+category: development
+description:
+  de: KI-Abläufe und Agenten mit Bausteinen zusammenklicken.
+  en: Open-source UI for building and debugging multi-agent and RAG applications
+website: https://www.langflow.org
+web:
+  port: 7860
+  public_port: 17860
+services:
+  app:
+    image: langflowai/langflow:1.9.3
+    depends_on:
+    - langflow-postgres
+    volumes:
+    - container: /app/langflow
+      appdata: backend
+    environment:
+      LANGFLOW_DATABASE_URL: postgresql://{SECRET_P1}:{SECRET_P1}@{SECRET_P1}-postgres:5432/{SECRET_P1}
+      LANGFLOW_CONFIG_DIR: /app/{SECRET_P1}
+    user: 0:0
+  langflow-postgres:
+    image: postgres:16.16
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: postgres
+    environment:
+      POSTGRES_USER: '{SECRET_P1}'
+      POSTGRES_PASSWORD: '{SECRET_P1}'
+      POSTGRES_DB: '{SECRET_P1}'

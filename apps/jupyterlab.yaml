@@ -1,0 +1,21 @@
+schema: 2
+id: jupyterlab
+name: JupyterLab
+category: development
+description:
+  de: Interaktive Notebooks für Python und Datenanalyse.
+  en: Next-generation web interface for interactive computing and data science
+website: https://jupyterlab.readthedocs.io/en/latest/
+web:
+  port: 8888
+  public_port: 8899
+services:
+  app:
+    image: quay.io/jupyter/base-notebook:lab-4.6.7
+    volumes:
+    - container: /home/jovyan/work
+      appdata: data
+    command:
+    - start-notebook.py
+    - --IdentityProvider.token={SECRET_APP_PASSWORD}
+    user: 1000:1000

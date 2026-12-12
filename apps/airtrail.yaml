@@ -1,0 +1,34 @@
+schema: 2
+id: airtrail
+name: AirTrail
+category: productivity
+description:
+  de: Eigene Flüge erfassen und auf der Karte sehen.
+  en: A modern, open-source personal flight tracking system
+website: https://airtrail.johan.ohly.dk
+web:
+  port: 3000
+  public_port: 3256
+services:
+  app:
+    image: johly/airtrail:v3.14.0
+    depends_on:
+    - postgres
+    volumes:
+    - container: /app/uploads
+      appdata: uploads
+    environment:
+      UPLOAD_LOCATION: /app/uploads
+      DB_URL: postgres://airtrail:itworkslocally@postgres:5432/airtrail
+    user: 1000:1000
+  postgres:
+    image: postgres:18.3-alpine
+    volumes:
+    - container: /data
+      appdata: db
+    environment:
+      POSTGRES_DB: airtrail
+      POSTGRES_USER: airtrail
+      POSTGRES_PASSWORD: itworkslocally
+      PGDATA: /data/pgdata
+    user: 1000:1000

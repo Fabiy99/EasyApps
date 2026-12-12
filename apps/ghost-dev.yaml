@@ -1,0 +1,20 @@
+schema: 2
+id: ghost-dev
+name: Ghost
+category: communication
+description:
+  de: Moderne Blog- und Newsletter-Plattform.
+  en: Modern blogging and newsletter platform.
+website: https://ghost.org
+web:
+  port: 2368
+  public_port: 8225
+services:
+  app:
+    image: ghost:5.130.6
+    volumes:
+    - container: /var/lib/ghost/content
+      appdata: data
+    environment:
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      NODE_ENV: development

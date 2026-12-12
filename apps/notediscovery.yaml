@@ -1,0 +1,18 @@
+schema: 2
+id: notediscovery
+name: NoteDiscovery
+category: productivity
+description:
+  de: Schlanke Notizen-App mit Fokus auf Datenschutz.
+  en: A lightweight, privacy-focused note-taking application
+website: https://www.notediscovery.com/
+web:
+  port: 8000
+  public_port: 8736
+services:
+  app:
+    image: ghcr.io/gamosoft/notediscovery:0.36.5
+    volumes:
+    - container: /app/data
+      appdata: data
+    user: 1000:1000

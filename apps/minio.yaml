@@ -1,0 +1,31 @@
+schema: 2
+id: minio
+name: MinIO
+category: cloud
+description:
+  de: Objektspeicher, kompatibel zu Amazon S3.
+  en: The Object Store for AI Data Infrastructure
+website: https://min.io
+web:
+  port: 9011
+  public_port: 9011
+login:
+  user: umbrel
+services:
+  app:
+    image: quay.io/minio/minio:RELEASE.2025-06-13T11-33-47Z
+    lan_ports:
+    - container: 9000
+      host: 9010
+      protocol: tcp
+    volumes:
+    - container: /data
+      appdata: minio
+    environment:
+      MINIO_ROOT_USER: umbrel
+      MINIO_ROOT_PASSWORD: '{SECRET_APP_PASSWORD}'
+      MINIO_CONSOLE_ADDRESS: :9011
+    command:
+    - server
+    - /data
+    user: 1000:1000

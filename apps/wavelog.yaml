@@ -1,0 +1,35 @@
+schema: 2
+id: wavelog
+name: Wavelog
+category: communication
+description:
+  de: Logbuch für Amateurfunk.
+  en: Amateur radio logging software
+website: https://www.wavelog.org
+web:
+  port: 80
+  public_port: 8100
+services:
+  app:
+    image: ghcr.io/wavelog/wavelog:3.2.6
+    depends_on:
+    - wavelog-db
+    volumes:
+    - container: /var/www/html/application/config/docker
+      appdata: config
+    - container: /var/www/html/uploads
+      appdata: uploads
+    - container: /var/www/html/userdata
+      appdata: userdata
+    environment:
+      CI_ENV: docker
+  wavelog-db:
+    image: mariadb:11.4
+    volumes:
+    - container: /var/lib/mysql
+      appdata: db
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: 'true'
+      MARIADB_DATABASE: wavelog
+      MARIADB_USER: wavelog
+      MARIADB_PASSWORD: wavelog

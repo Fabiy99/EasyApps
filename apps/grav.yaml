@@ -1,0 +1,21 @@
+schema: 2
+id: grav
+name: Grav
+category: communication
+description:
+  de: Schnelles Content-Management ohne Datenbank, alles in Dateien.
+  en: 'Grav is a Fast, Simple, and Flexible, file-based Web-platform. '
+website: https://getgrav.org/
+web:
+  port: 80
+  public_port: 8161
+services:
+  app:
+    image: lscr.io/linuxserver/grav:2.2.43
+    volumes:
+    - container: /config
+      appdata: grav-comfig
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: '{TZ}'

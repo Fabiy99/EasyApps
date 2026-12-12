@@ -1,0 +1,19 @@
+schema: 2
+id: nextgba
+name: NextGBA
+category: other
+description:
+  de: Game Boy Advance im Browser spielen.
+  en: Gameboy in your browser
+website: https://github.com/nicotsx/nextgba
+web:
+  port: 3000
+  public_port: 8435
+services:
+  app:
+    image: ghcr.io/nicotsx/nextgba:v0.1.0
+    volumes:
+    - container: /data/games
+      appdata: games
+    environment:
+      NODE_ENV: production

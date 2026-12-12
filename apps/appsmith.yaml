@@ -1,0 +1,20 @@
+schema: 2
+id: appsmith
+name: Appsmith
+category: development
+description:
+  de: Eigene Verwaltungsoberflächen und Werkzeuge zusammenklicken.
+  en: Platform to build admin panels, internal tools, and dashboards
+website: https://www.appsmith.com/
+web:
+  port: 80
+  public_port: 8655
+services:
+  app:
+    image: appsmith/appsmith-ce:v2.8.0
+    volumes:
+    - container: /appsmith-stacks
+      appdata: app
+    environment:
+      APPSMITH_ENCRYPTION_PASSWORD: '{SECRET_APP_PASSWORD}'
+      APPSMITH_ENCRYPTION_SALT: '{SECRET_APP_PASSWORD}'

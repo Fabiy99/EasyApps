@@ -1,0 +1,21 @@
+schema: 2
+id: psitransfer
+name: PsiTransfer
+category: cloud
+description:
+  de: Dateien per Link verschicken, optional mit Passwort.
+  en: A simple, open-source file sharing host.
+website: https://github.com/psi-4ward/psitransfer
+web:
+  port: 3000
+  public_port: 13001
+login:
+  password: '{SECRET_P1}'
+services:
+  app:
+    image: psitrax/psitransfer:v2.4.1
+    volumes:
+    - container: /data
+      appdata: data
+    environment:
+      PSITRANSFER_ADMIN_PASS: '{SECRET_P1}'

@@ -1,0 +1,19 @@
+schema: 2
+id: mytube
+name: MyTube
+category: media
+description:
+  de: Eigene Videobibliothek mit Downloader für Online-Videos.
+  en: Your personal video library and downloader
+website: https://franklioxygen.github.io/mytube/
+web:
+  port: 5551
+  public_port: 5551
+services:
+  app:
+    image: ghcr.io/franklioxygen/mytube:v1.11.31
+    volumes:
+    - container: /app/data
+      appdata: app
+    - container: /app/uploads
+      appdata: uploads

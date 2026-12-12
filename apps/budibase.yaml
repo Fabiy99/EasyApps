@@ -1,0 +1,19 @@
+schema: 2
+id: budibase
+name: Budibase
+category: development
+description:
+  de: Low-Code-Plattform für eigene Apps und Formulare.
+  en: The low code platform you'll enjoy using
+website: https://budibase.com
+web:
+  port: 80
+  public_port: 6733
+services:
+  app:
+    image: budibase/budibase:3.41.3
+    volumes:
+    - container: /data
+      appdata: budibase
+    environment:
+      JWT_SECRET: '{SECRET_APP_SEED}'

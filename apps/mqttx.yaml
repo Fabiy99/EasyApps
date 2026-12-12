@@ -1,0 +1,17 @@
+schema: 2
+id: mqttx
+name: MQTTX
+category: home
+description:
+  de: MQTT-Werkzeug im Browser zum Testen von Smart-Home-Nachrichten.
+  en: MQTT websocket browser client tool
+website: https://mqttx.app/
+web:
+  port: 80
+  public_port: 8217
+services:
+  app:
+    image: emqx/mqttx-web:v1.13.3
+    volumes:
+    - container: /app/data
+      appdata: mqttx

@@ -1,0 +1,21 @@
+schema: 2
+id: seerr
+name: Seerr
+category: media
+description:
+  de: Wunschliste für Filme und Serien, Nachfolger von Overseerr und Jellyseerr.
+  en: Managing requests for your media library
+website: https://docs.seerr.dev/
+web:
+  port: 5055
+  public_port: 5057
+services:
+  app:
+    image: ghcr.io/seerr-team/seerr:v3.5.2
+    volumes:
+    - container: /app/config
+      appdata: config
+    environment:
+      LOG_LEVEL: debug
+      TZ: '{TZ}'
+      PORT: '5055'

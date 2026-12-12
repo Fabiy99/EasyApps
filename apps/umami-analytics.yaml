@@ -1,0 +1,29 @@
+schema: 2
+id: umami-analytics
+name: Umami Analytics
+category: monitoring
+description:
+  de: Datenschutzfreundliche Besucherstatistik für eigene Webseiten.
+  en: Umami is a simple, fast, privacy-focused alternative to Google Analytics.
+website: https://umami.is
+web:
+  port: 3000
+  public_port: 8153
+services:
+  app:
+    image: ghcr.io/umami-software/umami:3.5.1
+    depends_on:
+    - umami-analytics-db
+    environment:
+      DATABASE_URL: postgresql://umami:{SECRET_UMAMI_ANALYTICS_DB_PASSWORD}@umami-analytics-db:5432/umami-analytics-db
+      DATABASE_TYPE: postgresql
+      APP_SECRET: '{SECRET_UMAMI_ANALYTICS_APP_SECRET}'
+  umami-analytics-db:
+    image: postgres:15.20-alpine
+    volumes:
+    - container: /var/lib/postgresql/data
+      appdata: db
+    environment:
+      POSTGRES_DB: umami-analytics-db
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: '{SECRET_UMAMI_ANALYTICS_DB_PASSWORD}'

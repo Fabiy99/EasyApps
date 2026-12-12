@@ -1,0 +1,20 @@
+schema: 2
+id: lunalytics
+name: Lunalytics
+category: monitoring
+description:
+  de: Webseiten und Dienste überwachen und Ausfälle melden.
+  en: A monitoring tool for teams
+website: https://lunalytics.xyz/
+web:
+  port: 2308
+  public_port: 8183
+services:
+  app:
+    image: ksjaay/lunalytics:0.10.23
+    volumes:
+    - container: /app/data
+      appdata: lunalytics_data
+    - container: /app/logs
+      appdata: logs
+    user: 1000:1000

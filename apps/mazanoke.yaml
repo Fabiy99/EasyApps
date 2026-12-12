@@ -1,0 +1,14 @@
+schema: 2
+id: mazanoke
+name: Mazanoke
+category: photos
+description:
+  de: Bilder verkleinern und umwandeln, direkt im Browser.
+  en: A self-hosted local image optimizer
+website: https://mazanoke.com/
+web:
+  port: 80
+  public_port: 3474
+services:
+  app:
+    image: ghcr.io/civilblur/mazanoke:v1.1.7

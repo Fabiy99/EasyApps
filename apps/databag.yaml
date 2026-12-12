@@ -1,0 +1,17 @@
+schema: 2
+id: databag
+name: Databag
+category: communication
+description:
+  de: Schlanker, dezentraler Messenger für Familie und Freunde.
+  en: Messenger for the Decentralized Web
+website: https://github.com/balzack/databag
+web:
+  port: 7000
+  public_port: 8201
+services:
+  app:
+    image: balzack/databag:0.1.18
+    volumes:
+    - container: /var/lib/databag
+      appdata: databag

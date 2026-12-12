@@ -1,0 +1,75 @@
+schema: 2
+id: sure
+name: Sure
+category: productivity
+description:
+  de: Persönliche Finanzen verwalten, Weiterentwicklung von Maybe.
+  en: The personal finance app for everyone
+website: https://sure.am
+web:
+  port: 3000
+  public_port: 3064
+services:
+  app:
+    image: ghcr.io/we-promise/sure:2026.12.9
+    depends_on:
+    - db
+    - redis
+    volumes:
+    - container: /rails/storage
+      appdata: rails
+    environment:
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_DB: sure_production
+      SECRET_KEY_BASE: '{SECRET_APP_SEED}'
+      SELF_HOSTED: 'true'
+      POSTHOG_FEEDBACK_ENABLED: 'false'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      DB_HOST: db
+      DB_PORT: '5432'
+      REDIS_URL: redis://redis:6379/1
+    user: 1000:1000
+  worker:
+    image: ghcr.io/we-promise/sure:2026.12.9
+    depends_on:
+    - db
+    - redis
+    volumes:
+    - container: /rails/storage
+      appdata: rails
+    environment:
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_DB: sure_production
+      SECRET_KEY_BASE: '{SECRET_APP_SEED}'
+      SELF_HOSTED: 'true'
+      POSTHOG_FEEDBACK_ENABLED: 'false'
+      RAILS_FORCE_SSL: 'false'
+      RAILS_ASSUME_SSL: 'false'
+      DB_HOST: db
+      DB_PORT: '5432'
+      REDIS_URL: redis://redis:6379/1
+    command:
+    - bundle
+    - exec
+    - sidekiq
+    user: 1000:1000
+  db:
+    image: postgres:18.3-alpine
+    volumes:
+    - container: /data
+      appdata: postgres
+    environment:
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: sure_password
+      POSTGRES_DB: sure_production
+      PGDATA: /data/pgdata
+    user: 1000:1000
+  redis:
+    image: redis:8.4.2
+    volumes:
+    - container: /data
+      appdata: redis
+    user: 1000:1000

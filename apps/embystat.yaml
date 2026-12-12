@@ -1,0 +1,21 @@
+schema: 2
+id: embystat
+name: Embystat
+category: media
+description:
+  de: Statistiken zu deiner Emby- oder Jellyfin-Bibliothek.
+  en: Calculate all kinds of statistics from your (local) Emby or Jellyfin server
+website: https://github.com/mregni/EmbyStat
+web:
+  port: 6555
+  public_port: 6555
+services:
+  app:
+    image: linuxserver/embystat:0.2.0
+    volumes:
+    - container: /config
+      appdata: config
+    environment:
+      PGID: '1000'
+      PUID: '1000'
+      TZ: Europe/London
