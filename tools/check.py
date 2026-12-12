@@ -31,7 +31,7 @@ def main() -> int:
     p.add_argument("--images", action="store_true", help="check that the images exist")
     args = p.parse_args()
 
-    sys.path.insert(0, str(Path(args.linux) / "packages/dahlia-agent/usr/lib/python3/dist-packages"))
+    sys.path.insert(0, str(Path(args.linux) / "packages/agent/usr/lib/python3/dist-packages"))
     from dahlia_agent.apps import AppError, parse_template
 
     errors = []
