@@ -12,7 +12,7 @@ notes:
 web: {port: 5678, public_port: 8314}
 services:
   app:
-    image: n8nio/n8n:3.2.0
+    image: n8nio/n8n:3.6.4
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /home/node/.n8n, appdata: data}

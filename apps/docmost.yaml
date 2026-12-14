@@ -8,7 +8,7 @@ description:
 web: {port: 3000, public_port: 3018}
 services:
   app:
-    image: docmost/docmost:0.97.0
+    image: docmost/docmost:0.98.1
     depends_on: [db, redis]
     volumes:
       - {container: /app/data/storage, appdata: storage}
@@ -18,7 +18,7 @@ services:
       DATABASE_URL: "postgresql://docmost:{SECRET_DB}@db:5432/docmost?schema=public"
       REDIS_URL: "redis://redis:6379"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:
@@ -26,6 +26,6 @@ services:
       POSTGRES_USER: "docmost"
       POSTGRES_PASSWORD: "{SECRET_DB}"
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     volumes:
       - {container: /data, appdata: redis}

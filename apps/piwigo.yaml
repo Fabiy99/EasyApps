@@ -22,7 +22,7 @@ services:
       PGID: "{PGID}"
       TZ: "{TZ}"
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     volumes:
       - {container: /var/lib/mysql, appdata: db}
     environment:

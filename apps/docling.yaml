@@ -11,7 +11,7 @@ web:
   public_port: 5005
 services:
   app:
-    image: ghcr.io/docling-project/docling-serve-cpu:v1.42.0
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.43.0
     environment:
       DOCLING_SERVE_ENABLE_UI: 'true'
       DOCLING_SERVE_LOG_LEVEL: WARNING

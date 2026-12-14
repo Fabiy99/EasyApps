@@ -11,7 +11,7 @@ web:
   public_port: 8839
 services:
   app:
-    image: lissy93/domain-locker:0.3.0
+    image: lissy93/domain-locker:0.3.10
     depends_on:
     - postgres
     environment:
@@ -23,7 +23,7 @@ services:
       DL_PG_NAME: domain_locker
     user: 1000:1000
   postgres:
-    image: postgres:17.4
+    image: postgres:17.12
     volumes:
     - container: /var/lib/postgresql/data
       appdata: db_data

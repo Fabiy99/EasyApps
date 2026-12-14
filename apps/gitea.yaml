@@ -12,7 +12,7 @@ notes:
 web: {port: 3000, public_port: 3016}
 services:
   app:
-    image: gitea/gitea:28.3.0
+    image: gitea/gitea:28.4.0
     depends_on: [db]
     lan_ports:
       - {container: 22, host: 2222, protocol: tcp}
@@ -28,7 +28,7 @@ services:
       GITEA__database__PASSWD: "{SECRET_DB}"
       GITEA__server__SSH_PORT: "2222"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:

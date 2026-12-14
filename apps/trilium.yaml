@@ -8,7 +8,7 @@ description:
 web: {port: 8080, public_port: 8095}
 services:
   app:
-    image: triliumnext/trilium:v0.107.0
+    image: triliumnext/trilium:v0.108.1
     volumes:
       - {container: /home/node/trilium-data, appdata: data}
     environment:

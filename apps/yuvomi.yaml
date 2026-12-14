@@ -11,7 +11,7 @@ web:
   public_port: 8182
 services:
   app:
-    image: ghcr.io/ulsklyc/yuvomi:2.99.0
+    image: ghcr.io/ulsklyc/yuvomi:2.100.0
     volumes:
     - container: /data
       appdata: app

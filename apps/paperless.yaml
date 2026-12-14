@@ -10,7 +10,7 @@ web: {port: 8000, public_port: 8000}
 login: {user: "admin", password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.4.2
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     depends_on: [db, redis]
     volumes:
       - {container: /usr/src/paperless/data, appdata: data}
@@ -30,7 +30,7 @@ services:
       PAPERLESS_TIME_ZONE: "{TZ}"
       PAPERLESS_OCR_LANGUAGE: "deu+eng"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:
@@ -38,6 +38,6 @@ services:
       POSTGRES_USER: "paperless"
       POSTGRES_PASSWORD: "{SECRET_DB}"
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     volumes:
       - {container: /data, appdata: redis}

@@ -10,7 +10,7 @@ notes:
   en: "Runs without authentication on port 1883, use it only on your own network."
 services:
   app:
-    image: eclipse-mosquitto:2.0.22
+    image: eclipse-mosquitto:2.0.23
     lan_ports:
       - {container: 1883, host: 1883, protocol: tcp}
     volumes:

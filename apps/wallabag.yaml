@@ -11,7 +11,7 @@ notes:
 web: {port: 80, public_port: 8283}
 services:
   app:
-    image: wallabag/wallabag:2.6.15
+    image: wallabag/wallabag:2.6.19
     volumes:
       - {container: /var/www/wallabag/data, appdata: data}
       - {container: /var/www/wallabag/web/assets/images, appdata: images}

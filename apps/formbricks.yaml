@@ -28,7 +28,7 @@ services:
       PASSWORD_RESET_DISABLED: '1'
       S3_FORCE_PATH_STYLE: '0'
   postgres:
-    image: pgvector/pgvector:1.0.0-pg17
+    image: pgvector/pgvector:1.0.0-pg19
     volumes:
     - container: /var/lib/postgresql/data
       appdata: postgres

@@ -14,7 +14,7 @@ login:
   password: admin
 services:
   app:
-    image: snapotter/snapotter:2.2.0
+    image: snapotter/snapotter:2.4.0
     volumes:
     - container: /data
       appdata: data

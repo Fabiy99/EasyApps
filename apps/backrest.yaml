@@ -12,7 +12,7 @@ notes:
 web: {port: 9898, public_port: 8335}
 services:
   app:
-    image: garethgeorge/backrest:v1.14.1
+    image: garethgeorge/backrest:v1.15.1
     volumes:
       - {container: /data, appdata: data}
       - {container: /config, appdata: config}

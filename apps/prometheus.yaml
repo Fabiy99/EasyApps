@@ -8,7 +8,7 @@ description:
 web: {port: 9090, public_port: 9092}
 services:
   app:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /prometheus, appdata: data}

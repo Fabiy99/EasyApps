@@ -8,7 +8,7 @@ description:
 web: {port: 5000, public_port: 5001}
 services:
   app:
-    image: ghcr.io/dgtlmoon/changedetection.io:0.70.3
+    image: ghcr.io/dgtlmoon/changedetection.io:0.71.3
     volumes:
       - {container: /datastore, appdata: data}
     environment:

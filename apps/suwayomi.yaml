@@ -8,7 +8,7 @@ description:
 web: {port: 4567, public_port: 8309}
 services:
   app:
-    image: ghcr.io/suwayomi/tachidesk:v2.4.2490
+    image: ghcr.io/suwayomi/tachidesk:v2.4.2512
     volumes:
       - {container: /home/suwayomi/.local/share/Tachidesk, appdata: data}
     environment:

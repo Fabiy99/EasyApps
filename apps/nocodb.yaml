@@ -8,6 +8,6 @@ description:
 web: {port: 8080, public_port: 8299}
 services:
   app:
-    image: nocodb/nocodb:2026.10.1
+    image: nocodb/nocodb:2026.11.0
     volumes:
       - {container: /usr/app/data, appdata: data}

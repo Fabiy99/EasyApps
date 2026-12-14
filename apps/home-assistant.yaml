@@ -12,7 +12,7 @@ notes:
 web: {port: 8123, public_port: 8123}
 services:
   app:
-    image: ghcr.io/home-assistant/home-assistant:2026.11.1
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
     volumes:
       - {container: /config, appdata: config}
     environment:

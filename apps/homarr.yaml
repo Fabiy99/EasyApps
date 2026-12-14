@@ -8,7 +8,7 @@ description:
 web: {port: 7575, public_port: 7575}
 services:
   app:
-    image: ghcr.io/homarr-labs/homarr:v2.12.0
+    image: ghcr.io/homarr-labs/homarr:v2.16.0
     volumes:
       - {container: /appdata, appdata: data}
     environment:

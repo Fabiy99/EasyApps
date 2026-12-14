@@ -11,7 +11,7 @@ web:
   public_port: 8348
 services:
   app:
-    image: ghcr.io/fccview/jotty:1.30.0
+    image: ghcr.io/fccview/jotty:1.31.0
     volumes:
     - container: /app/data
       appdata: app

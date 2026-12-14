@@ -13,7 +13,7 @@ login:
   password: '{SECRET_P1}'
 services:
   app:
-    image: rejetto/hfs:v3.3.4
+    image: rejetto/hfs:v3.4.3
     volumes:
     - container: /data
       appdata: config

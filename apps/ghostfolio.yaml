@@ -8,7 +8,7 @@ description:
 web: {port: 3333, public_port: 3333}
 services:
   app:
-    image: ghostfolio/ghostfolio:3.99.0
+    image: ghostfolio/ghostfolio:3.105.0
     depends_on: [db, redis]
     environment:
       DATABASE_URL: "postgresql://ghostfolio:{SECRET_DB}@db:5432/ghostfolio?connect_timeout=300&sslmode=prefer"
@@ -18,7 +18,7 @@ services:
       ACCESS_TOKEN_SALT: "{SECRET_SALT}"
       JWT_SECRET_KEY: "{SECRET_JWT}"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:
@@ -26,6 +26,6 @@ services:
       POSTGRES_USER: "ghostfolio"
       POSTGRES_PASSWORD: "{SECRET_DB}"
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     volumes:
       - {container: /data, appdata: redis}

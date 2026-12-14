@@ -17,7 +17,7 @@ login:
   password: '{SECRET_PASSWORT}'
 services:
   app:
-    image: lscr.io/linuxserver/freecad:26.3-ls162
+    image: lscr.io/linuxserver/freecad:26.3-ls163
     volumes:
     - container: /config
       appdata: config

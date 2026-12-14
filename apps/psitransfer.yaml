@@ -13,7 +13,7 @@ login:
   password: '{SECRET_P1}'
 services:
   app:
-    image: psitrax/psitransfer:v2.4.1
+    image: psitrax/psitransfer:v2.4.6
     volumes:
     - container: /data
       appdata: data

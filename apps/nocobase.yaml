@@ -14,7 +14,7 @@ login:
   password: '{SECRET_ADMIN_PASSWORD}'
 services:
   app:
-    image: nocobase/nocobase:2.2.58
+    image: nocobase/nocobase:2.2.59
     depends_on:
     - postgres
     volumes:

@@ -12,7 +12,7 @@ notes:
 web: {port: 8000, public_port: 8344}
 services:
   app:
-    image: 2fauth/2fauth:9.0.1
+    image: 2fauth/2fauth:9.1.0
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /2fauth, appdata: data}

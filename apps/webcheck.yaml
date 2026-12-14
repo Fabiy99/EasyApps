@@ -11,7 +11,7 @@ web:
   public_port: 3093
 services:
   app:
-    image: ghcr.io/lissy93/web-check:2.4.0
+    image: ghcr.io/lissy93/web-check:2.4.7
     volumes:
     - container: /app/data
       appdata: data

@@ -24,7 +24,7 @@ services:
       LOGDY_PASS: '{SECRET_APP_PASSWORD}'
     user: 1000:1000
   syslog:
-    image: linuxserver/syslog-ng:4.10.2
+    image: linuxserver/syslog-ng:4.11.0
     lan_ports:
     - container: 5514
       host: 514

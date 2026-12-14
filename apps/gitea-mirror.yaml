@@ -11,7 +11,7 @@ web:
   public_port: 4321
 services:
   app:
-    image: ghcr.io/raylabshq/gitea-mirror:v3.78.3
+    image: ghcr.io/raylabshq/gitea-mirror:v3.84.1
     volumes:
     - container: /app/data
       appdata: gitea_mirror_data

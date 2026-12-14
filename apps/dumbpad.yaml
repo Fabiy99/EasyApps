@@ -11,7 +11,7 @@ web:
   public_port: 8255
 services:
   app:
-    image: dumbwareio/dumbpad:1.0.4
+    image: dumbwareio/dumbpad:1.0.5
     volumes:
     - container: /app/data
       appdata: data

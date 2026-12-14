@@ -14,7 +14,7 @@ login:
   password: '{SECRET_ADMIN_PASSWORD}'
 services:
   app:
-    image: martialblog/limesurvey:7.13.0-261130-apache
+    image: martialblog/limesurvey:7.13.1-261203-apache
     depends_on:
     - db
     volumes:

@@ -11,7 +11,7 @@ web:
   public_port: 8003
 services:
   app:
-    image: mrmn/pdfding:v1.7.2
+    image: mrmn/pdfding:v1.15.1
     volumes:
     - container: /home/nonroot/pdfding/db
       appdata: db

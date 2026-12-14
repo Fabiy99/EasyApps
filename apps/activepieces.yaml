@@ -11,7 +11,7 @@ web:
   public_port: 8128
 services:
   app:
-    image: activepieces/activepieces:0.94.0
+    image: activepieces/activepieces:0.95.0
     depends_on:
     - postgres
     - redis

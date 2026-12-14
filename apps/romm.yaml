@@ -8,7 +8,7 @@ description:
 web: {port: 8080, public_port: 8304}
 services:
   app:
-    image: rommapp/romm:5.4.1
+    image: rommapp/romm:5.5.2
     depends_on: [db]
     volumes:
       - {container: /romm/resources, appdata: resources}
@@ -22,7 +22,7 @@ services:
       DB_PASSWD: "{SECRET_DB}"
       ROMM_AUTH_SECRET_KEY: "{SECRET_KEY}{SECRET_KEY2}"
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     volumes:
       - {container: /var/lib/mysql, appdata: db}
     environment:

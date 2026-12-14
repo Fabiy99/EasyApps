@@ -9,7 +9,7 @@ website: https://www.firefly-iii.org/
 web: {port: 8080, public_port: 8180}
 services:
   app:
-    image: fireflyiii/core:version-6.7.9
+    image: fireflyiii/core:version-6.7.18
     depends_on: [db]
     volumes:
       - {container: /var/www/html/storage/upload, appdata: upload}
@@ -25,7 +25,7 @@ services:
       DB_PASSWORD: "{SECRET_DB}"
       TZ: "{TZ}"
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     volumes:
       - {container: /var/lib/mysql, appdata: db}
     environment:

@@ -11,7 +11,7 @@ web:
   public_port: 5551
 services:
   app:
-    image: ghcr.io/franklioxygen/mytube:v1.11.31
+    image: ghcr.io/franklioxygen/mytube:v1.11.32
     volumes:
     - container: /app/data
       appdata: app

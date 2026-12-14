@@ -11,7 +11,7 @@ web:
   public_port: 8122
 services:
   app:
-    image: lscr.io/linuxserver/cops:4.6.1-ls24
+    image: lscr.io/linuxserver/cops:4.6.1-ls25
     volumes:
     - container: /config
       appdata: config

@@ -11,7 +11,7 @@ web:
   public_port: 3009
 services:
   app:
-    image: privoce/vocechat-server:v0.5.17
+    image: privoce/vocechat-server:v0.5.41
     volumes:
     - container: /home/vocechat-server/data
       appdata: home-vocechat-server-data

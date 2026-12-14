@@ -9,7 +9,7 @@ web: {port: 9091, public_port: 9091}
 login: {user: "admin", password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: ghcr.io/linuxserver/transmission:version-4.1.4-r0
+    image: ghcr.io/linuxserver/transmission:version-4.1.5-r0
     lan_ports:
       - {container: 51413, host: 51413, protocol: tcp}
       - {container: 51413, host: 51413, protocol: udp}

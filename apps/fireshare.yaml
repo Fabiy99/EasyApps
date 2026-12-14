@@ -14,7 +14,7 @@ login:
   password: '{SECRET_FIRESHARE_PASSWORD}'
 services:
   app:
-    image: shaneisrael/fireshare:1.9.8
+    image: shaneisrael/fireshare:1.10.0
     volumes:
     - container: /data
       appdata: fireshare_data

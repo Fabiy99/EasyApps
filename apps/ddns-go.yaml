@@ -11,7 +11,7 @@ web:
   public_port: 9876
 services:
   app:
-    image: jeessy/ddns-go:v6.17.1
+    image: jeessy/ddns-go:v6.18.2
     volumes:
     - container: /root
       appdata: config

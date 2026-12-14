@@ -23,7 +23,7 @@ services:
       DB_USERNAME: monicauser
       DB_PASSWORD: '{SECRET_P2}'
   monica-db:
-    image: mariadb:11.8.2
+    image: mariadb:11.8.10
     volumes:
     - container: /var/lib/mysql
       appdata: mysql

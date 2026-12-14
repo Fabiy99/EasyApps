@@ -11,7 +11,7 @@ web:
   public_port: 3944
 services:
   app:
-    image: awinterstein/habitica-server:5.53.1
+    image: awinterstein/habitica-server:5.55.1
     depends_on:
     - mongo
     environment:
@@ -23,7 +23,7 @@ services:
     - -c
     - 'perl -0pi -e ''s/upgradeInsecureRequests: IS_PROD \? \[\] : null,?/upgradeInsecureRequests: null/g'' /var/lib/habitica/website/server/middlewares/index.js /var/lib/habitica/website/transpiled-babel/middlewares/index.js && printenv | grep -v ''no_proxy'' >> /etc/environment && /etc/init.d/cron start && node /var/lib/habitica/website/transpiled-babel/index.js'
   mongo:
-    image: mongo:8.0.11
+    image: mongo:8.3.18
     volumes:
     - container: /data/db
       appdata: db

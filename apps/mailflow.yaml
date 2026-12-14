@@ -11,14 +11,14 @@ web:
   public_port: 3395
 services:
   app:
-    image: ghcr.io/maathimself/mailflow-frontend:4.5.3
+    image: ghcr.io/maathimself/mailflow-frontend:4.6.0
     depends_on:
     - backend
     environment:
       TLS_MODE: 'off'
       BACKEND_HOST: backend
   backend:
-    image: ghcr.io/maathimself/mailflow-backend:4.5.3
+    image: ghcr.io/maathimself/mailflow-backend:4.6.0
     depends_on:
     - postgres
     environment:

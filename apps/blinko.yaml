@@ -11,7 +11,7 @@ web:
   public_port: 1111
 services:
   app:
-    image: blinkospace/blinko:1.8.7
+    image: blinkospace/blinko:1.8.9
     depends_on:
     - blinko-postgres
     volumes:

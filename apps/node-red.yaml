@@ -8,7 +8,7 @@ description:
 web: {port: 1880, public_port: 1880}
 services:
   app:
-    image: nodered/node-red:5.0.9
+    image: nodered/node-red:5.0.10
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /data, appdata: data}

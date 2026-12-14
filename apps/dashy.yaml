@@ -8,6 +8,6 @@ description:
 web: {port: 8080, public_port: 8289}
 services:
   app:
-    image: lissy93/dashy:4.9.17
+    image: lissy93/dashy:4.10.4
     volumes:
       - {container: /app/user-data, appdata: data}

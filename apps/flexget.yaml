@@ -13,7 +13,7 @@ login:
   password: '{SECRET_PASSWORT}'
 services:
   app:
-    image: lscr.io/linuxserver/flexget:v3.22.20-ls406
+    image: lscr.io/linuxserver/flexget:v3.22.21-ls407
     volumes:
     - container: /config
       appdata: config

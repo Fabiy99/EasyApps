@@ -13,7 +13,7 @@ web: {port: 80, public_port: 8380}
 login: {user: "admin", password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: nextcloud:35.0.2-apache
+    image: nextcloud:35.0.4-apache
     depends_on: [db, redis]
     volumes:
       - {container: /var/www/html, appdata: html}
@@ -28,7 +28,7 @@ services:
       NEXTCLOUD_TRUSTED_DOMAINS: "*"
       TRUSTED_PROXIES: "172.16.0.0/12 192.168.0.0/16 10.0.0.0/8"
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     volumes:
       - {container: /var/lib/mysql, appdata: db}
     environment:
@@ -39,6 +39,6 @@ services:
       MARIADB_AUTO_UPGRADE: "1"
     command: ["--innodb-use-native-aio=0", "--innodb-flush-method=fsync", "--transaction-isolation=READ-COMMITTED", "--log-bin=binlog", "--binlog-format=ROW"]
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine
     volumes:
       - {container: /data, appdata: redis}

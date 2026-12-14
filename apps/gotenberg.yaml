@@ -14,7 +14,7 @@ login:
   password: '{SECRET_ADMIN}'
 services:
   app:
-    image: gotenberg/gotenberg:9.13.0
+    image: gotenberg/gotenberg:9.14.0
     environment:
       GOTENBERG_API_BASIC_AUTH_USERNAME: gotenberg
       GOTENBERG_API_BASIC_AUTH_PASSWORD: '{SECRET_ADMIN}'

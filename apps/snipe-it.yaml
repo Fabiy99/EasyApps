@@ -12,7 +12,7 @@ notes:
 web: {port: 80, public_port: 8346}
 services:
   app:
-    image: snipe/snipe-it:v8.8.3
+    image: snipe/snipe-it:v8.8.6
     depends_on: [db]
     volumes:
       - {container: /var/lib/snipeit, appdata: data}
@@ -27,7 +27,7 @@ services:
       DB_USERNAME: "snipeit"
       DB_PASSWORD: "{SECRET_DB}"
   db:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     volumes:
       - {container: /var/lib/mysql, appdata: db}
     environment:

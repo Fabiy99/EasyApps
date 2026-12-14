@@ -8,7 +8,7 @@ description:
 website: https://github.com/SYSTRAN/faster-whisper
 services:
   app:
-    image: lscr.io/linuxserver/faster-whisper:gpu-v3.12.0-ls84
+    image: lscr.io/linuxserver/faster-whisper:gpu-v3.12.0-ls85
     lan_ports:
     - container: 10300
       host: 10300

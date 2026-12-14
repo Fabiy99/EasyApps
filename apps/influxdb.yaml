@@ -9,7 +9,7 @@ web: {port: 8086, public_port: 8086}
 login: {user: "admin", password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: influxdb:2.9.1
+    image: influxdb:2.10.3
     volumes:
       - {container: /var/lib/influxdb2, appdata: data}
       - {container: /etc/influxdb2, appdata: config}

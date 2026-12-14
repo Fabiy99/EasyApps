@@ -8,7 +8,7 @@ description:
 web: {port: 8080, public_port: 8093}
 services:
   app:
-    image: stirlingtools/stirling-pdf:3.3.0
+    image: stirlingtools/stirling-pdf:3.6.1
     volumes:
       - {container: /configs, appdata: configs}
       - {container: /customFiles, appdata: custom}

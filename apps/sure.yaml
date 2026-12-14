@@ -57,7 +57,7 @@ services:
     - sidekiq
     user: 1000:1000
   db:
-    image: postgres:18.3-alpine
+    image: postgres:18.7-alpine
     volumes:
     - container: /data
       appdata: postgres
@@ -68,7 +68,7 @@ services:
       PGDATA: /data/pgdata
     user: 1000:1000
   redis:
-    image: redis:8.4.2
+    image: redis:8.12.2
     volumes:
     - container: /data
       appdata: redis

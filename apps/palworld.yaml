@@ -8,7 +8,7 @@ description:
 login: {password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: thijsvanloef/palworld-server-docker:v2.8.1
+    image: thijsvanloef/palworld-server-docker:v2.8.2
     lan_ports:
       - {container: 8211, host: 8211, protocol: udp}
       - {container: 27015, host: 27016, protocol: udp}

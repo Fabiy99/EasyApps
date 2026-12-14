@@ -11,7 +11,7 @@ web:
   public_port: 8161
 services:
   app:
-    image: lscr.io/linuxserver/grav:2.2.43
+    image: lscr.io/linuxserver/grav:2.2.45
     volumes:
     - container: /config
       appdata: grav-comfig

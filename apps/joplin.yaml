@@ -11,7 +11,7 @@ notes:
 web: {port: 22300, public_port: 22300}
 services:
   app:
-    image: joplin/server:3.7.4
+    image: joplin/server:3.7.6
     depends_on: [db]
     environment:
       APP_PORT: "22300"
@@ -23,7 +23,7 @@ services:
       POSTGRES_USER: "joplin"
       POSTGRES_PASSWORD: "{SECRET_DB}"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:

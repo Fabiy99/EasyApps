@@ -11,7 +11,7 @@ web:
   public_port: 3471
 services:
   app:
-    image: titraio/titra:v1.2.1
+    image: titraio/titra:v1.2.2
     depends_on:
     - titra-mongodb
     environment:
@@ -19,7 +19,7 @@ services:
       MONGO_URL: mongodb://titra:{SECRET_APP_SEED}@titra-mongodb:27017/titra?authSource=admin&directConnection=true
       PORT: '3000'
   titra-mongodb:
-    image: mongo:8.0.38
+    image: mongo:8.3.18
     volumes:
     - container: /data/db
       appdata: mongodb

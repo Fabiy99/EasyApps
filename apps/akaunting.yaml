@@ -14,7 +14,7 @@ login:
   password: '{SECRET_ADMIN_PASSWORD}'
 services:
   app:
-    image: akaunting/akaunting:3.3.2
+    image: akaunting/akaunting:3.3.3
     depends_on:
     - akaunting-db
     volumes:

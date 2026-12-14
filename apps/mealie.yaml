@@ -11,7 +11,7 @@ notes:
 web: {port: 9000, public_port: 9925}
 services:
   app:
-    image: ghcr.io/mealie-recipes/mealie:v3.30.0
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
     volumes:
       - {container: /app/data, appdata: data}
     environment:

@@ -20,7 +20,7 @@ services:
       JWT_SECRET: "{SECRET_JWT}"
       TZ: "{TZ}"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:

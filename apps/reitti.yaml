@@ -27,7 +27,7 @@ services:
       POSTGIS_DB: reittidb
       POSTGIS_HOST: postgis
   postgis:
-    image: imresamu/postgis:17-3.5-alpine
+    image: imresamu/postgis:17-3.6-alpine
     volumes:
     - container: /var/lib/postgresql/data
       appdata: postgis
@@ -37,7 +37,7 @@ services:
       POSTGRES_DB: reittidb
     user: 1000:1000
   redis:
-    image: redis:7.4.9-alpine
+    image: redis:7.4.12-alpine
     volumes:
     - container: /data
       appdata: redis

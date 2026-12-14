@@ -9,7 +9,7 @@ website: https://ntfy.sh/
 web: {port: 80, public_port: 8296}
 services:
   app:
-    image: binwiederhier/ntfy:v2.37.2
+    image: binwiederhier/ntfy:v2.38.4
     volumes:
       - {container: /var/cache/ntfy, appdata: cache}
       - {container: /etc/ntfy, appdata: config}

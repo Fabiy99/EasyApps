@@ -9,7 +9,7 @@ web: {port: 8443, public_port: 8443}
 login: {password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: ghcr.io/linuxserver/code-server:version-4.145.2
+    image: ghcr.io/linuxserver/code-server:version-4.150.0
     volumes:
       - {container: /config, appdata: config}
       - {container: /workspace, share: code}

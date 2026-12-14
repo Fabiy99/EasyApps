@@ -11,7 +11,7 @@ web:
   public_port: 3313
 services:
   app:
-    image: ghcr.io/transmute-app/transmute:2.3.0
+    image: ghcr.io/transmute-app/transmute:2.4.0
     volumes:
     - container: /app/data
       appdata: data

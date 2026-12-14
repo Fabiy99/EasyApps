@@ -19,7 +19,7 @@ services:
       DB_PASS: "{SECRET_DB}"
       DB_NAME: "wiki"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:

@@ -14,7 +14,7 @@ login:
   user: admin
 services:
   app:
-    image: tolgee/tolgee:v3.259.0
+    image: tolgee/tolgee:v3.260.3
     depends_on:
     - postgresql
     volumes:

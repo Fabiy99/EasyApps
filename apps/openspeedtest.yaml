@@ -11,4 +11,4 @@ web:
   public_port: 3004
 services:
   app:
-    image: openspeedtest/latest:v2.0.6
+    image: openspeedtest/latest:v2.0.9

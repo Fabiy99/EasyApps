@@ -9,7 +9,7 @@ website: https://komga.org/
 web: {port: 25600, public_port: 25600}
 services:
   app:
-    image: gotson/komga:1.30.1
+    image: gotson/komga:1.30.3
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /config, appdata: config}

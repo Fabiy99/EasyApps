@@ -26,7 +26,7 @@ services:
       DB_PASSWORD: password
     user: 1000:1000
   db:
-    image: postgres:17.4
+    image: postgres:17.12
     volumes:
     - container: /var/lib/postgresql/data
       appdata: kitchenowl_db

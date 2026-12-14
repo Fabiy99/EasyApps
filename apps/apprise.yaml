@@ -8,7 +8,7 @@ description:
 web: {port: 8000, public_port: 8341}
 services:
   app:
-    image: caronc/apprise:2.1.0
+    image: caronc/apprise:2.4.0
     volumes:
       - {container: /config, appdata: config}
       - {container: /attach, appdata: attach}

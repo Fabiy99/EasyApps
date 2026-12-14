@@ -11,7 +11,7 @@ web:
   public_port: 12345
 services:
   app:
-    image: moonrailgun/tianji:2.2.2
+    image: moonrailgun/tianji:2.2.3
     depends_on:
     - postgres
     environment:

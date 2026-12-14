@@ -11,7 +11,7 @@ web:
   public_port: 8655
 services:
   app:
-    image: appsmith/appsmith-ce:v2.8.0
+    image: appsmith/appsmith-ce:v2.8.1
     volumes:
     - container: /appsmith-stacks
       appdata: app

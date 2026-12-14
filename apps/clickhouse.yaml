@@ -14,7 +14,7 @@ login:
   password: '{SECRET_CLICKHOUSE_PASSWORD}'
 services:
   app:
-    image: clickhouse/clickhouse-server:26.11.18.10
+    image: clickhouse/clickhouse-server:26.11.20.21
     volumes:
     - container: /var/lib/clickhouse
       appdata: data

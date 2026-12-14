@@ -8,7 +8,7 @@ description:
 web: {port: 9000, public_port: 8328}
 services:
   app:
-    image: onerahmet/openai-whisper-asr-webservice:v1.10.0
+    image: onerahmet/openai-whisper-asr-webservice:v1.11.0
     volumes:
       - {container: /root/.cache, appdata: cache}
     environment:

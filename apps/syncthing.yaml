@@ -9,7 +9,7 @@ website: https://syncthing.net/
 web: {port: 8384, public_port: 8384}
 services:
   app:
-    image: syncthing/syncthing:2.1.7
+    image: syncthing/syncthing:2.2.0
     lan_ports:
       - {container: 22000, host: 22000, protocol: tcp}
       - {container: 22000, host: 22000, protocol: udp}

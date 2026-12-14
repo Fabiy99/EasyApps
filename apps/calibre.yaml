@@ -11,7 +11,7 @@ notes:
 web: {port: 8080, public_port: 8310}
 services:
   app:
-    image: ghcr.io/linuxserver/calibre:version-v9.18.0
+    image: ghcr.io/linuxserver/calibre:version-v9.20.0
     volumes:
       - {container: /config, appdata: config}
       - {container: /books, share: books}

@@ -8,7 +8,7 @@ description:
 website: https://www.luanti.org/
 services:
   app:
-    image: lscr.io/linuxserver/luanti:5.18.1-ls56
+    image: lscr.io/linuxserver/luanti:5.18.1-ls57
     lan_ports:
     - container: 30000
       host: 30000

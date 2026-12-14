@@ -11,7 +11,7 @@ web:
   public_port: 8387
 services:
   app:
-    image: docuseal/docuseal:3.4.2
+    image: docuseal/docuseal:3.4.3
     depends_on:
     - db
     volumes:
@@ -21,7 +21,7 @@ services:
       DATABASE_URL: postgresql://docusealuser:docusealpass@db:5432/docuseal?sslmode=disable
     user: 1000:1000
   db:
-    image: postgres:17.3
+    image: postgres:17.12
     volumes:
     - container: /var/lib/postgresql/data
       appdata: db

@@ -11,7 +11,7 @@ notes:
 web: {port: 8082, public_port: 8323}
 services:
   app:
-    image: athou/commafeed:7.4.1-h2
+    image: athou/commafeed:7.7.2-h2
     volumes:
       - {container: /commafeed/data, appdata: data}
     environment:

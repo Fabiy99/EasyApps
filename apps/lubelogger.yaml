@@ -8,7 +8,7 @@ description:
 web: {port: 8080, public_port: 8303}
 services:
   app:
-    image: ghcr.io/hargata/lubelogger:v1.7.4
+    image: ghcr.io/hargata/lubelogger:v1.7.5
     volumes:
       - {container: /App/data, appdata: data}
       - {container: /root/.aspnet/DataProtection-Keys, appdata: keys}

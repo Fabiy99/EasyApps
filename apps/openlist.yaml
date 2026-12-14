@@ -13,7 +13,7 @@ login:
   password: '{SECRET_P1}'
 services:
   app:
-    image: openlistteam/openlist:v4.2.2
+    image: openlistteam/openlist:v4.2.10
     volumes:
     - container: /opt/openlist/data
       appdata: data

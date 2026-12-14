@@ -61,7 +61,7 @@ services:
       POSTGRES_PASSWORD: maybe
       PGDATA: /var/lib/postgresql/data/pgdata
   redis:
-    image: redis:7.4.2
+    image: redis:7.4.12
     volumes:
     - container: /data
       appdata: redis

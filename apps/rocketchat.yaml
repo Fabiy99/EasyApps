@@ -21,7 +21,7 @@ services:
       DEPLOY_METHOD: docker
       MOLECULER_ENCRYPTION_SECRET: '{SECRET_APP_SEED}'
   db:
-    image: mongo:8.0.38
+    image: mongo:8.3.18
     volumes:
     - container: /data/db
       appdata: db

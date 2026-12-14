@@ -10,7 +10,7 @@ web: {port: 6806, public_port: 8318}
 login: {password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: b3log/siyuan:v3.8.10
+    image: b3log/siyuan:v3.9.0
     volumes:
       - {container: /siyuan/workspace, appdata: workspace}
     environment:

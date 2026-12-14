@@ -17,7 +17,7 @@ login:
   password: '{SECRET_PASSWORT}'
 services:
   app:
-    image: lscr.io/linuxserver/cura:5.14.1-ls168
+    image: lscr.io/linuxserver/cura:5.14.1-ls169
     volumes:
     - container: /config
       appdata: config

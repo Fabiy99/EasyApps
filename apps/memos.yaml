@@ -8,6 +8,6 @@ description:
 web: {port: 5230, public_port: 5230}
 services:
   app:
-    image: neosmemo/memos:26.11.0
+    image: neosmemo/memos:26.11.3
     volumes:
       - {container: /var/opt/memos, appdata: data}

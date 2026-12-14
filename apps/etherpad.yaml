@@ -10,7 +10,7 @@ web: {port: 9001, public_port: 8320}
 login: {user: "admin", password: "{SECRET_ADMIN}"}
 services:
   app:
-    image: etherpad/etherpad:3.3.16
+    image: etherpad/etherpad:3.3.26
     depends_on: [db]
     environment:
       DB_TYPE: "postgres"
@@ -23,7 +23,7 @@ services:
       TRUST_PROXY: "true"
       TZ: "{TZ}"
   db:
-    image: postgres:17.11-alpine
+    image: postgres:17.12-alpine
     volumes:
       - {container: /var/lib/postgresql/data, appdata: db}
     environment:

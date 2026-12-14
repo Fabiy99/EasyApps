@@ -11,6 +11,6 @@ notes:
 web: {port: 8090, public_port: 8287}
 services:
   app:
-    image: henrygd/beszel:0.21.1
+    image: henrygd/beszel:0.21.2
     volumes:
       - {container: /beszel_data, appdata: data}

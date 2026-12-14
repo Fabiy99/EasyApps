@@ -24,7 +24,7 @@ services:
       MEILI_ADDR: http://suche:7700
       MEILI_MASTER_KEY: '{SECRET_MEILI}'
   suche:
-    image: getmeili/meilisearch:v1.13.3
+    image: getmeili/meilisearch:v1.60.1
     volumes:
     - container: /meili_data
       appdata: suche

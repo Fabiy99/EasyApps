@@ -11,7 +11,7 @@ web:
   public_port: 8126
 services:
   app:
-    image: lscr.io/linuxserver/xbackbone:3.8.2-ls253
+    image: lscr.io/linuxserver/xbackbone:3.8.2-ls254
     volumes:
     - container: /config
       appdata: config

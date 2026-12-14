@@ -17,7 +17,7 @@ login:
   password: '{SECRET_PASSWORT}'
 services:
   app:
-    image: lscr.io/linuxserver/librewolf:162.0-1-ls213
+    image: lscr.io/linuxserver/librewolf:162.0-1-ls214
     volumes:
     - container: /config
       appdata: config

@@ -11,7 +11,7 @@ web:
   public_port: 3080
 services:
   app:
-    image: heartexlabs/label-studio:1.23.0
+    image: heartexlabs/label-studio:1.23.2
     volumes:
     - container: /label-studio/data
       appdata: data

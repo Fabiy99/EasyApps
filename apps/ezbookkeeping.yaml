@@ -9,7 +9,7 @@ website: https://ezbookkeeping.mayswind.net/
 web: {port: 8080, public_port: 8326}
 services:
   app:
-    image: mayswind/ezbookkeeping:2.1.1
+    image: mayswind/ezbookkeeping:2.2.0
     user: "{PUID}:{PGID}"
     volumes:
       - {container: /ezbookkeeping/data, appdata: data}

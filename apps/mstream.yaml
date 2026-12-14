@@ -11,7 +11,7 @@ web:
   public_port: 8162
 services:
   app:
-    image: lscr.io/linuxserver/mstream:v5.12.2-ls190
+    image: lscr.io/linuxserver/mstream:v5.16.0-ls221
     volumes:
     - container: /data
       appdata: mstream-config

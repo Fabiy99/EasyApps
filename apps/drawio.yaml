@@ -8,4 +8,4 @@ description:
 web: {port: 8080, public_port: 8292}
 services:
   app:
-    image: jgraph/drawio:32.6.10
+    image: jgraph/drawio:32.8.8

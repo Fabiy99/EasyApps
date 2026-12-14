@@ -12,6 +12,6 @@ notes:
 web: {port: 11434, public_port: 11434}
 services:
   app:
-    image: ollama/ollama:0.40.16
+    image: ollama/ollama:0.40.22
     volumes:
       - {container: /root/.ollama, appdata: models}

@@ -23,7 +23,7 @@ services:
     - container: /protected_media
       appdata: protected_media
   db:
-    image: pgautoupgrade/pgautoupgrade:17-alpine3.22
+    image: pgautoupgrade/pgautoupgrade:17-alpine3.24
     volumes:
     - container: /var/lib/postgresql/data
       appdata: db

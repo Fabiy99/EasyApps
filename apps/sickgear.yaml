@@ -11,7 +11,7 @@ web:
   public_port: 8125
 services:
   app:
-    image: lscr.io/linuxserver/sickgear:release_3.37.12-ls364
+    image: lscr.io/linuxserver/sickgear:release_3.37.14-ls365
     volumes:
     - container: /config
       appdata: config

@@ -11,7 +11,7 @@ web:
   public_port: 4005
 services:
   app:
-    image: databasus/databasus:v3.79.0
+    image: databasus/databasus:v3.80.0
     volumes:
     - container: /databasus-data
       appdata: data

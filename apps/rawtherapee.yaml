@@ -17,7 +17,7 @@ login:
   password: '{SECRET_PASSWORT}'
 services:
   app:
-    image: lscr.io/linuxserver/rawtherapee:5.13-ls115
+    image: lscr.io/linuxserver/rawtherapee:5.13-ls116
     volumes:
     - container: /config
       appdata: config

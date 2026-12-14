@@ -11,7 +11,7 @@ web:
   public_port: 2020
 services:
   app:
-    image: twentycrm/twenty:v2.71.0
+    image: twentycrm/twenty:v2.72.0
     depends_on:
     - db
     - redis
@@ -29,7 +29,7 @@ services:
       APP_SECRET: 2Gn5puuVCH0SI386E9RqOqHm0hGIAyrB
     user: 1000:1000
   worker:
-    image: twentycrm/twenty:v2.71.0
+    image: twentycrm/twenty:v2.72.0
     depends_on:
     - db
     - app
@@ -48,7 +48,7 @@ services:
     - worker:prod
     user: 1000:1000
   db:
-    image: postgres:16.8
+    image: postgres:16.16
     volumes:
     - container: /var/lib/postgresql/data
       appdata: db-data
@@ -58,7 +58,7 @@ services:
       POSTGRES_PASSWORD: postgres
     user: 1000:1000
   redis:
-    image: redis:7.4.2
+    image: redis:7.4.12
     volumes:
     - container: /data
       appdata: redis
