@@ -1,13 +1,14 @@
-# dahlia-apps
+# EasyApps
 
-App-Katalog für [Dahlia Linux](https://github.com/Fabiy99/dahlia-linux) /
-App catalog for Dahlia Linux.
+App-Katalog für [Easy](https://github.com/Fabiy99/Easy), die einfache Oberfläche für den
+eigenen Heimserver (früher Dahlia Linux) /
+App catalog for Easy, the simple home server interface (formerly Dahlia Linux).
 
 ## Deutsch
 
-Dahlia (ab 0.4) lädt `catalog.json` von
-`https://raw.githubusercontent.com/Fabiy99/dahlia-apps/main/` (einstellbar in
-`/etc/dahlia/apps.json`), alle 6 Stunden und mit "Katalog aktualisieren" im Dashboard.
+Easy lädt `catalog.json` von `https://raw.githubusercontent.com/Fabiy99/EasyApps/main/`
+(ersatzweise über jsDelivr). Ältere Dahlia-Versionen lesen die Adresse aus
+`/etc/dahlia/apps.json`; GitHub leitet die alte Adresse `dahlia-apps` weiter.
 Ist die Vorlage einer installierten App neuer, zeigt das Dashboard "Update auf X".
 
 ### Aufbau
@@ -97,10 +98,10 @@ prüft den Katalog vor dem PR selbst.
 
 ## English
 
-Dahlia (0.4 and later) downloads `catalog.json` from
-`https://raw.githubusercontent.com/Fabiy99/dahlia-apps/main/` (configurable in
-`/etc/dahlia/apps.json`) every 6 hours and on "Refresh catalog" in the dashboard. When an
-installed app's template is newer, the dashboard shows "Update to X".
+Easy downloads `catalog.json` from `https://raw.githubusercontent.com/Fabiy99/EasyApps/main/`
+(falling back to jsDelivr). Older Dahlia versions read the address from
+`/etc/dahlia/apps.json`; GitHub redirects the old `dahlia-apps` address. When an
+installed app's template is newer, Easy offers an update.
 
 ### Layout
 
